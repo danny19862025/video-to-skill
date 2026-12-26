@@ -1029,19 +1029,6 @@ td:first-child {
   color: var(--ink-3);
 }
 
-/* Subtle reveal animation */
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 540ms var(--ease), transform 620ms var(--ease);
-  }
-  .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Responsive */
 @media (max-width: 980px) {
   .hero {

@@ -1,3 +1,10 @@
+/* Interactive 5-Layer Isometric Pipeline Stage
+   Animation rules aligned with gentoo-gui-installer / Agent Layer Stack (MIT):
+   - Word-by-word masked headline reveal (.w > .wi) with on / out / off transitions
+   - Two-half-step damped spring physics per plate (lift & highlight)
+   - Gentle camera sway + mouse pointer parallax + drag-to-tilt
+   - Subtle isometric floor grid & traveling vertical signal pulses between plates
+   - Continuous rail progress fill + hover preview + click pin + keyboard arrows */
 (() => {
   "use strict";
 
@@ -19,64 +26,83 @@
   }
   if (!layers.length) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let activeIndex = 0;
-  let paused = reducedMotion;
-  let timerId = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = layers.length;
+  const INTERVAL = 5.0; // seconds per tour stop
 
-  // Interactive camera tilt state (gentle, clamped)
-  let targetTiltX = 0;
-  let targetTiltY = 0;
-  let tiltX = 0;
-  let tiltY = 0;
-  let dragging = false;
-  let lastPtrX = 0;
-  let lastPtrY = 0;
-  let rafId = null;
+  // Two-half-step damped spring helper (matching gentoo-gui-installer stack.js)
+  function spring(x, v, to, k, c, dt) {
+    const h = dt * 0.5;
+    for (let s = 0; s < 2; s++) {
+      v += (-k * (x - to) - c * v) * h;
+      x += v * h;
+    }
+    return [x, v];
+  }
 
-  // Store projected plate hitboxes for click-to-select on canvas
-  let hitPolygons = [];
-
-  function formatHeadline(raw) {
-    // Convert *word* into <em>word</em> safely without innerHTML injection
+  // Build masked word spans safely (no raw HTML injection)
+  function buildWordMask(text) {
     const frag = document.createDocumentFragment();
-    const parts = raw.split(/(\*[^*]+\*)/g);
+    let wordIndex = 0;
+    const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
     for (const part of parts) {
-      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
-        const em = document.createElement("em");
-        em.textContent = part.slice(1, -1);
-        frag.appendChild(em);
-      } else if (part) {
-        frag.appendChild(document.createTextNode(part));
+      const isEm = part.startsWith("*") && part.endsWith("*") && part.length > 2;
+      const content = isEm ? part.slice(1, -1) : part;
+      const tokens = content.split(/(\s+)/);
+      for (const tok of tokens) {
+        if (!tok) continue;
+        if (/^\s+$/.test(tok)) {
+          frag.appendChild(document.createTextNode(tok));
+          continue;
+        }
+        const outer = document.createElement("span");
+        outer.className = "w";
+        const inner = document.createElement("span");
+        inner.className = "wi";
+        inner.style.setProperty("--i", String(wordIndex++));
+        if (isEm) {
+          const em = document.createElement("em");
+          em.textContent = tok;
+          inner.appendChild(em);
+        } else {
+          inner.textContent = tok;
+        }
+        outer.appendChild(inner);
+        frag.appendChild(outer);
       }
     }
     return frag;
   }
 
-  // Build text slides & clickable step rail
+  // Build slides + diamond-bead rail controls
   const items = [];
   const buttons = [];
 
   layers.forEach((layer, idx) => {
     const item = document.createElement("div");
     item.className = "sf-item";
-    item.dataset.active = idx === 0 ? "true" : "false";
+    item.dataset.state = idx === 0 ? "on" : "off";
+    item.setAttribute("aria-hidden", idx === 0 ? "false" : "true");
 
     const kicker = document.createElement("div");
-    kicker.className = "sf-kicker";
+    kicker.className = "sf-kicker fade";
+    kicker.style.setProperty("--d", "0");
     kicker.textContent = layer.kicker;
 
     const heading = document.createElement(idx === 0 ? "h2" : "h3");
-    heading.appendChild(formatHeadline(layer.head));
+    heading.appendChild(buildWordMask(layer.head));
 
     const body = document.createElement("p");
+    body.className = "fade";
+    body.style.setProperty("--d", "1");
     body.textContent = layer.body;
 
     const metric = document.createElement("div");
-    metric.className = "sf-metric";
+    metric.className = "sf-metric fade";
+    metric.style.setProperty("--d", "2");
     metric.textContent = layer.metric;
 
     item.append(kicker, heading, body, metric);
@@ -87,11 +113,17 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sf-step";
-    btn.setAttribute("aria-current", idx === 0 ? "step" : "false");
+    btn.setAttribute("aria-pressed", "false");
 
-    const dot = document.createElement("span");
-    dot.className = "sf-dot";
-    dot.setAttribute("aria-hidden", "true");
+    const beadSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    beadSvg.setAttribute("class", "sf-bead");
+    beadSvg.setAttribute("width", "13");
+    beadSvg.setAttribute("height", "13");
+    beadSvg.setAttribute("viewBox", "0 0 13 13");
+    beadSvg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M6.5 1.2 L11.8 6.5 L6.5 11.8 L1.2 6.5 Z");
+    beadSvg.appendChild(path);
 
     const num = document.createElement("span");
     num.className = "n";
@@ -101,71 +133,144 @@
     title.className = "t";
     title.textContent = layer.title;
 
-    btn.append(dot, num, title);
-    btn.addEventListener("click", () => {
-      setActive(idx, true);
+    btn.append(beadSvg, num, title);
+
+    btn.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") {
+        state.hover = idx;
+        syncTextState();
+      }
     });
+    btn.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") {
+        state.hover = null;
+        syncTextState();
+      }
+    });
+    btn.addEventListener("focus", () => {
+      if (btn.matches(":focus-visible")) {
+        state.hover = idx;
+        syncTextState();
+      }
+    });
+    btn.addEventListener("blur", () => {
+      state.hover = null;
+      syncTextState();
+    });
+    btn.addEventListener("click", () => {
+      pinLayer(idx);
+    });
+    btn.addEventListener("keydown", (e) => {
+      const map = {
+        ArrowDown: (idx + 1) % N,
+        ArrowRight: (idx + 1) % N,
+        ArrowUp: (idx - 1 + N) % N,
+        ArrowLeft: (idx - 1 + N) % N,
+        Home: 0,
+        End: N - 1,
+      };
+      if (e.key === "Escape") {
+        state.locked = null;
+        state.paused = false;
+        syncTextState();
+      } else if (map[e.key] != null) {
+        e.preventDefault();
+        buttons[map[e.key]].focus();
+      }
+    });
+
     li.appendChild(btn);
     listEl.appendChild(li);
     buttons.push(btn);
   });
 
-  function updateUI() {
-    items.forEach((el, i) => {
-      el.dataset.active = i === activeIndex ? "true" : "false";
-    });
+  // State: hover beats locked (pinned) beats auto-tour cycle
+  const state = {
+    cycle: 0,
+    hover: null,
+    locked: null,
+    paused: reducedMotion,
+    shownItem: 0,
+    tourElapsed: 0,
+  };
+
+  function shownIndex() {
+    return state.hover ?? state.locked ?? state.cycle;
+  }
+
+  function isHeld() {
+    return state.paused || state.locked != null || state.hover != null;
+  }
+
+  function syncTextState() {
+    const q = shownIndex();
+    if (q !== state.shownItem) {
+      items.forEach((el, i) => {
+        el.dataset.state = i === q ? "on" : i === state.shownItem ? "out" : "off";
+        el.setAttribute("aria-hidden", i !== q ? "true" : "false");
+      });
+      state.shownItem = q;
+    }
     buttons.forEach((btn, i) => {
-      btn.classList.toggle("on", i === activeIndex);
-      btn.classList.toggle("past", i < activeIndex);
-      btn.setAttribute("aria-current", i === activeIndex ? "step" : "false");
+      btn.classList.toggle("on", i === q);
+      btn.classList.toggle("past", i < q);
+      btn.setAttribute("aria-pressed", String(state.locked === i));
+      if (i === q) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
     });
-    if (fillEl) {
-      const progress = layers.length > 1 ? activeIndex / (layers.length - 1) : 1;
-      fillEl.style.transform = `scaleY(${progress})`;
-    }
     if (pauseBtn) {
-      pauseBtn.setAttribute("aria-pressed", String(paused));
-      pauseBtn.textContent = paused ? "Play tour" : "Pause tour";
+      const effectivelyPaused = state.paused || state.locked != null;
+      pauseBtn.setAttribute("aria-pressed", String(effectivelyPaused));
+      pauseBtn.textContent = effectivelyPaused ? "Play tour" : "Pause tour";
+    }
+    if (reducedMotion && fillEl) {
+      fillEl.style.transform = `scaleY(${N > 1 ? q / (N - 1) : 1})`;
     }
   }
 
-  function scheduleTour() {
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
+  function pinLayer(idx) {
+    if (state.locked === idx) {
+      state.locked = null;
+      state.paused = false;
+    } else {
+      state.locked = idx;
+      state.cycle = idx;
+      state.tourElapsed = 0;
     }
-    if (!paused) {
-      timerId = window.setInterval(() => {
-        if (document.hidden) return;
-        activeIndex = (activeIndex + 1) % layers.length;
-        updateUI();
-        requestDraw();
-      }, 4200);
-    }
-  }
-
-  function setActive(index, userTriggered) {
-    activeIndex = Math.max(0, Math.min(layers.length - 1, index));
-    if (userTriggered) {
-      paused = true;
-    }
-    updateUI();
-    scheduleTour();
-    requestDraw();
+    syncTextState();
+    if (reducedMotion) drawFrame(0, 0);
   }
 
   if (pauseBtn) {
     pauseBtn.addEventListener("click", () => {
-      paused = !paused;
-      updateUI();
-      scheduleTour();
+      if (state.locked != null) {
+        state.locked = null;
+        state.paused = false;
+      } else {
+        state.paused = !state.paused;
+      }
+      syncTextState();
     });
   }
 
-  // Isometric projection for a 3D diamond plate
-  function isoProject(x, y, z, cx, cy, scale) {
-    const yaw = 0.785398 + tiltX * 0.22; // ~45deg + subtle drag
-    const pitch = 0.52 + tiltY * 0.14;
+  // Per-plate spring states for lift & highlight intensity
+  const plateLift = layers.map((_, i) => ({ x: i === 0 ? 1 : 0, v: 0 }));
+  const plateHot = layers.map((_, i) => ({ x: i === 0 ? 1 : 0, v: 0 }));
+
+  // Camera tilt (drag + pointer parallax)
+  let dragTiltX = 0;
+  let dragTiltY = 0;
+  let ptrX = 0;
+  let ptrY = 0;
+  let camX = 0;
+  let camY = 0;
+  let dragging = false;
+  let dragMoved = false;
+  let lastPtrX = 0;
+  let lastPtrY = 0;
+  let hitPolygons = [];
+
+  function isoProject(x, y, z, cx, cy, scale, yaw, pitch) {
     const rx = x * Math.cos(yaw) - y * Math.sin(yaw);
     const ry = x * Math.sin(yaw) + y * Math.cos(yaw);
     return {
@@ -174,29 +279,31 @@
     };
   }
 
-  function drawPlateGlyph(index, cx, cy, z, scale, isActive) {
-    const stroke = isActive ? "#E5A952" : "rgba(180, 190, 206, 0.42)";
-    const fill = isActive ? "rgba(229, 169, 82, 0.22)" : "rgba(255, 255, 255, 0.04)";
+  function drawPlateGlyph(index, cx, cy, z, scale, yaw, pitch, hot) {
+    const r = Math.round(180 + (229 - 180) * hot);
+    const g = Math.round(190 + (169 - 190) * hot);
+    const b = Math.round(206 + (82 - 206) * hot);
+    const alpha = 0.36 + 0.64 * hot;
+    const stroke = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+    const fill = `rgba(${r},${g},${b},${(0.04 + 0.18 * hot).toFixed(3)})`;
     ctx.strokeStyle = stroke;
     ctx.fillStyle = fill;
-    ctx.lineWidth = isActive ? 1.8 : 1.1;
+    ctx.lineWidth = 1.1 + 0.7 * hot;
 
-    const p = (x, y) => isoProject(x, y, z + 0.015, cx, cy, scale);
+    const p = (x, y) => isoProject(x, y, z + 0.015, cx, cy, scale, yaw, pitch);
 
     if (index === 0) {
-      // Play triangle inside frame
       const a = p(-0.22, -0.24);
-      const b = p(0.32, 0);
+      const bPt = p(0.32, 0);
       const c = p(-0.22, 0.24);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
+      ctx.lineTo(bPt.x, bPt.y);
       ctx.lineTo(c.x, c.y);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
     } else if (index === 1) {
-      // Audio waveform bars + timeline lines
       const bars = [-0.4, -0.2, 0, 0.2, 0.4];
       const heights = [0.16, 0.34, 0.46, 0.28, 0.18];
       bars.forEach((bx, idx) => {
@@ -209,7 +316,6 @@
         ctx.stroke();
       });
     } else if (index === 2) {
-      // Branching two-pattern split (Pattern 1 + Pattern 2)
       const root = p(-0.46, 0);
       const mid = p(-0.08, 0);
       const topBranch = p(0.42, -0.32);
@@ -223,12 +329,11 @@
       ctx.stroke();
       [root, topBranch, botBranch].forEach((pt) => {
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, isActive ? 4.2 : 2.8, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 2.8 + 1.4 * hot, 0, Math.PI * 2);
         ctx.fillStyle = stroke;
         ctx.fill();
       });
     } else if (index === 3) {
-      // SKILL.md document lines
       [-0.3, -0.1, 0.1, 0.3].forEach((row, rIdx) => {
         const len = rIdx === 0 ? 0.36 : rIdx === 3 ? 0.2 : 0.48;
         const l1 = p(-0.44, row);
@@ -239,7 +344,6 @@
         ctx.stroke();
       });
     } else {
-      // Reuse check / active grid nodes
       const pts = [
         p(-0.32, -0.32), p(0.32, -0.32),
         p(-0.32, 0.32), p(0.32, 0.32),
@@ -255,14 +359,14 @@
       ctx.stroke();
       pts.forEach((pt) => {
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, isActive ? 3.8 : 2.5, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 2.5 + 1.3 * hot, 0, Math.PI * 2);
         ctx.fillStyle = stroke;
         ctx.fill();
       });
     }
   }
 
-  function drawScene() {
+  function drawFrame(timeSec, dt) {
     const rect = stageEl.getBoundingClientRect();
     const w = Math.max(1, Math.floor(rect.width));
     const h = Math.max(1, Math.floor(rect.height));
@@ -276,49 +380,131 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    // Smoothly approach tilt targets
-    tiltX += (targetTiltX - tiltX) * (reducedMotion ? 1 : 0.14);
-    tiltY += (targetTiltY - tiltY) * (reducedMotion ? 1 : 0.14);
+    const active = shownIndex();
+
+    // Advance auto-tour & continuous rail progress fill
+    if (!reducedMotion && !isHeld() && !document.hidden) {
+      state.tourElapsed += dt;
+      if (state.tourElapsed >= INTERVAL) {
+        state.tourElapsed = 0;
+        state.cycle = (state.cycle + 1) % N;
+        syncTextState();
+      }
+    }
+
+    if (fillEl && !reducedMotion) {
+      const frac = isHeld()
+        ? (N > 1 ? active / (N - 1) : 1)
+        : (active + Math.min(state.tourElapsed / INTERVAL, 1) * (active < N - 1 ? 1 : 0)) / Math.max(N - 1, 1);
+      fillEl.style.transform = `scaleY(${Math.max(0, Math.min(1, frac)).toFixed(4)})`;
+    }
+
+    // Update damped springs for each plate
+    for (let i = 0; i < N; i++) {
+      const target = i === active ? 1 : 0;
+      if (reducedMotion) {
+        plateLift[i].x = target;
+        plateHot[i].x = target;
+      } else {
+        [plateLift[i].x, plateLift[i].v] = spring(plateLift[i].x, plateLift[i].v, target, 140, 18, dt);
+        [plateHot[i].x, plateHot[i].v] = spring(plateHot[i].x, plateHot[i].v, target, 120, 19, dt);
+      }
+    }
+
+    // Subtle living camera sway (±5 deg) + pointer parallax (±3 deg) + drag
+    const sway = reducedMotion ? 0 : Math.sin(timeSec * 0.45) * 0.085;
+    const goalX = dragTiltX + ptrX * 0.06;
+    const goalY = dragTiltY + ptrY * 0.04;
+    camX += (goalX - camX) * (reducedMotion ? 1 : Math.min(1, dt * 8));
+    camY += (goalY - camY) * (reducedMotion ? 1 : Math.min(1, dt * 8));
+
+    const yaw = 0.72 + sway + camX * 0.24;
+    const pitch = 0.54 + camY * 0.14;
 
     const compact = w < 460;
     const cx = compact ? w * 0.44 : w * 0.38;
-    const cy = h * 0.54;
-    const scale = compact ? Math.min(w * 0.22, h * 0.23, 88) : Math.min(w * 0.22, h * 0.25, 124);
+    const cy = h * 0.55;
+    const scale = compact ? Math.min(w * 0.22, h * 0.23, 88) : Math.min(w * 0.22, h * 0.25, 122);
     const half = 0.92;
     const thickness = 0.085;
     const gap = 0.44;
-    const totalHeight = (layers.length - 1) * gap;
+    const totalHeight = (N - 1) * gap;
+
+    // Subtle isometric floor grid beneath the bottom plate
+    const floorZ = -totalHeight * 0.5 - 0.36;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+    ctx.lineWidth = 1;
+    for (let g = -1.6; g <= 1.61; g += 0.4) {
+      const a1 = isoProject(g, -1.6, floorZ, cx, cy, scale, yaw, pitch);
+      const a2 = isoProject(g, 1.6, floorZ, cx, cy, scale, yaw, pitch);
+      ctx.beginPath();
+      ctx.moveTo(a1.x, a1.y);
+      ctx.lineTo(a2.x, a2.y);
+      ctx.stroke();
+
+      const b1 = isoProject(-1.6, g, floorZ, cx, cy, scale, yaw, pitch);
+      const b2 = isoProject(1.6, g, floorZ, cx, cy, scale, yaw, pitch);
+      ctx.beginPath();
+      ctx.moveTo(b1.x, b1.y);
+      ctx.lineTo(b2.x, b2.y);
+      ctx.stroke();
+    }
 
     hitPolygons = [];
 
-    // Draw from bottom layer (index 4) to top layer (index 0)
-    for (let i = layers.length - 1; i >= 0; i--) {
-      const isActive = i === activeIndex;
-      const baseZ = (layers.length - 1 - i) * gap - totalHeight * 0.5;
-      const lift = isActive ? 0.12 : 0;
+    // Draw plates bottom-to-top (index N-1 down to 0)
+    for (let i = N - 1; i >= 0; i--) {
+      const hot = Math.max(0, Math.min(1, plateHot[i].x));
+      const lift = plateLift[i].x * 0.14;
+      const baseZ = (N - 1 - i) * gap - totalHeight * 0.5;
       const z = baseZ + lift;
 
       const corners = [
-        isoProject(-half, -half, z, cx, cy, scale),
-        isoProject(half, -half, z, cx, cy, scale),
-        isoProject(half, half, z, cx, cy, scale),
-        isoProject(-half, half, z, cx, cy, scale),
+        isoProject(-half, -half, z, cx, cy, scale, yaw, pitch),
+        isoProject(half, -half, z, cx, cy, scale, yaw, pitch),
+        isoProject(half, half, z, cx, cy, scale, yaw, pitch),
+        isoProject(-half, half, z, cx, cy, scale, yaw, pitch),
       ];
       const botCorners = [
-        isoProject(-half, -half, z - thickness, cx, cy, scale),
-        isoProject(half, -half, z - thickness, cx, cy, scale),
-        isoProject(half, half, z - thickness, cx, cy, scale),
-        isoProject(-half, half, z - thickness, cx, cy, scale),
+        isoProject(-half, -half, z - thickness, cx, cy, scale, yaw, pitch),
+        isoProject(half, -half, z - thickness, cx, cy, scale, yaw, pitch),
+        isoProject(half, half, z - thickness, cx, cy, scale, yaw, pitch),
+        isoProject(-half, half, z - thickness, cx, cy, scale, yaw, pitch),
       ];
 
-      // Side bevel faces (front-right & front-left)
+      // Traveling signal pulses between plates (3 subtle vertical rails)
+      if (!reducedMotion && i > 0) {
+        const ports = [[-0.52, -0.52], [0, -0.58], [0.52, -0.52]];
+        ports.forEach(([px, py], pIdx) => {
+          const zStart = baseZ + 0.02;
+          const zEnd = baseZ + gap - thickness;
+          const p0 = isoProject(px, py, zStart, cx, cy, scale, yaw, pitch);
+          const p1 = isoProject(px, py, zEnd, cx, cy, scale, yaw, pitch);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+          ctx.stroke();
+
+          const phase = ((timeSec * 0.55 + pIdx * 0.33 + i * 0.19) % 1);
+          const pulseZ = zEnd - phase * (zEnd - zStart);
+          const pt = isoProject(px, py, pulseZ, cx, cy, scale, yaw, pitch);
+          ctx.fillStyle = `rgba(229, 169, 82, ${(0.22 + 0.45 * Math.sin(phase * Math.PI)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Front-right & front-left beveled edges
       ctx.beginPath();
       ctx.moveTo(corners[1].x, corners[1].y);
       ctx.lineTo(corners[2].x, corners[2].y);
       ctx.lineTo(botCorners[2].x, botCorners[2].y);
       ctx.lineTo(botCorners[1].x, botCorners[1].y);
       ctx.closePath();
-      ctx.fillStyle = isActive ? "rgba(229, 169, 82, 0.24)" : "rgba(255, 255, 255, 0.045)";
+      ctx.fillStyle = `rgba(${Math.round(255 + (229 - 255) * hot)},${Math.round(255 + (169 - 255) * hot)},${Math.round(255 + (82 - 255) * hot)},${(0.045 + 0.21 * hot).toFixed(3)})`;
       ctx.fill();
 
       ctx.beginPath();
@@ -327,10 +513,10 @@
       ctx.lineTo(botCorners[3].x, botCorners[3].y);
       ctx.lineTo(botCorners[2].x, botCorners[2].y);
       ctx.closePath();
-      ctx.fillStyle = isActive ? "rgba(229, 169, 82, 0.14)" : "rgba(255, 255, 255, 0.025)";
+      ctx.fillStyle = `rgba(${Math.round(255 + (229 - 255) * hot)},${Math.round(255 + (169 - 255) * hot)},${Math.round(255 + (82 - 255) * hot)},${(0.025 + 0.12 * hot).toFixed(3)})`;
       ctx.fill();
 
-      // Top face
+      // Top plate face
       ctx.beginPath();
       ctx.moveTo(corners[0].x, corners[0].y);
       ctx.lineTo(corners[1].x, corners[1].y);
@@ -338,37 +524,28 @@
       ctx.lineTo(corners[3].x, corners[3].y);
       ctx.closePath();
 
-      ctx.fillStyle = isActive ? "rgba(26, 29, 38, 0.96)" : "rgba(18, 20, 26, 0.88)";
+      const bgR = Math.round(18 + 9 * hot);
+      const bgG = Math.round(20 + 10 * hot);
+      const bgB = Math.round(26 + 13 * hot);
+      ctx.fillStyle = `rgba(${bgR},${bgG},${bgB},${(0.88 + 0.09 * hot).toFixed(3)})`;
       ctx.fill();
-      ctx.lineWidth = isActive ? 1.6 : 1;
-      ctx.strokeStyle = isActive ? "#E5A952" : "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 1 + 0.65 * hot;
+      ctx.strokeStyle = hot > 0.05
+        ? `rgba(${Math.round(255 + (229 - 255) * hot)},${Math.round(255 + (169 - 255) * hot)},${Math.round(255 + (82 - 255) * hot)},${(0.15 + 0.85 * hot).toFixed(3)})`
+        : "rgba(255, 255, 255, 0.14)";
       ctx.stroke();
 
-      // Subtle inner schematic glyph
-      drawPlateGlyph(i, cx, cy, z, scale, isActive);
+      drawPlateGlyph(i, cx, cy, z, scale, yaw, pitch, hot);
 
-      // Layer callout on right edge (compact number on narrow viewports so it never clips)
-      const tagPt = isoProject(half + 0.14, 0, z, cx, cy, scale);
+      // Right-edge layer label (compact number on narrow viewports so it never clips)
+      const tagPt = isoProject(half + 0.14, 0, z, cx, cy, scale, yaw, pitch);
       ctx.font = `500 11.5px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isActive ? "#E5A952" : "rgba(167, 175, 190, 0.65)";
+      ctx.fillStyle = `rgba(${Math.round(167 + (229 - 167) * hot)},${Math.round(175 + (169 - 175) * hot)},${Math.round(190 + (82 - 190) * hot)},${(0.62 + 0.38 * hot).toFixed(3)})`;
       ctx.textBaseline = "middle";
       const label = compact ? layers[i].num : `${layers[i].num} ${layers[i].title}`;
       ctx.fillText(label, tagPt.x + 8, tagPt.y);
 
       hitPolygons.push({ index: i, corners });
-    }
-
-    const moving = Math.abs(targetTiltX - tiltX) > 0.002 || Math.abs(targetTiltY - tiltY) > 0.002;
-    if (moving && !reducedMotion) {
-      rafId = requestAnimationFrame(drawScene);
-    } else {
-      rafId = null;
-    }
-  }
-
-  function requestDraw() {
-    if (!rafId) {
-      rafId = requestAnimationFrame(drawScene);
     }
   }
 
@@ -383,8 +560,6 @@
     return inside;
   }
 
-  let dragMoved = false;
-
   stageEl.addEventListener("pointerdown", (e) => {
     dragging = true;
     dragMoved = false;
@@ -394,15 +569,25 @@
   });
 
   stageEl.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - lastPtrX;
-    const dy = e.clientY - lastPtrY;
-    if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
-    lastPtrX = e.clientX;
-    lastPtrY = e.clientY;
-    targetTiltX = Math.max(-1, Math.min(1, targetTiltX + dx * 0.006));
-    targetTiltY = Math.max(-0.8, Math.min(0.8, targetTiltY + dy * 0.006));
-    requestDraw();
+    const rect = stageEl.getBoundingClientRect();
+    if (dragging) {
+      const dx = e.clientX - lastPtrX;
+      const dy = e.clientY - lastPtrY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+      dragTiltX = Math.max(-1, Math.min(1, dragTiltX + dx * 0.006));
+      dragTiltY = Math.max(-0.8, Math.min(0.8, dragTiltY + dy * 0.006));
+      if (reducedMotion) drawFrame(0, 0);
+    } else if (e.pointerType === "mouse") {
+      ptrX = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
+      ptrY = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
+    }
+  });
+
+  stageEl.addEventListener("pointerleave", () => {
+    ptrX = 0;
+    ptrY = 0;
   });
 
   stageEl.addEventListener("pointerup", (e) => {
@@ -416,10 +601,9 @@
       const rect = stageEl.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
-      // Check top-most rendered polygons first (reverse order of draw)
       for (let k = hitPolygons.length - 1; k >= 0; k--) {
         if (pointInQuad(px, py, hitPolygons[k].corners)) {
-          setActive(hitPolygons[k].index, true);
+          pinLayer(hitPolygons[k].index);
           break;
         }
       }
@@ -430,13 +614,34 @@
     dragging = false;
   });
 
-  if (typeof ResizeObserver !== "undefined") {
-    new ResizeObserver(() => requestDraw()).observe(stageEl);
-  } else {
-    window.addEventListener("resize", requestDraw);
+  // Only animate while stage is near viewport to save battery/CPU
+  let inView = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+      },
+      { rootMargin: "120px 0px" }
+    ).observe(stageEl);
   }
 
-  updateUI();
-  scheduleTour();
-  requestDraw();
+  let lastTs = performance.now();
+  function tick(ts) {
+    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (inView && !document.hidden) {
+      drawFrame(ts / 1000, dt);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  syncTextState();
+  drawFrame(0, 0);
+  canvas.classList.add("ready");
+
+  if (!reducedMotion) {
+    requestAnimationFrame(tick);
+  } else if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => drawFrame(0, 0)).observe(stageEl);
+  }
 })();

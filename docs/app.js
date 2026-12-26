@@ -188,27 +188,4 @@
       dialogImg.removeAttribute("src");
     });
   }
-
-  // 6. Subtle Scroll Reveals
-  const revealEls = Array.from(document.querySelectorAll(".reveal"));
-  if (
-    revealEls.length &&
-    "IntersectionObserver" in window &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const revealObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    revealEls.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("in"));
-  }
 })();

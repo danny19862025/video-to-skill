@@ -1,5 +1,9 @@
 /* Interactive 5-Layer Isometric Pipeline Stage
-   Adapted from the Agent Layer Stack pattern (MIT) for video-to-skill */
+   Follows gentoo-gui-installer's stack animation rules:
+   - Word-by-word masked headline reveal (.w > .wi) with on / out / off states
+   - Blur-rise body & metric reveal (.fade)
+   - Diamond SVG rail beads (.bead) + continuous rail progress fill
+   - Subtle radial ambient glow + SVG film grain behind the isometric canvas */
 
 .sf {
   --bg: #0D0F14;
@@ -8,6 +12,7 @@
   --acc: #E5A952;
   --line: rgba(255, 255, 255, 0.14);
   --bead: rgba(255, 255, 255, 0.36);
+  --glow-pct: 12%;
 
   position: relative;
   width: 100%;
@@ -39,16 +44,19 @@
 
 .sf-item {
   grid-area: 1 / 1;
-  opacity: 0;
-  transform: translateY(10px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   pointer-events: none;
-  transition: opacity 380ms var(--ease), transform 460ms var(--ease);
 }
 
-.sf-item[data-active="true"] {
-  opacity: 1;
-  transform: none;
+.sf-item[data-state="on"] {
   pointer-events: auto;
+}
+
+.sf-item[data-state="off"] {
+  visibility: hidden;
 }
 
 .sf-kicker {
@@ -61,12 +69,12 @@
 .sf-item h2, .sf-item h3 {
   font-family: var(--sans);
   font-weight: 500;
-  font-stretch: 108%;
+  font-stretch: 112%;
   font-size: clamp(30px, 3.6vw, 48px);
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--fg);
-  margin-bottom: 16px;
+  text-wrap: balance;
 }
 
 .sf-item em {
@@ -76,31 +84,109 @@
 }
 
 .sf-item p {
-  font-size: 16px;
+  font-size: 16.5px;
   line-height: 1.55;
   color: var(--mut);
   max-width: 410px;
+  margin-top: 18px;
+  text-wrap: pretty;
 }
 
 .sf-metric {
   margin-top: 14px;
   font-family: var(--mono);
   font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--acc);
 }
 
+/* Word-by-word masked reveal (matching gentoo-gui-installer stack.css) */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.1em 0.08em 0.18em 0;
+  margin: -0.1em -0.08em -0.18em 0;
+}
+
+.wi {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 115%, 0);
+  transition: transform 0.95s cubic-bezier(0.16, 0.84, 0.18, 1) calc(var(--i) * 34ms + 60ms),
+    opacity 0.45s ease calc(var(--i) * 34ms + 60ms);
+}
+
+.sf-item[data-state="on"] .wi {
+  transform: none;
+  opacity: 1;
+}
+
+.sf-item[data-state="out"] .wi {
+  transform: translate3d(0, -115%, 0);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.55, 0, 0.75, 0.2) calc(var(--i) * 14ms),
+    opacity 0.26s ease calc(var(--i) * 14ms);
+}
+
+.sf-item[data-state="off"] .wi,
+.sf-item[data-state="off"] .fade {
+  transition: none;
+}
+
+.fade {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  filter: blur(5px);
+  --t: calc(var(--d, 0) * 90ms + 300ms);
+  transition: opacity 0.7s ease var(--t),
+    transform 0.9s cubic-bezier(0.16, 0.84, 0.18, 1) var(--t),
+    filter 0.7s ease var(--t);
+}
+
+.sf-item[data-state="on"] .fade {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.sf-item[data-state="out"] .fade {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+  filter: blur(4px);
+  transition: opacity 0.3s ease, transform 0.4s ease, filter 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wi, .fade {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+  .sf-item[data-state="on"] .wi,
+  .sf-item[data-state="on"] .fade {
+    opacity: 1;
+  }
+  .sf-item[data-state="out"] .wi,
+  .sf-item[data-state="out"] .fade {
+    opacity: 0;
+  }
+}
+
+/* Layer rail & diamond beads */
 .sf-controls {
   margin-top: 32px;
   position: relative;
-  padding-left: 26px;
+  padding-left: 28px;
 }
 
 .sf-rail, .sf-fill {
   position: absolute;
   left: 6px;
-  top: 8px;
+  top: 9px;
   width: 1px;
-  height: 156px;
+  height: 152px;
   background: var(--line);
 }
 
@@ -108,13 +194,26 @@
   background: var(--acc);
   transform-origin: 50% 0;
   transform: scaleY(0);
-  transition: transform 420ms var(--ease);
+}
+
+.sf-cap {
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 5px;
+  background: var(--line);
 }
 
 .sf-list {
   list-style: none;
   display: grid;
-  gap: 4px;
+  gap: 2px;
+}
+
+.sf-list li {
+  height: 32px;
 }
 
 .sf-step {
@@ -122,11 +221,13 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 100%;
-  padding: 5px 0;
+  width: fit-content;
+  max-width: 100%;
+  height: 100%;
+  padding: 0;
   text-align: left;
   color: var(--mut);
-  transition: color 180ms var(--ease);
+  transition: color 300ms var(--ease);
 }
 
 .sf-step:hover, .sf-step.on {
@@ -137,7 +238,9 @@
   font-family: var(--mono);
   font-size: 12px;
   min-width: 24px;
+  font-variant-numeric: tabular-nums;
   color: var(--mut);
+  transition: color 300ms var(--ease);
 }
 
 .sf-step.on .n {
@@ -149,27 +252,30 @@
   font-weight: 500;
 }
 
-.sf-dot {
+.sf-bead {
   position: absolute;
-  left: -24px;
+  left: -28px;
   top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1.5px solid var(--bead);
-  transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+  margin-top: -6.5px;
+  overflow: visible;
 }
 
-.sf-step.past .sf-dot {
-  background: var(--mut);
-  border-color: var(--mut);
+.sf-bead path {
+  fill: var(--bg);
+  stroke: var(--bead);
+  stroke-width: 1;
+  transition: fill 400ms var(--ease), stroke 400ms var(--ease);
 }
 
-.sf-step.on .sf-dot {
-  background: var(--acc);
-  border-color: var(--acc);
+.sf-step.past .sf-bead path {
+  fill: var(--mut);
+  stroke: var(--mut);
+}
+
+.sf-step.on .sf-bead path {
+  fill: var(--acc);
+  stroke: var(--acc);
+  filter: drop-shadow(0 0 5px rgba(229, 169, 82, 0.7));
 }
 
 .sf-tour-row {
@@ -205,6 +311,7 @@
   color: var(--ink-3);
 }
 
+/* Stage with radial glow & subtle grain */
 .sf-stage-wrap {
   position: relative;
   flex: 1 1 0%;
@@ -229,10 +336,41 @@
   cursor: grabbing;
 }
 
-.sf-stage canvas {
+.sf-grain, .sf-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sf-grain {
   width: 100%;
   height: 100%;
   display: block;
+  opacity: 0.04;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+
+.sf-glow {
+  background: radial-gradient(
+    42% 38% at 44% 50%,
+    color-mix(in srgb, var(--acc) var(--glow-pct), transparent),
+    transparent 72%
+  );
+}
+
+.sf-stage canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 800ms var(--ease);
+}
+
+.sf-stage canvas.ready {
+  opacity: 1;
 }
 
 @media (max-width: 960px) {

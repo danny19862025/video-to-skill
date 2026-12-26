@@ -17,6 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="stack.css">
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -95,22 +96,31 @@
         <div class="sf-controls">
           <span class="sf-rail" aria-hidden="true"></span>
           <span class="sf-fill" id="sf-fill" aria-hidden="true"></span>
+          <span class="sf-cap" aria-hidden="true"></span>
           <ol class="sf-list" id="sf-list"></ol>
           <div class="sf-tour-row">
             <button type="button" class="sf-pause" id="sf-pause" aria-pressed="false">Pause tour</button>
-            <span class="sf-hint">Click any layer or drag the stack</span>
+            <span class="sf-hint">Hover or click a layer, or drag the stack</span>
           </div>
         </div>
       </div>
 
       <div class="sf-stage-wrap">
         <div class="sf-stage" id="sf-stage">
+          <svg class="sf-grain" aria-hidden="true">
+            <filter id="sf-grain-filter" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#sf-grain-filter)"/>
+          </svg>
+          <div class="sf-glow" aria-hidden="true"></div>
           <canvas id="sf-canvas" role="img" aria-label="Interactive isometric five-layer diagram: video link, multimodal watch, pattern split, SKILL.md file, and automatic reuse"></canvas>
         </div>
       </div>
     </section>
 
-    <section class="section wrap reveal" id="patterns">
+    <section class="section wrap" id="patterns">
       <div class="section-head">
         <h2>Two clear paths, one skill.</h2>
         <p class="lede">Every video you share follows one of two clean patterns — or both at the same time. Switch below to inspect the exact path, visual diagram, and prompt for each pattern.</p>
@@ -247,7 +257,7 @@
       </div>
     </section>
 
-    <section class="section wrap reveal" id="guide">
+    <section class="section wrap" id="guide">
       <div class="section-head">
         <h2>Step-by-step setup guide.</h2>
         <p class="lede">Install once in under two minutes, then teach your agent from any video. Check off steps as you go — your progress stays saved in this browser.</p>
@@ -462,7 +472,7 @@ python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
       </div>
     </section>
 
-    <section class="section wrap reveal" id="agents">
+    <section class="section wrap" id="agents">
       <div class="section-head">
         <h2>One skill folder, every AI agent.</h2>
         <p class="lede">Every agent reads the exact same <code>SKILL.md</code>, reference templates, and helper script — only the install folder changes.</p>
@@ -524,7 +534,7 @@ python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
       </div>
     </section>
 
-    <section class="section wrap reveal" id="help">
+    <section class="section wrap" id="help">
       <div class="section-head">
         <h2>Questions &amp; troubleshooting.</h2>
       </div>
@@ -616,5 +626,6 @@ python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
   </script>
   <script src="stack.js"></script>
   <script src="app.js"></script>
+  <script src="motion.js"></script>
 </body>
 </html>
