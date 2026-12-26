@@ -2,6 +2,8 @@
 
 **Give your AI agent a video link — and let it turn that video into a reusable skill.**
 
+**[Open the interactive step-by-step website →](https://danny19862025.github.io/video-to-skill/)**
+
 Instead of writing long prompts over and over again, you just show your AI agent a video once. The AI watches both the **visuals** and the **audio**, saves what it learned into a clean `SKILL.md` file, and reuses it automatically in future chats.
 
 Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**, **Windsurf**, and any other AI coding agent that reads skill/rule files.

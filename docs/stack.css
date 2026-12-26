@@ -1,0 +1,255 @@
+/* Interactive 5-Layer Isometric Pipeline Stage
+   Adapted from the Agent Layer Stack pattern (MIT) for video-to-skill */
+
+.sf {
+  --bg: #0D0F14;
+  --fg: #F4F5F7;
+  --mut: #99A1B2;
+  --acc: #E5A952;
+  --line: rgba(255, 255, 255, 0.14);
+  --bead: rgba(255, 255, 255, 0.36);
+
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 72px auto 0;
+  padding: 56px 48px;
+  border-radius: 24px;
+  background: var(--bg);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.sf-panel {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 430px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 490px;
+}
+
+.sf-slot {
+  display: grid;
+}
+
+.sf-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 380ms var(--ease), transform 460ms var(--ease);
+}
+
+.sf-item[data-active="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.sf-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--acc);
+  margin-bottom: 12px;
+}
+
+.sf-item h2, .sf-item h3 {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-stretch: 108%;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+
+.sf-item em {
+  font-style: normal;
+  font-weight: 400;
+  color: #B4BECE;
+}
+
+.sf-item p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--mut);
+  max-width: 410px;
+}
+
+.sf-metric {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--acc);
+}
+
+.sf-controls {
+  margin-top: 32px;
+  position: relative;
+  padding-left: 26px;
+}
+
+.sf-rail, .sf-fill {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 1px;
+  height: 156px;
+  background: var(--line);
+}
+
+.sf-fill {
+  background: var(--acc);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 420ms var(--ease);
+}
+
+.sf-list {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.sf-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 0;
+  text-align: left;
+  color: var(--mut);
+  transition: color 180ms var(--ease);
+}
+
+.sf-step:hover, .sf-step.on {
+  color: var(--fg);
+}
+
+.sf-step .n {
+  font-family: var(--mono);
+  font-size: 12px;
+  min-width: 24px;
+  color: var(--mut);
+}
+
+.sf-step.on .n {
+  color: var(--acc);
+}
+
+.sf-step .t {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+.sf-dot {
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--bead);
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease);
+}
+
+.sf-step.past .sf-dot {
+  background: var(--mut);
+  border-color: var(--mut);
+}
+
+.sf-step.on .sf-dot {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+
+.sf-tour-row {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mut);
+  transition: color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.sf-pause:hover {
+  color: var(--fg);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.sf-hint {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.sf-stage-wrap {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf-stage {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.sf-stage:active {
+  cursor: grabbing;
+}
+
+.sf-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 960px) {
+  .sf {
+    flex-direction: column;
+    padding: 32px 24px;
+    margin-inline: 18px;
+    width: auto;
+  }
+  .sf-panel {
+    flex: none;
+    min-height: 0;
+  }
+  .sf-stage-wrap {
+    min-height: 320px;
+  }
+  .sf-stage {
+    height: 320px;
+  }
+}

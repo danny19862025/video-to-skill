@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video-to-Skill — Turn any video link into an AI agent skill</title>
+  <meta name="description" content="Give your AI agent a video link and turn it into a reusable SKILL.md. Learn daily-task workflows (Pattern 1) or extract video effects, animations, and transitions as a reusable style skill (Pattern 2) for Antigravity, Claude Code, OpenAI Codex, and Cursor.">
+  <meta name="theme-color" content="#090A0D">
+  <meta property="og:title" content="Video-to-Skill — Turn any video link into an AI agent skill">
+  <meta property="og:description" content="Two reusable skill patterns for Antigravity, Claude Code, OpenAI Codex, and Cursor: learn daily-task workflows or copy video effects and animations from any sample video.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danny19862025.github.io/video-to-skill/">
+  <link rel="canonical" href="https://danny19862025.github.io/video-to-skill/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="stack.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="brand">
+      <img src="assets/favicon.svg" width="26" height="26" alt="">
+      <span>video-to-skill</span>
+    </a>
+    <div class="nav-links">
+      <a href="#pipeline">How it works</a>
+      <a href="#patterns">Two patterns</a>
+      <a href="#guide">Setup guide</a>
+      <a href="#agents">All agents</a>
+      <a href="#help">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://github.com/danny19862025/video-to-skill" class="btn btn-ghost btn-sm">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.3l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="#guide" class="btn btn-primary btn-sm">Start guide</a>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Show your AI a video.<br><span>Keep the skill forever.</span></h1>
+        <p class="lede">Paste a YouTube link, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
+        <div class="cta-row">
+          <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
+          <a href="https://github.com/danny19862025/video-to-skill" class="btn btn-ghost">Browse repo on GitHub</a>
+        </div>
+        <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
+      </div>
+
+      <div class="scene">
+        <div class="term" role="img" aria-label="Terminal showing the one-command installer copying video-to-skill into Antigravity, Claude Code, and Codex">
+          <div class="term-bar">
+            <span>terminal — install.sh</span>
+            <div class="term-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <pre aria-hidden="true"><b>$</b> git clone https://github.com/danny19862025/video-to-skill.git
+<b>$</b> cd video-to-skill &amp;&amp; ./install.sh all
+
+<i>&gt;&gt;&gt;</i> Installed video-to-skill -&gt; ~/.gemini/config/skills/video-to-skill
+<i>&gt;&gt;&gt;</i> Installed video-to-skill -&gt; ~/.claude/skills/video-to-skill
+<i>&gt;&gt;&gt;</i> Installed video-to-skill -&gt; ~/.codex/skills/video-to-skill
+<span class="dim">Done! Open your AI agent and paste a video link to start.</span></pre>
+        </div>
+
+        <figure class="scene-card">
+          <button type="button" data-lightbox-src="assets/overview-hero.jpg" data-lightbox-caption="Overview: Paste a video link -> AI watches visuals &amp; audio -> Saves Pattern 1 (Daily-Task Skill) or Pattern 2 (Video-Style Skill)">
+            <img src="assets/overview-hero.jpg" width="1408" height="768" alt="Overview diagram showing a video link entering an AI agent and splitting into Pattern 1 Daily-Task Skill and Pattern 2 Video-Style Skill">
+            <span class="scene-caption">
+              <span>Both skill patterns at a glance</span>
+              <span>Click to enlarge</span>
+            </span>
+          </button>
+        </figure>
+      </div>
+    </header>
+
+    <dl class="specs">
+      <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
+      <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
+      <div><dt>Video inputs</dt><dd>YouTube, Google Drive, or MP4</dd></div>
+      <div><dt>Output format</dt><dd>Portable SKILL.md + templates</dd></div>
+    </dl>
+
+    <section class="sf" id="pipeline" aria-label="Five stages from a video link to automatic reuse">
+      <div class="sf-panel">
+        <div class="sf-slot" id="sf-slot"></div>
+
+        <div class="sf-controls">
+          <span class="sf-rail" aria-hidden="true"></span>
+          <span class="sf-fill" id="sf-fill" aria-hidden="true"></span>
+          <ol class="sf-list" id="sf-list"></ol>
+          <div class="sf-tour-row">
+            <button type="button" class="sf-pause" id="sf-pause" aria-pressed="false">Pause tour</button>
+            <span class="sf-hint">Click any layer or drag the stack</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sf-stage-wrap">
+        <div class="sf-stage" id="sf-stage">
+          <canvas id="sf-canvas" role="img" aria-label="Interactive isometric five-layer diagram: video link, multimodal watch, pattern split, SKILL.md file, and automatic reuse"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="patterns">
+      <div class="section-head">
+        <h2>Two clear paths, one skill.</h2>
+        <p class="lede">Every video you share follows one of two clean patterns — or both at the same time. Switch below to inspect the exact path, visual diagram, and prompt for each pattern.</p>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Skill patterns">
+        <button type="button" class="seg-btn" role="tab" id="tab-p1" aria-selected="true" aria-controls="panel-p1">Pattern 1: Daily-Task Skill</button>
+        <button type="button" class="seg-btn" role="tab" id="tab-p2" aria-selected="false" aria-controls="panel-p2">Pattern 2: Video-Style &amp; Effects Skill</button>
+      </div>
+
+      <div class="pattern-panel" id="panel-p1" role="tabpanel" aria-labelledby="tab-p1">
+        <div class="pattern-grid">
+          <div class="diagram-frame">
+            <button type="button" class="diagram-trigger" data-lightbox-src="assets/pattern-1-daily-task.jpg" data-lightbox-caption="Pattern 1: Daily-Task Skill — Share link, AI watches screen + narration, saves SKILL.md, applies automatically in daily work">
+              <img src="assets/pattern-1-daily-task.jpg" width="1408" height="768" alt="Four-step diagram of Pattern 1: Share Link, AI Watches, Saves SKILL.md, Daily Reuse">
+              <span class="diagram-bar">
+                <span>Pattern 1 flow — Watch, Learn, Reuse</span>
+                <span>Enlarge</span>
+              </span>
+            </button>
+          </div>
+
+          <div>
+            <ol class="path-list">
+              <li>
+                <div>
+                  <h4>Share a tutorial or walkthrough link</h4>
+                  <p>Paste any YouTube tutorial, Loom recording, Google Drive video, or local MP4 that teaches a repeatable workflow.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>AI watches screen actions and narration</h4>
+                  <p>It captures concrete commands, formulas, UI paths, shortcuts, decision rules, and mistakes to avoid — skipping intros and fluff.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>Saves a standalone SKILL.md file</h4>
+                  <p>Writes a clean skill (such as <code>weekly-report-builder/SKILL.md</code>) with trigger phrases, ordered steps, templates, and a verification checklist.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>Reuses it automatically in daily work</h4>
+                  <p>In future chats, ask for the task in plain English. Your agent loads the saved skill and runs the exact method without re-explaining.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-label">Copy-paste prompt (Pattern 1)</span>
+                <button type="button" class="copy-btn" data-copy-target="prompt-p1">Copy</button>
+              </div>
+              <p id="prompt-p1">Watch this video &lt;VIDEO_LINK&gt; and turn what it teaches into a reusable daily-task skill so you can follow these exact steps whenever I ask for this task.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-panel" id="panel-p2" role="tabpanel" aria-labelledby="tab-p2" hidden>
+        <div class="pattern-grid">
+          <div class="diagram-frame">
+            <button type="button" class="diagram-trigger" data-lightbox-src="assets/pattern-2-video-style.jpg" data-lightbox-caption="Pattern 2: Video-Style Skill — Sample Video -> Extract 8-Dimension Style DNA -> Save video-style.md -> Create matching videos on any new topic">
+              <img src="assets/pattern-2-video-style.jpg" width="1408" height="768" alt="Four-step diagram of Pattern 2: Sample Video, Extract Style DNA, Save Style Skill, Create New Video">
+              <span class="diagram-bar">
+                <span>Pattern 2 flow — Sample to Style DNA</span>
+                <span>Enlarge</span>
+              </span>
+            </button>
+          </div>
+
+          <div>
+            <ol class="path-list">
+              <li>
+                <div>
+                  <h4>Share a sample video you want to match</h4>
+                  <p>Give your AI a reel, Short, promo, or motion-graphics clip whose look, animations, and pacing you want to replicate.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>AI extracts all 8 Style DNA dimensions</h4>
+                  <p>Separates the visual craft from the original topic so the style applies cleanly to any new subject later.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>Saves a video-style-&lt;name&gt; skill</h4>
+                  <p>Packages palette tokens, beat map, easing curves, caption rules, prompt templates, and an optional 3-second reference clip.</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h4>Creates new videos matching the sample</h4>
+                  <p>Ask for a video on a new topic using that style. Your agent builds it via AI video generation, Remotion/FFmpeg motion graphics, or a hybrid pipeline.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="prompt-card">
+              <div class="prompt-head">
+                <span class="prompt-label">Copy-paste prompt (Pattern 2)</span>
+                <button type="button" class="copy-btn" data-copy-target="prompt-p2">Copy</button>
+              </div>
+              <p id="prompt-p2">Watch this sample video &lt;VIDEO_LINK&gt; and save its effects, animations, transitions, captions, color grade, and pacing as a reusable video-style skill.</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="dna-grid" aria-label="Eight Style DNA dimensions">
+          <div class="dna-item"><dt>1. Color &amp; lighting</dt><dd>Aspect ratio, palette hexes, contrast, glow, and surface texture.</dd></div>
+          <div class="dna-item"><dt>2. Camera &amp; framing</dt><dd>Shot sizes, push-ins, whip-pans, parallax, and speed ramps.</dd></div>
+          <div class="dna-item"><dt>3. Pacing &amp; beat map</dt><dd>0-3s hook structure, shot length cadence, and scene timeline.</dd></div>
+          <div class="dna-item"><dt>4. Transitions &amp; cuts</dt><dd>Beat cuts, zoom-throughs, match cuts, wipes, and J/L audio cuts.</dd></div>
+          <div class="dna-item"><dt>5. Animations &amp; easing</dt><dd>Spring pop-ins, UI cards, stagger timing, and cubic-bezier feel.</dd></div>
+          <div class="dna-item"><dt>6. VFX &amp; overlays</dt><dd>Bloom, motion blur, chromatic aberration, particles, and masks.</dd></div>
+          <div class="dna-item"><dt>7. Typography</dt><dd>Font character, casing, shadows, and word-by-word highlight style.</dd></div>
+          <div class="dna-item"><dt>8. Audio &amp; SFX sync</dt><dd>Music tempo/mood plus whooshes, pops, and risers on cuts.</dd></div>
+        </dl>
+      </div>
+
+      <div class="sub-visual">
+        <div class="diagram-frame">
+          <button type="button" class="diagram-trigger" data-lightbox-src="assets/chat-walkthrough-demo.jpg" data-lightbox-caption="Real conversation demo: Left shows learning and reusing a Daily-Task Skill; Right shows saving a Video-Style Skill and creating a new promo in that exact style">
+            <img src="assets/chat-walkthrough-demo.jpg" width="1408" height="768" alt="Side-by-side chat mockup showing Example A Daily-Task Skill and Example B Video-Style Skill">
+            <span class="diagram-bar">
+              <span>How you actually talk to your AI agent (Example A &amp; Example B)</span>
+              <span>Enlarge</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="guide">
+      <div class="section-head">
+        <h2>Step-by-step setup guide.</h2>
+        <p class="lede">Install once in under two minutes, then teach your agent from any video. Check off steps as you go — your progress stays saved in this browser.</p>
+      </div>
+
+      <div class="guide-layout">
+        <aside class="guide-rail" aria-label="Guide sections">
+          <div class="guide-rail-title">Guide chapters</div>
+          <ul class="guide-nav" id="guide-nav">
+            <li><a href="#part-1" class="active">1. Install the skill</a></li>
+            <li><a href="#part-2">2. Video access setup</a></li>
+            <li><a href="#part-3">3. Run Pattern 1</a></li>
+            <li><a href="#part-4">4. Run Pattern 2</a></li>
+          </ul>
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span>Progress</span>
+              <span id="progress-count">0 / 8</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="guide-parts">
+          <section class="part" id="part-1">
+            <h3>Part 1: Install for your AI agent</h3>
+            <ol>
+              <li class="step-card" data-step="1">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 01</span>
+                    <h4>Download the repository</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>Clone the public repository to your machine and make the installer executable:</p>
+                <div class="code-block">
+                  <pre><code id="cmd-clone">git clone https://github.com/danny19862025/video-to-skill.git
+cd video-to-skill
+chmod +x install.sh</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-clone">Copy</button>
+                </div>
+              </li>
+
+              <li class="step-card" data-step="2">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 02</span>
+                    <h4>Pick your AI agent and install</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>One skill folder works across every major agent. Choose your agent below to see the exact command and target path:</p>
+
+                <div class="agent-tabs" role="tablist" aria-label="Choose your AI agent">
+                  <button type="button" class="agent-tab" role="tab" id="atab-agy" aria-selected="true" aria-controls="apanel-agy">Antigravity</button>
+                  <button type="button" class="agent-tab" role="tab" id="atab-claude" aria-selected="false" aria-controls="apanel-claude">Claude Code</button>
+                  <button type="button" class="agent-tab" role="tab" id="atab-codex" aria-selected="false" aria-controls="apanel-codex">OpenAI Codex</button>
+                  <button type="button" class="agent-tab" role="tab" id="atab-cursor" aria-selected="false" aria-controls="apanel-cursor">Cursor &amp; Others</button>
+                </div>
+
+                <div class="agent-panel" id="apanel-agy" role="tabpanel" aria-labelledby="atab-agy">
+                  <p>Installs globally into <code>~/.gemini/config/skills/video-to-skill</code> (or use <code>./install.sh workspace</code> for a single repo’s <code>.agents/skills/</code>):</p>
+                  <div class="code-block">
+                    <pre><code id="cmd-agy">./install.sh antigravity</code></pre>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-agy">Copy</button>
+                  </div>
+                  <p class="note">Antigravity also includes a built-in <code>save_skill</code> tool, so every new skill learned from a video is registered automatically for future sessions.</p>
+                </div>
+
+                <div class="agent-panel" id="apanel-claude" role="tabpanel" aria-labelledby="atab-claude" hidden>
+                  <p>Installs globally into <code>~/.claude/skills/video-to-skill</code> so every Claude Code terminal session discovers it:</p>
+                  <div class="code-block">
+                    <pre><code id="cmd-claude">./install.sh claude</code></pre>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-claude">Copy</button>
+                  </div>
+                  <p class="note">Using Claude Desktop or Web? Upload <code>skills/video-to-skill/SKILL.md</code> and the two files in <code>references/</code> to your Claude Project Knowledge.</p>
+                </div>
+
+                <div class="agent-panel" id="apanel-codex" role="tabpanel" aria-labelledby="atab-codex" hidden>
+                  <p>Installs globally into <code>~/.codex/skills/video-to-skill</code>, or run <code>./install.sh workspace</code> inside a project to place it at <code>.agents/skills/video-to-skill</code>:</p>
+                  <div class="code-block">
+                    <pre><code id="cmd-codex">./install.sh codex
+# Or inside a shared repository:
+./install.sh workspace</code></pre>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-codex">Copy</button>
+                  </div>
+                </div>
+
+                <div class="agent-panel" id="apanel-cursor" role="tabpanel" aria-labelledby="atab-cursor" hidden>
+                  <p>Run inside your project directory to create <code>.cursor/rules/video-to-skill.mdc</code> and copy the helper templates and script to <code>.agents/skills/video-to-skill</code>:</p>
+                  <div class="code-block">
+                    <pre><code id="cmd-cursor">./install.sh cursor</code></pre>
+                    <button type="button" class="copy-btn" data-copy-target="cmd-cursor">Copy</button>
+                  </div>
+                  <p class="note">For Windsurf, Copilot, Cline, or Aider, copy <code>skills/video-to-skill/</code> into <code>.agents/skills/video-to-skill/</code> and reference it in <code>AGENTS.md</code>.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-2">
+            <h3>Part 2: Choose how your AI watches videos</h3>
+            <ol>
+              <li class="step-card" data-step="3">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 03</span>
+                    <h4>For YouTube links: install Gemini API CLI (recommended)</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>Using <code>gemini-api analyze -i "&lt;YOUTUBE_URL&gt;"</code> lets your agent watch YouTube video and audio directly through the official Gemini API — avoiding YouTube bot-verification blocks and skipping downloads:</p>
+                <div class="code-block">
+                  <pre><code id="cmd-gemini">curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+export GEMINI_API_KEY="your-api-key"</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-gemini">Copy</button>
+                </div>
+              </li>
+
+              <li class="step-card" data-step="4">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 04</span>
+                    <h4>For local MP4s or Google Drive: optional ffmpeg helper</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>No API key is required for local MP4 files or Google Drive videos. Installing <code>ffmpeg</code> lets the bundled <code>extract_video_samples.py</code> script extract keyframes, scene cuts, and a normalized 3-second reference clip:</p>
+                <div class="code-block">
+                  <pre><code id="cmd-ffmpeg"># macOS:    brew install ffmpeg
+# Ubuntu:   sudo apt-get update &amp;&amp; sudo apt-get install -y ffmpeg
+
+python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
+  --out-dir ./video_analysis --keyframes 12 --clip-start 0 --clip-duration 3</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-ffmpeg">Copy</button>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-3">
+            <h3>Part 3: Run Pattern 1 (Daily-Task Skill)</h3>
+            <ol>
+              <li class="step-card" data-step="5">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 05</span>
+                    <h4>Feed a tutorial video to your agent</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>Open a chat in your AI agent and paste the tutorial link:</p>
+                <div class="code-block wrap-text">
+                  <pre><code id="cmd-p1-learn">Watch https://youtube.com/watch?v=... and turn what it teaches into a daily-task skill I can reuse automatically.</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-p1-learn">Copy</button>
+                </div>
+              </li>
+
+              <li class="step-card" data-step="6">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 06</span>
+                    <h4>Use the saved skill in daily work</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>The agent replies with the new skill name (for example <code>weekly-report-builder</code>). Next time you need that task, ask naturally — your agent activates the skill automatically.</p>
+                <p>See a complete example output in <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/daily-task-example/SKILL.md">examples/daily-task-example/SKILL.md</a>.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-4">
+            <h3>Part 4: Run Pattern 2 (Video-Style &amp; Effects Skill)</h3>
+            <ol>
+              <li class="step-card" data-step="7">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 07</span>
+                    <h4>Extract a sample video’s Style DNA</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>Share any sample reel, Short, or promo video and ask for a video-style skill:</p>
+                <div class="code-block wrap-text">
+                  <pre><code id="cmd-p2-learn">Watch this sample video &lt;VIDEO_LINK_OR_MP4&gt; and save its effects, animations, transitions, captions, and pacing as a reusable video-style skill.</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-p2-learn">Copy</button>
+                </div>
+              </li>
+
+              <li class="step-card" data-step="8">
+                <div class="step-top">
+                  <div class="step-title-group">
+                    <span class="step-num">Step 08</span>
+                    <h4>Create new videos matching that sample</h4>
+                  </div>
+                  <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
+                </div>
+                <p>Whenever you want a new video in that exact style on a different topic, reference the saved <code>video-style-*</code> skill:</p>
+                <div class="code-block wrap-text">
+                  <pre><code id="cmd-p2-use">Create a 10-second vertical promo video for my new app using the video-style-neon-kinetic-reel skill — match its transitions, animations, captions, and pacing.</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-p2-use">Copy</button>
+                </div>
+                <p>See a complete example output in <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-example/SKILL.md">examples/video-style-example/SKILL.md</a>.</p>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="agents">
+      <div class="section-head">
+        <h2>One skill folder, every AI agent.</h2>
+        <p class="lede">Every agent reads the exact same <code>SKILL.md</code>, reference templates, and helper script — only the install folder changes.</p>
+      </div>
+
+      <div class="diagram-frame diagram-spacer">
+        <button type="button" class="diagram-trigger" data-lightbox-src="assets/multi-agent-setup.jpg" data-lightbox-caption="Multi-agent folder map: one video-to-skill folder deploys cleanly to Antigravity, Claude Code, OpenAI Codex, and Cursor">
+          <img src="assets/multi-agent-setup.jpg" width="1408" height="768" alt="Architecture diagram showing one video-to-skill folder fanning out to Antigravity, Claude Code, OpenAI Codex, and Cursor paths">
+          <span class="diagram-bar">
+            <span>Multi-agent deployment map</span>
+            <span>Enlarge</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="AI agent install paths">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">AI Agent</th>
+              <th scope="col">Global Skill Path</th>
+              <th scope="col">Project / Team Path</th>
+              <th scope="col">Installer Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Antigravity</td>
+              <td><code>~/.gemini/config/skills/video-to-skill/</code></td>
+              <td><code>.agents/skills/video-to-skill/</code></td>
+              <td><code>./install.sh antigravity</code></td>
+            </tr>
+            <tr>
+              <td>Claude Code</td>
+              <td><code>~/.claude/skills/video-to-skill/</code></td>
+              <td><code>.claude/skills/video-to-skill/</code></td>
+              <td><code>./install.sh claude</code></td>
+            </tr>
+            <tr>
+              <td>OpenAI Codex</td>
+              <td><code>~/.codex/skills/video-to-skill/</code></td>
+              <td><code>.agents/skills/video-to-skill/</code></td>
+              <td><code>./install.sh codex</code></td>
+            </tr>
+            <tr>
+              <td>Cursor</td>
+              <td><code>.cursor/rules/video-to-skill.mdc</code></td>
+              <td><code>.agents/skills/video-to-skill/</code></td>
+              <td><code>./install.sh cursor</code></td>
+            </tr>
+            <tr>
+              <td>Windsurf / Copilot / Others</td>
+              <td>Reference in <code>AGENTS.md</code></td>
+              <td><code>.agents/skills/video-to-skill/</code></td>
+              <td><code>./install.sh workspace</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="help">
+      <div class="section-head">
+        <h2>Questions &amp; troubleshooting.</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Why did YouTube block my AI agent with a bot check or HTTP 403?</summary>
+          <p>Cloud servers and unauthenticated downloaders are often gated by YouTube’s sign-in / bot verification prompt. Two clean fixes: (1) set <code>GEMINI_API_KEY</code> so your agent watches YouTube links directly via <code>gemini-api analyze -i "&lt;URL&gt;"</code>, or (2) download the <code>.mp4</code> on your own device and upload it to chat or Google Drive.</p>
+        </details>
+        <details>
+          <summary>Can I use video-to-skill without a Gemini API key?</summary>
+          <p>Yes. Any local <code>.mp4</code>, uploaded video, or Google Drive file works with zero API keys. Your AI agent inspects the video directly and can use the included <code>extract_video_samples.py</code> script with <code>ffmpeg</code> to pull keyframes and a 3-second reference clip.</p>
+        </details>
+        <details>
+          <summary>Can I extract BOTH a Daily-Task Skill and a Video-Style Skill from one video?</summary>
+          <p>Yes. Just tell your agent: <em>“Watch this video and create both a daily-task skill for the workflow it teaches and a video-style skill for its effects and animations.”</em></p>
+        </details>
+        <details>
+          <summary>Can I combine effects from two different sample videos?</summary>
+          <p>Yes. Save a <code>video-style-*</code> skill from the first sample video, then give your agent a second sample video and ask it to merge specific elements (for example, keeping the transitions from video 1 while updating the caption style to match video 2).</p>
+        </details>
+        <details>
+          <summary>How do I share learned skills with my team?</summary>
+          <p>Save the generated <code>SKILL.md</code> files under <code>.agents/skills/&lt;skill-name&gt;/</code> (or <code>.claude/skills/&lt;skill-name&gt;/</code>) inside your Git repository. Everyone who pulls the repo automatically gets the same skills.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Open source under the <a href="https://github.com/danny19862025/video-to-skill/blob/main/LICENSE">MIT License</a>. Source code, templates, and installer live at <a href="https://github.com/danny19862025/video-to-skill">github.com/danny19862025/video-to-skill</a>.</p>
+    <p>Interactive five-layer pipeline stage concept inspired by <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a> (MIT) and the editorial guide layout of <a href="https://danny19862025.github.io/gentoo-gui-installer/">gentoo-gui-installer</a>.</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">Diagram preview</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="lightbox-close">Close</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+
+  <script type="application/json" id="pipeline-data">
+  {
+    "layers": [
+      {
+        "num": "01",
+        "title": "Video link",
+        "kicker": "Stage 01 — Input",
+        "head": "Start with any *video link*.",
+        "body": "Paste a YouTube URL, a Google Drive file, or a local MP4. No manual prompt writing or timecoded notes required.",
+        "metric": "YouTube, Drive, or local MP4"
+      },
+      {
+        "num": "02",
+        "title": "Multimodal watch",
+        "kicker": "Stage 02 — Inspection",
+        "head": "AI watches *frames and audio*.",
+        "body": "Instead of skimming a title, the agent inspects on-screen commands, motion curves, transitions, captions, and sound cues.",
+        "metric": "Visual frames + spoken narration + SFX"
+      },
+      {
+        "num": "03",
+        "title": "Pattern split",
+        "kicker": "Stage 03 — Extraction",
+        "head": "Pick *workflow* or *video style*.",
+        "body": "Pattern 1 distills repeatable steps for daily tasks. Pattern 2 extracts 8-dimension Style DNA separated from the original topic.",
+        "metric": "Daily-Task Skill or 8-Dimension Style DNA"
+      },
+      {
+        "num": "04",
+        "title": "SKILL.md file",
+        "kicker": "Stage 04 — Persistence",
+        "head": "Saved as a portable *SKILL.md*.",
+        "body": "Stored in your agent’s skills folder with clear trigger rules, templates, checklists, and optional 3-second reference clips.",
+        "metric": "Antigravity, Claude Code, Codex, Cursor"
+      },
+      {
+        "num": "05",
+        "title": "Automatic reuse",
+        "kicker": "Stage 05 — Execution",
+        "head": "Reused in *every future chat*.",
+        "body": "Ask for the task in plain English or request a new video on any topic in that style — your agent loads the skill automatically.",
+        "metric": "Teach once, run anywhere"
+      }
+    ]
+  }
+  </script>
+  <script src="stack.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
