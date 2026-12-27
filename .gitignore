@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 video_analysis/
 *.mp4
+!examples/**/assets/ref_clip_3s.mp4
 *.mov
 *.webm
 .env
