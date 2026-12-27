@@ -303,6 +303,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-3d-desk-diorama-reel`](examples/video-style-3d-desk-diorama-reel/SKILL.md) | `9:16` vertical warm-lit 3D desk diorama (`#392A23` / `#443759` glow) framed by `#121212` grid bands, upper-frame periwinkle (`#5083D6`) 2-dot selection-box captions, expressive bottom cartoon host, physical comedy props, ~96–105 BPM funk groove + foley SFX | *"Create a 45-second vertical app review Reel in the `video-style-3d-desk-diorama-reel` style — open with a warm desk dolly push, use upper-frame periwinkle 2-dot selection-box captions above the diorama, add a playful physical desk prop, and pair with a punchy funk groove."* |
 | [`video-style-editorial-graph-paper-reel`](examples/video-style-editorial-graph-paper-reel/SKILL.md) | `9:16` vertical light-mode warm cream graph paper (`#F2EEE4`) with debossed scrolling numerals, glossy 3D clay racing bars & Sankey ribbons (`#CA4D1C`, `#DA8322`, `#CB2D74`, `#449D95`, `#1B1C1E`), persistent 14-day timeline scrubber, split-flap odometers, pill-badged black editorial captions, and zero-music VO + tactile physical foley SFX | *"Create a 45-second vertical growth-metrics Reel in the `video-style-editorial-graph-paper-reel` style — race glossy 3D terracotta and charcoal clay bars across warm cream graph paper, roll a mechanical split-flap odometer to my milestone number, finish with glossy 3D Sankey ribbons, and use zero-music VO + mechanical foley."* |
 | [`video-style-dark-light-benchmark-reel`](examples/video-style-dark-light-benchmark-reel/SKILL.md) | `9:16` vertical avatar-free dual-mode software benchmark flipping sharply between obsidian-ember dark mode (`#0A090E` / `#FC691D`) for split-screen stopwatch races, ember particle bursts, and encrypted LAN beams, and ice-white light mode (`#E3F1FD`) for code/hardware deep-dives & clean UX demos — paired with adaptive `#3B83E7` 2-dot captions and zero-music VO + mechanical/digital foley SFX | *"Create a 60-second vertical software launch Reel in the `video-style-dark-light-benchmark-reel` style — open with a dark-mode split-screen stopwatch speed race and ember particle burst, flip into crisp ice-white light mode for a front-on code & CPU/RAM breakdown, and use adaptive blue 2-dot captions with zero-music foley SFX."* |
+| [`video-style-glass-stack-blueprint-reel`](examples/video-style-glass-stack-blueprint-reel/SKILL.md) | `9:16` vertical dual-world explainer morphing between an obsidian smoked-glass 3D architectural stack (`#101010`, copper glow `#CB866F`, `$0.00` rim counters, mini-CRTs, brushed-gold `#CCA15A` analog VU meter) and crisp white CAD drafting blueprints (`#F9F9F9` + `#B84446` red-ink circles/stamps) — anchored by a bottom cartoon host, `#4679E1` 2-dot captions, and upbeat electronic synth underscore + mechanical SFX | *"Create a 60-second vertical developer-tool Reel in the `video-style-glass-stack-blueprint-reel` style — open on an obsidian smoked-glass 3D architectural stack, flip to a white CAD blueprint with red-ink stamps for honest caveats, morph back with a rolling `$0.00` counter and brushed-gold analog VU meter, and pair with an upbeat electronic underscore."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -315,6 +316,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`phonebox-android-dev-deck`](examples/phonebox-android-dev-deck/SKILL.md) | Turning an old Android 5+ phone into a local desktop control deck & Claude Code / Codex / Cursor approval companion with PhoneBox (`github.com/ersinkoc/phonebox`) | *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."* |
 | [`claude-instagram-trial-reels-growth`](examples/claude-instagram-trial-reels-growth/SKILL.md) | High-velocity Instagram Trial Reels testing with Claude + Ripping (up to 10 Trial Reels/day across 5 framing angles, second-by-second skip drop-off audits, and `$20/day` ad boost only after `100K` organic views) | *"Walk me through the `claude-instagram-trial-reels-growth` workflow: generate 5 framing angles for my product's Trial Reels, give me the Take 2 skip-timestamp audit template, and outline the 100K-view / $20-per-day boost gate."* |
 | [`rustyfiles-fast-file-manager`](examples/rustyfiles-fast-file-manager/SKILL.md) | Installing & using open-source `rustyfiles` (`github.com/gelenmedya/rustyfiles`, MIT) for fast Rust bulk copies, encrypted offline LAN `Send with Ferry` transfers, Spacebar inline video preview, native `.zip`/`.rar` browsing, and reversible `Rules for Downloads` | *"Walk me through verifying and setting up `rustyfiles` from GitHub, configuring `Send with Ferry` between my Windows PC and MacBook, and setting up reversible `Rules for Downloads` sorting."* |
+| [`agent-reach-internet-skill`](examples/agent-reach-internet-skill/SKILL.md) | Auditing, installing, and responsibly using open-source Agent Reach (`github.com/Panniantong/Agent-Reach`, MIT) for API-key-free platform research and "Hype vs Legit" Reddit/Twitter tool vetting with ToS & account-safety guardrails | *"Walk me through auditing and installing `Panniantong/Agent-Reach` in Claude Code, explain the experimental-channel and ToS caveats, and give me the Hype vs Legit pre-purchase audit prompt."* |
 
 ---
 
@@ -343,7 +345,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all 13 example skills
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 15 example skills
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -358,7 +360,9 @@ video-to-skill/
     ├── claude-instagram-trial-reels-growth/SKILL.md   # Daily-task skill: Claude + Ripping Trial Reels 10x/day growth loop
     ├── video-style-editorial-graph-paper-reel/        # Video-style skill + 3s clip & keyframes (9:16 editorial graph paper)
     ├── rustyfiles-fast-file-manager/SKILL.md          # Daily-task skill: rustyfiles Rust file manager, Ferry LAN & rules
-    └── video-style-dark-light-benchmark-reel/         # Video-style skill + 3s clip & keyframes (9:16 dual-mode benchmark)
+    ├── video-style-dark-light-benchmark-reel/         # Video-style skill + 3s clip & keyframes (9:16 dual-mode benchmark)
+    ├── agent-reach-internet-skill/SKILL.md            # Daily-task skill: Agent Reach API-key-free research & Hype-vs-Legit audit
+    └── video-style-glass-stack-blueprint-reel/        # Video-style skill + 3s clip & keyframes (9:16 smoked-glass & CAD blueprint)
 ```
 
 ---

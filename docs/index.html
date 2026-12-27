@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 13 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 15 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>13 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>15 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,12 +261,12 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Thirteen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+        <p class="lede">Fifteen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (6)</button>
-        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (7)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (7)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (8)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
@@ -510,6 +510,46 @@
               </div>
             </div>
           </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/glass-stack-poster.jpg" aria-label="3-second motion preview of smoked-glass stack and CAD blueprint Reel style">
+                <source src="assets/examples/glass-stack-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Glass &lt;-&gt; CAD · Host</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-glass-stack-blueprint-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #101010, #F9F9F9, #CB866F, #B84446, #CCA15A">
+                  <span style="background:#101010"></span>
+                  <span style="background:#F9F9F9"></span>
+                  <span style="background:#CB866F"></span>
+                  <span style="background:#CCA15A"></span>
+                </span>
+              </div>
+              <h3>Smoked-Glass Stack &amp; CAD Blueprint Reel</h3>
+              <p class="ex-desc">Dual-world tech explainer morphing between an obsidian smoked-glass 3D stack (copper core glow, <code>$0.00</code> rim counters, mini-CRTs, brushed-gold analog VU meter) and white CAD drafting blueprints with red-ink stamps, bottom cartoon host, blue 2-dot captions, and synth underscore.</p>
+              <ul class="ex-tags">
+                <li>Smoked-glass 3D stack</li>
+                <li>CAD + red stamps</li>
+                <li>Analog VU meter</li>
+                <li>Synth + mechanical SFX</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-glass-stack">Copy</button>
+                </div>
+                <p id="ex-p-glass-stack">Create a 60-second vertical developer-tool Reel in the video-style-glass-stack-blueprint-reel style — open on an obsidian smoked-glass 3D architectural stack, flip to a white CAD blueprint with red-ink stamps for honest caveats, morph back with a rolling $0.00 counter and brushed-gold analog VU meter, and pair with an upbeat electronic underscore.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-glass-stack-blueprint-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/glass-stack-poster.jpg" data-lightbox-caption="Smoked-Glass Stack &amp; CAD Blueprint Reel — Translucent 3D obsidian stack, brushed-gold HYPE/LEGIT analog VU meter, cartoon host, and #4679E1 2-dot caption">Inspect frame</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -692,6 +732,32 @@
               </div>
               <div class="ex-foot">
                 <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/rustyfiles-fast-file-manager/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">agent-reach-internet-skill</span>
+              </div>
+              <h3>Agent Reach Internet &amp; Tool-Vetting</h3>
+              <p class="ex-desc">Audits and installs open-source <code>Panniantong/Agent-Reach</code> (MIT) for API-key-free platform research (YouTube, Reddit, LinkedIn, X, Instagram) and “Hype vs Legit” pre-purchase tool vetting — with explicit ToS, experimental-channel, and account-safety guardrails.</p>
+              <ul class="ex-tags">
+                <li>MIT · No API keys</li>
+                <li>Hype vs Legit audit</li>
+                <li>ToS &amp; safety guardrails</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-agent-reach">Copy</button>
+                </div>
+                <p id="ex-p-agent-reach">Walk me through auditing and installing Panniantong/Agent-Reach in Claude Code, explain the experimental-channel and ToS caveats, and give me the Hype vs Legit pre-purchase audit prompt.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/agent-reach-internet-skill/SKILL.md">View SKILL.md -&gt;</a>
                 <span>Pattern 1 · Daily-Task</span>
               </div>
             </div>
