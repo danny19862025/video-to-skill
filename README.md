@@ -300,6 +300,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-obsidian-amber-explainer`](examples/video-style-obsidian-amber-explainer/SKILL.md) | `16:9` `60fps` dark-obsidian (`#06070A`) & warm-amber (`#E0A64D`) kinetic UI explainer; pixel-mosaic amber chapter wipes, shockwave ring reveal, 5-stage top stepper, live-typed terminal, 120 BPM instrumental synth-pop + UI SFX (no voiceover) | *"Create a 30-second product launch video for my CLI app in the `video-style-obsidian-amber-explainer` style with an amber shockwave reveal, pixel-mosaic chapter wipe, and live-typed terminal demo."* |
 | [`video-style-voxel-brick-ui-reel`](examples/video-style-voxel-brick-ui-reel/SKILL.md) | `9:16` vertical 3D studded LEGO-style voxel-brick UI diorama across 4 chapter palettes (crimson, terracotta, cobalt, emerald); 3D brick-shatter swarm transitions, dual-layer headlines + captions, seamless loop, ~225–240 WPM VO + synth-arpeggio underscore | *"Create a 45-second vertical tech Reel explaining my app in the `video-style-voxel-brick-ui-reel` style with 3D studded-brick frames, voxel-swarm shatter transitions, and a seamless loop ending."* |
 | [`video-style-neon-lime-avatar-explainer`](examples/video-style-neon-lime-avatar-explainer/SKILL.md) | `9:16` vertical dark-carbon grid (`#0B0A0F`) & electric acid-lime (`#CEF842`) tech HUD with bottom-anchored animated cartoon host, glowing hexagonal honeycomb diagrams, Figma-style 2-dot selection-box captions, zero-music VO + crisp UI/sci-fi SFX | *"Create a 45-second vertical AI workflow Reel for my tool in the `video-style-neon-lime-avatar-explainer` style with a glowing acid-lime hexagonal honeycomb, 2-dot selection-box captions, and zero-music VO + UI SFX."* |
+| [`video-style-3d-desk-diorama-reel`](examples/video-style-3d-desk-diorama-reel/SKILL.md) | `9:16` vertical warm-lit 3D desk diorama (`#392A23` / `#443759` glow) framed by `#121212` grid bands, upper-frame periwinkle (`#5083D6`) 2-dot selection-box captions, expressive bottom cartoon host, physical comedy props, ~96–105 BPM funk groove + foley SFX | *"Create a 45-second vertical app review Reel in the `video-style-3d-desk-diorama-reel` style — open with a warm desk dolly push, use upper-frame periwinkle 2-dot selection-box captions above the diorama, add a playful physical desk prop, and pair with a punchy funk groove."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -308,6 +309,8 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-to-skill-setup`](examples/video-to-skill-setup/SKILL.md) | Installing `video-to-skill` across all 6 agent targets, checking YouTube / MP4-MOV / Google Drive prerequisites, and picking prompt templates | *"Help me install `video-to-skill` for Cursor and tell me what prerequisites I need for a YouTube link vs a local MP4."* |
 | [`claude-youtube-channel-automation`](examples/claude-youtube-channel-automation/SKILL.md) | Installing the 12-skill YouTube agent pack in Claude Code (`github.com/pedrambuilds/youtube-agent-skill`) and connecting Chrome to audit YouTube Studio retention drop-offs | *"Walk me through setting up the 12-skill YouTube agent pack in Claude Code and connecting Chrome to audit my YouTube Studio retention drops."* |
 | [`claude-instagram-agent-workflow`](examples/claude-instagram-agent-workflow/SKILL.md) | Installing the 13-skill Instagram agent pack in Claude (`github.com/Jakeschincariol/instagram-agent-skill`), configuring `templates/voice.md`, and running `/ig-reel`, `/ig-profile`, `/ig-plan`, and `/ig-viral` | *"Help me set up the 13-skill Instagram agent pack in Claude, configure `templates/voice.md`, and use `/ig-viral` and `/ig-plan` for this week's Reels."* |
+| [`antigravity-reels-studio-workflow`](examples/antigravity-reels-studio-workflow/SKILL.md) | Setting up a free animated Reels studio in Google Antigravity (`Reels Studio` folder, HyperFrames + FFmpeg + Whisper + Edge TTS, `reel-style.md` Always-on rule, and 1-prompt audio rendering) | *"Help me set up the free `Reels Studio` workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on `reel-style.md` rule."* |
+| [`phonebox-android-dev-deck`](examples/phonebox-android-dev-deck/SKILL.md) | Turning an old Android 5+ phone into a local desktop control deck & Claude Code / Codex / Cursor approval companion with PhoneBox (`github.com/ersinkoc/phonebox`) | *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."* |
 
 ---
 
@@ -344,7 +347,10 @@ video-to-skill/
     ├── claude-youtube-channel-automation/SKILL.md     # Daily-task skill: 12-skill YouTube & retention-audit workflow
     ├── video-style-voxel-brick-ui-reel/               # Video-style skill + 3s clip & keyframes (9:16 3D voxel-brick)
     ├── claude-instagram-agent-workflow/SKILL.md       # Daily-task skill: 13-skill Instagram & /ig-viral workflow
-    └── video-style-neon-lime-avatar-explainer/        # Video-style skill + 3s clip & keyframes (9:16 neon-lime avatar)
+    ├── video-style-neon-lime-avatar-explainer/        # Video-style skill + 3s clip & keyframes (9:16 neon-lime avatar)
+    ├── antigravity-reels-studio-workflow/SKILL.md     # Daily-task skill: free Antigravity Reels Studio (4 tools + rule)
+    ├── phonebox-android-dev-deck/SKILL.md             # Daily-task skill: PhoneBox Android desk & AI coding deck
+    └── video-style-3d-desk-diorama-reel/              # Video-style skill + 3s clip & keyframes (9:16 3D desk diorama)
 ```
 
 ---

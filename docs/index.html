@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 6 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 9 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>6 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>9 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,16 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Six real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+        <p class="lede">Nine real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (3)</button>
-        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (3)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (4)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (5)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
-        <div class="examples-grid">
+        <div class="examples-grid is-two-col">
           <article class="ex-card">
             <div class="ex-media is-landscape">
               <video muted loop playsinline preload="metadata" poster="assets/examples/obsidian-amber-poster.jpg" aria-label="3-second motion preview of obsidian-amber explainer style">
@@ -390,6 +390,46 @@
               </div>
             </div>
           </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/desk-diorama-poster.jpg" aria-label="3-second motion preview of 3D desk-diorama Reel style">
+                <source src="assets/examples/desk-diorama-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D Diorama · Funk</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-3d-desk-diorama-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #121212, #392A23, #443759, #5083D6">
+                  <span style="background:#121212"></span>
+                  <span style="background:#392A23"></span>
+                  <span style="background:#443759"></span>
+                  <span style="background:#5083D6"></span>
+                </span>
+              </div>
+              <h3>3D Illustrated Desk-Diorama Reel</h3>
+              <p class="ex-desc">Moody warm-lit developer desk stage sandwiched between dark grid bands, upper-frame periwinkle 2-dot Figma selection-box captions, expressive bottom cartoon host, physical desk comedy props, and ~96–105 BPM funk groove + foley SFX.</p>
+              <ul class="ex-tags">
+                <li>3D desk diorama</li>
+                <li>Top blue 2-dot box</li>
+                <li>Physical comedy props</li>
+                <li>Funk groove + foley</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-diorama">Copy</button>
+                </div>
+                <p id="ex-p-diorama">Create a 45-second vertical app review Reel in the video-style-3d-desk-diorama-reel style — open with a warm desk dolly push, use upper-frame periwinkle 2-dot selection-box captions above the diorama, add a playful physical desk prop, and pair with a punchy funk groove.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-3d-desk-diorama-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/desk-diorama-poster.jpg" data-lightbox-caption="3D Desk-Diorama Reel — 3-zone vertical layout: upper #121212 grid caption band, warm desk-lamp monitor &amp; dark dashboard, bottom cartoon host">Inspect frame</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -468,6 +508,58 @@
               </div>
               <div class="ex-foot">
                 <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/claude-instagram-agent-workflow/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">antigravity-reels-studio-workflow</span>
+              </div>
+              <h3>Antigravity Free Reels Studio</h3>
+              <p class="ex-desc">Sets up the <code>Reels Studio</code> workspace (<code>raw videos</code>, <code>style reference</code>, <code>export</code>), installs HyperFrames, FFmpeg, Whisper, and Edge TTS, saves a viral-Reel <code>reel-style.md</code> Always-on rule, and renders from <code>voice.mp3</code>.</p>
+              <ul class="ex-tags">
+                <li>HyperFrames + FFmpeg</li>
+                <li>Whisper + Edge TTS</li>
+                <li>Always-on rule</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-agy-reels">Copy</button>
+                </div>
+                <p id="ex-p-agy-reels">Help me set up the free Reels Studio workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on reel-style.md rule.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/antigravity-reels-studio-workflow/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">phonebox-android-dev-deck</span>
+              </div>
+              <h3>PhoneBox Android AI Coding Deck</h3>
+              <p class="ex-desc">Turns an old Android 5+ phone into a local USB/Wi-Fi desktop deck (124 widgets, CPU process killer, volume, shortcuts) plus remote Allow/Deny hooks and session quota gauges for Claude Code, Codex, and Cursor.</p>
+              <ul class="ex-tags">
+                <li>Android 5+ · USB/Wi-Fi</li>
+                <li>Allow/Deny hooks</li>
+                <li>Quota &amp; CPU deck</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-phonebox">Copy</button>
+                </div>
+                <p id="ex-p-phonebox">Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/phonebox-android-dev-deck/SKILL.md">View SKILL.md -&gt;</a>
                 <span>Pattern 1 · Daily-Task</span>
               </div>
             </div>

@@ -50,30 +50,51 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   >
   > *"Generate a 10-second vertical promo using `video-style-neon-lime-avatar-explainer` and its bundled `assets/ref_clip_3s.mp4` honeycomb burst reference."*
 
+### 4. [`video-style-3d-desk-diorama-reel`](video-style-3d-desk-diorama-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical warm-lit 3D illustrated developer desk diorama (`#392A23` wood + `#443759` violet ambient glow) framed between dark `#121212` coordinate-grid bands, upper-frame periwinkle-blue (`#5083D6`) 2-dot Figma selection-box captions, expressive bottom-center cartoon host, playful physical desk comedy props, and punchy ~96–105 BPM funk-groove music + rapid-fire ~210–215 WPM voiceover + foley SFX.
+- **Example Prompts:**
+  > *"Create a 45-second vertical app review Reel in the `video-style-3d-desk-diorama-reel` style — open with a warm desk dolly push, use upper-frame periwinkle 2-dot selection-box captions above the diorama, add a playful physical desk prop, and pair with a punchy funk groove."*
+  >
+  > *"Generate a 10-second vertical teaser using `video-style-3d-desk-diorama-reel` and its bundled `assets/ref_clip_3s.mp4` floating-widgets reference clip."*
+
 ---
 
 ## Daily-Task Skills (Pattern 1)
 
-### 4. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
+### 5. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
 - **What It Teaches:** Installing `video-to-skill` across Claude Code, Antigravity, Codex, Cursor, workspace, or all targets; checking per-source prerequisites (YouTube, local MP4/MOV, Google Drive); and selecting the exact prompt template for daily-task, video-style, or combined runs.
 - **Example Prompts:**
   > *"Help me install `video-to-skill` for Cursor and tell me what prerequisites I need before feeding it a YouTube link vs a local MP4."*
   >
   > *"Give me the exact prompt template to extract both a daily-task skill and a video-style skill from one Google Drive video."*
 
-### 5. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
+### 6. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
 - **What It Teaches:** Auditing and installing the 12-skill YouTube agent pack in Claude Code (`github.com/pedrambuilds/youtube-agent-skill`), generating full video packages (script, 10 titles from 30 formulas, 3 thumbnails, 5 Shorts, comment replies, chaptered SEO description), and connecting Google Chrome to audit `studio.youtube.com` retention drop-offs.
 - **Example Prompts:**
   > *"Walk me through setting up the 12-skill YouTube agent pack in Claude Code and connecting Chrome to audit my YouTube Studio retention drop-offs."*
   >
   > *"Use the `claude-youtube-channel-automation` workflow to plan a complete YouTube video package (script, 10 formula-backed titles, 3 thumbnail concepts, 5 Shorts, and chaptered description) and give me the exact retention-audit prompt."*
 
-### 6. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
+### 7. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
 - **What It Teaches:** Auditing and installing the 13-skill Instagram agent pack in Claude (`github.com/Jakeschincariol/instagram-agent-skill`), configuring `templates/voice.md`, and running `/ig-reel` (26 hook formulas + `hookscore.py`), `/ig-comment`, `/ig-reply`, `/ig-profile` (12-part `rubric.json`), `/ig-plan`, and `/ig-viral`.
 - **Example Prompts:**
   > *"Help me set up the 13-skill Instagram agent pack in Claude and write my `templates/voice.md` profile for `/ig-viral`."*
   >
   > *"Walk me through using `/ig-profile`, `/ig-viral`, `/ig-reel`, and `/ig-plan` from `claude-instagram-agent-workflow` to plan my next week of Reels."*
+
+### 8. [`antigravity-reels-studio-workflow`](antigravity-reels-studio-workflow/SKILL.md)
+- **What It Teaches:** Setting up a zero-cost animated Reels studio inside Google Antigravity (`Reels Studio/` with `raw videos`, `style reference`, `export`), installing 4 free local tools (HyperFrames, FFmpeg, Whisper, Edge TTS), saving an extracted `style-sheet.md` as an Always-on `reel-style.md` rule, and rendering Reels from `voice.mp3` with one prompt.
+- **Example Prompts:**
+  > *"Help me set up the free `Reels Studio` workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on `reel-style.md` rule."*
+  >
+  > *"Walk me through rendering a new animated Reel from `voice.mp3` using `antigravity-reels-studio-workflow`."*
+
+### 9. [`phonebox-android-dev-deck`](phonebox-android-dev-deck/SKILL.md)
+- **What It Teaches:** Repurposing an old Android 5+ phone into a local desktop control panel and Claude Code / Codex / Cursor approval deck with open-source PhoneBox (`github.com/ersinkoc/phonebox`), covering official GitHub APK sideloading, desktop helper caveats, widget pages (shortcuts, CPU process killer, volume, focus timer), and phone-based Allow/Deny permission prompts + session quota gauges.
+- **Example Prompts:**
+  > *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."*
+  >
+  > *"What security checks and caveats should I know before installing PhoneBox on Windows and enabling remote Allow/Deny hooks?"*
 
 ---
 

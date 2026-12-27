@@ -1026,6 +1026,10 @@ td:first-child {
   align-items: stretch;
 }
 
+.examples-grid.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .ex-card {
   display: flex;
   flex-direction: column;
@@ -1261,7 +1265,8 @@ td:first-child {
   .pattern-grid {
     grid-template-columns: 1fr;
   }
-  .examples-grid {
+  .examples-grid,
+  .examples-grid.is-two-col {
     grid-template-columns: 1fr;
   }
   .dna-grid {
