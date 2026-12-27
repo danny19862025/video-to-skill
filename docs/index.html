@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 9 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 13 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>9 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>13 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,16 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Nine real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+        <p class="lede">Thirteen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (4)</button>
-        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (5)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (6)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (7)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
-        <div class="examples-grid is-two-col">
+        <div class="examples-grid">
           <article class="ex-card">
             <div class="ex-media is-landscape">
               <video muted loop playsinline preload="metadata" poster="assets/examples/obsidian-amber-poster.jpg" aria-label="3-second motion preview of obsidian-amber explainer style">
@@ -430,6 +430,86 @@
               </div>
             </div>
           </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/editorial-graph-poster.jpg" aria-label="3-second motion preview of light-mode editorial graph-paper data Reel style">
+                <source src="assets/examples/editorial-graph-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Light Paper · 3D Clay</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-editorial-graph-paper-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F2EEE4, #CA4D1C, #DA8322, #449D95">
+                  <span style="background:#F2EEE4"></span>
+                  <span style="background:#CA4D1C"></span>
+                  <span style="background:#DA8322"></span>
+                  <span style="background:#449D95"></span>
+                </span>
+              </div>
+              <h3>Editorial Graph-Paper &amp; 3D Clay Reel</h3>
+              <p class="ex-desc">Light-mode data journalism on warm cream graph paper with debossed numerals, glossy 3D clay racing bars and Sankey ribbons, split-flap odometers, persistent 14-day scrubber, pill-badged captions, and zero-music tactile foley.</p>
+              <ul class="ex-tags">
+                <li>Cream graph paper</li>
+                <li>3D clay bars &amp; Sankey</li>
+                <li>14-day scrubber</li>
+                <li>Zero music + foley</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-editorial">Copy</button>
+                </div>
+                <p id="ex-p-editorial">Create a 45-second vertical growth-metrics Reel in the video-style-editorial-graph-paper-reel style — race glossy 3D terracotta and charcoal clay bars across warm cream graph paper, roll a mechanical split-flap odometer to my milestone number, finish with glossy 3D Sankey ribbons, and use zero-music VO + mechanical foley.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-editorial-graph-paper-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/editorial-graph-poster.jpg" data-lightbox-caption="Editorial Graph-Paper Reel — Glossy 3D Sankey crossover ribbons on warm #F2EEE4 paper, terracotta pill badge, and persistent 14-day scrubber">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/dark-light-bench-poster.jpg" aria-label="3-second motion preview of dual-mode dark-light software benchmark Reel style">
+                <source src="assets/examples/dark-light-bench-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Dark/Light · No Avatar</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-dark-light-benchmark-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #0A090E, #FC691D, #E3F1FD, #3B83E7">
+                  <span style="background:#0A090E"></span>
+                  <span style="background:#FC691D"></span>
+                  <span style="background:#E3F1FD"></span>
+                  <span style="background:#3B83E7"></span>
+                </span>
+              </div>
+              <h3>Dual-Mode Dark/Light Benchmark Reel</h3>
+              <p class="ex-desc">Avatar-free software showcase flipping sharply between obsidian-ember dark mode (split-screen stopwatch races, particle bursts, encrypted LAN beams) and ice-white light mode (code cards, 3D hardware, keycaps) with blue 2-dot captions and zero-music impact foley.</p>
+              <ul class="ex-tags">
+                <li>Dark &lt;-&gt; light flips</li>
+                <li>Stopwatch + sparks</li>
+                <li>Blue 2-dot captions</li>
+                <li>Zero music + foley</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-benchmark">Copy</button>
+                </div>
+                <p id="ex-p-benchmark">Create a 60-second vertical software launch Reel in the video-style-dark-light-benchmark-reel style — open with a dark-mode split-screen stopwatch speed race and ember particle burst, flip into crisp ice-white light mode for a front-on code &amp; CPU/RAM breakdown, and use adaptive blue 2-dot captions with zero-music foley SFX.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-dark-light-benchmark-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/dark-light-bench-poster.jpg" data-lightbox-caption="Dual-Mode Benchmark Reel — Glowing #FC691D encrypted LAN transfer beam arching between PC and MacBook on #0A090E obsidian canvas">Inspect frame</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -560,6 +640,58 @@
               </div>
               <div class="ex-foot">
                 <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/phonebox-android-dev-deck/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">claude-instagram-trial-reels-growth</span>
+              </div>
+              <h3>Claude + Ripping Trial Reels Growth</h3>
+              <p class="ex-desc">Runs a high-velocity Instagram Trial Reels loop (up to 10x/day to non-followers across 5 framing angles), audits second-by-second skip curves for “Take 2” rewrites, and boosts only proven <code>100K</code> winners at <code>$20/day</code>.</p>
+              <ul class="ex-tags">
+                <li>10x/day Trial Reels</li>
+                <li>5 framing angles</li>
+                <li>100K -> $20/day gate</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-trial-reels">Copy</button>
+                </div>
+                <p id="ex-p-trial-reels">Walk me through the claude-instagram-trial-reels-growth workflow: generate 5 framing angles for my product’s Trial Reels, give me the Take 2 skip-timestamp audit template, and outline the 100K-view / $20-per-day boost gate.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/claude-instagram-trial-reels-growth/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">rustyfiles-fast-file-manager</span>
+              </div>
+              <h3>rustyfiles Rust File Manager Workflow</h3>
+              <p class="ex-desc">Verifies and installs open-source <code>rustyfiles</code> (MIT) for 17x faster copies (<code>1.0s</code> vs <code>17.0s</code>), offline encrypted LAN <code>Send with Ferry</code> transfers, <code>Space</code> video previews, native <code>.zip</code>/<code>.rar</code> browsing, and reversible <code>Rules for Downloads</code>.</p>
+              <ul class="ex-tags">
+                <li>Rust · MIT License</li>
+                <li>Send with Ferry LAN</li>
+                <li>Downloads Rules + Undo</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-rustyfiles">Copy</button>
+                </div>
+                <p id="ex-p-rustyfiles">Walk me through verifying and setting up rustyfiles from GitHub, configuring Send with Ferry between my Windows PC and MacBook, and setting up reversible Rules for Downloads sorting.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/rustyfiles-fast-file-manager/SKILL.md">View SKILL.md -&gt;</a>
                 <span>Pattern 1 · Daily-Task</span>
               </div>
             </div>

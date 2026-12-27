@@ -301,6 +301,8 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-voxel-brick-ui-reel`](examples/video-style-voxel-brick-ui-reel/SKILL.md) | `9:16` vertical 3D studded LEGO-style voxel-brick UI diorama across 4 chapter palettes (crimson, terracotta, cobalt, emerald); 3D brick-shatter swarm transitions, dual-layer headlines + captions, seamless loop, ~225–240 WPM VO + synth-arpeggio underscore | *"Create a 45-second vertical tech Reel explaining my app in the `video-style-voxel-brick-ui-reel` style with 3D studded-brick frames, voxel-swarm shatter transitions, and a seamless loop ending."* |
 | [`video-style-neon-lime-avatar-explainer`](examples/video-style-neon-lime-avatar-explainer/SKILL.md) | `9:16` vertical dark-carbon grid (`#0B0A0F`) & electric acid-lime (`#CEF842`) tech HUD with bottom-anchored animated cartoon host, glowing hexagonal honeycomb diagrams, Figma-style 2-dot selection-box captions, zero-music VO + crisp UI/sci-fi SFX | *"Create a 45-second vertical AI workflow Reel for my tool in the `video-style-neon-lime-avatar-explainer` style with a glowing acid-lime hexagonal honeycomb, 2-dot selection-box captions, and zero-music VO + UI SFX."* |
 | [`video-style-3d-desk-diorama-reel`](examples/video-style-3d-desk-diorama-reel/SKILL.md) | `9:16` vertical warm-lit 3D desk diorama (`#392A23` / `#443759` glow) framed by `#121212` grid bands, upper-frame periwinkle (`#5083D6`) 2-dot selection-box captions, expressive bottom cartoon host, physical comedy props, ~96–105 BPM funk groove + foley SFX | *"Create a 45-second vertical app review Reel in the `video-style-3d-desk-diorama-reel` style — open with a warm desk dolly push, use upper-frame periwinkle 2-dot selection-box captions above the diorama, add a playful physical desk prop, and pair with a punchy funk groove."* |
+| [`video-style-editorial-graph-paper-reel`](examples/video-style-editorial-graph-paper-reel/SKILL.md) | `9:16` vertical light-mode warm cream graph paper (`#F2EEE4`) with debossed scrolling numerals, glossy 3D clay racing bars & Sankey ribbons (`#CA4D1C`, `#DA8322`, `#CB2D74`, `#449D95`, `#1B1C1E`), persistent 14-day timeline scrubber, split-flap odometers, pill-badged black editorial captions, and zero-music VO + tactile physical foley SFX | *"Create a 45-second vertical growth-metrics Reel in the `video-style-editorial-graph-paper-reel` style — race glossy 3D terracotta and charcoal clay bars across warm cream graph paper, roll a mechanical split-flap odometer to my milestone number, finish with glossy 3D Sankey ribbons, and use zero-music VO + mechanical foley."* |
+| [`video-style-dark-light-benchmark-reel`](examples/video-style-dark-light-benchmark-reel/SKILL.md) | `9:16` vertical avatar-free dual-mode software benchmark flipping sharply between obsidian-ember dark mode (`#0A090E` / `#FC691D`) for split-screen stopwatch races, ember particle bursts, and encrypted LAN beams, and ice-white light mode (`#E3F1FD`) for code/hardware deep-dives & clean UX demos — paired with adaptive `#3B83E7` 2-dot captions and zero-music VO + mechanical/digital foley SFX | *"Create a 60-second vertical software launch Reel in the `video-style-dark-light-benchmark-reel` style — open with a dark-mode split-screen stopwatch speed race and ember particle burst, flip into crisp ice-white light mode for a front-on code & CPU/RAM breakdown, and use adaptive blue 2-dot captions with zero-music foley SFX."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -311,6 +313,8 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`claude-instagram-agent-workflow`](examples/claude-instagram-agent-workflow/SKILL.md) | Installing the 13-skill Instagram agent pack in Claude (`github.com/Jakeschincariol/instagram-agent-skill`), configuring `templates/voice.md`, and running `/ig-reel`, `/ig-profile`, `/ig-plan`, and `/ig-viral` | *"Help me set up the 13-skill Instagram agent pack in Claude, configure `templates/voice.md`, and use `/ig-viral` and `/ig-plan` for this week's Reels."* |
 | [`antigravity-reels-studio-workflow`](examples/antigravity-reels-studio-workflow/SKILL.md) | Setting up a free animated Reels studio in Google Antigravity (`Reels Studio` folder, HyperFrames + FFmpeg + Whisper + Edge TTS, `reel-style.md` Always-on rule, and 1-prompt audio rendering) | *"Help me set up the free `Reels Studio` workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on `reel-style.md` rule."* |
 | [`phonebox-android-dev-deck`](examples/phonebox-android-dev-deck/SKILL.md) | Turning an old Android 5+ phone into a local desktop control deck & Claude Code / Codex / Cursor approval companion with PhoneBox (`github.com/ersinkoc/phonebox`) | *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."* |
+| [`claude-instagram-trial-reels-growth`](examples/claude-instagram-trial-reels-growth/SKILL.md) | High-velocity Instagram Trial Reels testing with Claude + Ripping (up to 10 Trial Reels/day across 5 framing angles, second-by-second skip drop-off audits, and `$20/day` ad boost only after `100K` organic views) | *"Walk me through the `claude-instagram-trial-reels-growth` workflow: generate 5 framing angles for my product's Trial Reels, give me the Take 2 skip-timestamp audit template, and outline the 100K-view / $20-per-day boost gate."* |
+| [`rustyfiles-fast-file-manager`](examples/rustyfiles-fast-file-manager/SKILL.md) | Installing & using open-source `rustyfiles` (`github.com/gelenmedya/rustyfiles`, MIT) for fast Rust bulk copies, encrypted offline LAN `Send with Ferry` transfers, Spacebar inline video preview, native `.zip`/`.rar` browsing, and reversible `Rules for Downloads` | *"Walk me through verifying and setting up `rustyfiles` from GitHub, configuring `Send with Ferry` between my Windows PC and MacBook, and setting up reversible `Rules for Downloads` sorting."* |
 
 ---
 
@@ -339,7 +343,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all example skills
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 13 example skills
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -350,7 +354,11 @@ video-to-skill/
     ├── video-style-neon-lime-avatar-explainer/        # Video-style skill + 3s clip & keyframes (9:16 neon-lime avatar)
     ├── antigravity-reels-studio-workflow/SKILL.md     # Daily-task skill: free Antigravity Reels Studio (4 tools + rule)
     ├── phonebox-android-dev-deck/SKILL.md             # Daily-task skill: PhoneBox Android desk & AI coding deck
-    └── video-style-3d-desk-diorama-reel/              # Video-style skill + 3s clip & keyframes (9:16 3D desk diorama)
+    ├── video-style-3d-desk-diorama-reel/              # Video-style skill + 3s clip & keyframes (9:16 3D desk diorama)
+    ├── claude-instagram-trial-reels-growth/SKILL.md   # Daily-task skill: Claude + Ripping Trial Reels 10x/day growth loop
+    ├── video-style-editorial-graph-paper-reel/        # Video-style skill + 3s clip & keyframes (9:16 editorial graph paper)
+    ├── rustyfiles-fast-file-manager/SKILL.md          # Daily-task skill: rustyfiles Rust file manager, Ferry LAN & rules
+    └── video-style-dark-light-benchmark-reel/         # Video-style skill + 3s clip & keyframes (9:16 dual-mode benchmark)
 ```
 
 ---

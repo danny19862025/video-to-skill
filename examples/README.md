@@ -57,44 +57,72 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   >
   > *"Generate a 10-second vertical teaser using `video-style-3d-desk-diorama-reel` and its bundled `assets/ref_clip_3s.mp4` floating-widgets reference clip."*
 
+### 5. [`video-style-editorial-graph-paper-reel`](video-style-editorial-graph-paper-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical light-mode editorial data-journalism Reel on warm cream graph paper (`#F2EEE4`) with giant debossed scrolling numerals, glossy 3D clay/acrylic racing bars and Sankey crossover ribbons (`#CA4D1C` terracotta, `#DA8322` amber, `#CB2D74` magenta, `#449D95` teal, `#1B1C1E` charcoal), a persistent 14-day timeline scrubber with milestone flag, split-flap mechanical odometers, pill-badged jet-black editorial captions, and zero-music rapid-fire ~250–260 WPM voiceover + tactile physical foley SFX.
+- **Example Prompts:**
+  > *"Create a 45-second vertical growth-metrics Reel in the `video-style-editorial-graph-paper-reel` style — race glossy 3D terracotta and charcoal clay bars across warm cream graph paper, roll a mechanical split-flap odometer to my milestone number, finish with glossy 3D Sankey ribbons, and use zero-music VO + mechanical foley."*
+  >
+  > *"Generate a 10-second vertical data teaser using `video-style-editorial-graph-paper-reel` and its bundled `assets/ref_clip_3s.mp4` racing-bars reference clip."*
+
+### 6. [`video-style-dark-light-benchmark-reel`](video-style-dark-light-benchmark-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical avatar-free dual-mode software benchmark Reel flipping sharply between obsidian-ember dark mode (`#0A090E` / `#FC691D`) for split-screen stopwatch races, blazing particle file-copy bursts, and encrypted device-to-device LAN beams, and crisp ice-white light mode (`#E3F1FD`) for flat front-on code cards, 3D CPU/RAM callouts, and clean UI demos — paired with adaptive upper-frame `#3B83E7` 2-dot selection-box captions and zero-music ~200–210 WPM voiceover + mechanical/digital impact foley SFX.
+- **Example Prompts:**
+  > *"Create a 60-second vertical software launch Reel in the `video-style-dark-light-benchmark-reel` style — open with a dark-mode split-screen stopwatch speed race and ember particle burst, flip into crisp ice-white light mode for a front-on code & CPU/RAM breakdown, and use adaptive blue 2-dot captions with zero-music foley SFX."*
+  >
+  > *"Generate a 10-second vertical speed-test teaser using `video-style-dark-light-benchmark-reel` and its bundled `assets/ref_clip_3s.mp4` stopwatch-race reference clip."*
+
 ---
 
 ## Daily-Task Skills (Pattern 1)
 
-### 5. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
+### 7. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
 - **What It Teaches:** Installing `video-to-skill` across Claude Code, Antigravity, Codex, Cursor, workspace, or all targets; checking per-source prerequisites (YouTube, local MP4/MOV, Google Drive); and selecting the exact prompt template for daily-task, video-style, or combined runs.
 - **Example Prompts:**
   > *"Help me install `video-to-skill` for Cursor and tell me what prerequisites I need before feeding it a YouTube link vs a local MP4."*
   >
   > *"Give me the exact prompt template to extract both a daily-task skill and a video-style skill from one Google Drive video."*
 
-### 6. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
+### 8. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
 - **What It Teaches:** Auditing and installing the 12-skill YouTube agent pack in Claude Code (`github.com/pedrambuilds/youtube-agent-skill`), generating full video packages (script, 10 titles from 30 formulas, 3 thumbnails, 5 Shorts, comment replies, chaptered SEO description), and connecting Google Chrome to audit `studio.youtube.com` retention drop-offs.
 - **Example Prompts:**
   > *"Walk me through setting up the 12-skill YouTube agent pack in Claude Code and connecting Chrome to audit my YouTube Studio retention drop-offs."*
   >
   > *"Use the `claude-youtube-channel-automation` workflow to plan a complete YouTube video package (script, 10 formula-backed titles, 3 thumbnail concepts, 5 Shorts, and chaptered description) and give me the exact retention-audit prompt."*
 
-### 7. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
+### 9. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
 - **What It Teaches:** Auditing and installing the 13-skill Instagram agent pack in Claude (`github.com/Jakeschincariol/instagram-agent-skill`), configuring `templates/voice.md`, and running `/ig-reel` (26 hook formulas + `hookscore.py`), `/ig-comment`, `/ig-reply`, `/ig-profile` (12-part `rubric.json`), `/ig-plan`, and `/ig-viral`.
 - **Example Prompts:**
   > *"Help me set up the 13-skill Instagram agent pack in Claude and write my `templates/voice.md` profile for `/ig-viral`."*
   >
   > *"Walk me through using `/ig-profile`, `/ig-viral`, `/ig-reel`, and `/ig-plan` from `claude-instagram-agent-workflow` to plan my next week of Reels."*
 
-### 8. [`antigravity-reels-studio-workflow`](antigravity-reels-studio-workflow/SKILL.md)
+### 10. [`antigravity-reels-studio-workflow`](antigravity-reels-studio-workflow/SKILL.md)
 - **What It Teaches:** Setting up a zero-cost animated Reels studio inside Google Antigravity (`Reels Studio/` with `raw videos`, `style reference`, `export`), installing 4 free local tools (HyperFrames, FFmpeg, Whisper, Edge TTS), saving an extracted `style-sheet.md` as an Always-on `reel-style.md` rule, and rendering Reels from `voice.mp3` with one prompt.
 - **Example Prompts:**
   > *"Help me set up the free `Reels Studio` workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on `reel-style.md` rule."*
   >
   > *"Walk me through rendering a new animated Reel from `voice.mp3` using `antigravity-reels-studio-workflow`."*
 
-### 9. [`phonebox-android-dev-deck`](phonebox-android-dev-deck/SKILL.md)
+### 11. [`phonebox-android-dev-deck`](phonebox-android-dev-deck/SKILL.md)
 - **What It Teaches:** Repurposing an old Android 5+ phone into a local desktop control panel and Claude Code / Codex / Cursor approval deck with open-source PhoneBox (`github.com/ersinkoc/phonebox`), covering official GitHub APK sideloading, desktop helper caveats, widget pages (shortcuts, CPU process killer, volume, focus timer), and phone-based Allow/Deny permission prompts + session quota gauges.
 - **Example Prompts:**
   > *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."*
   >
   > *"What security checks and caveats should I know before installing PhoneBox on Windows and enabling remote Allow/Deny hooks?"*
+
+### 12. [`claude-instagram-trial-reels-growth`](claude-instagram-trial-reels-growth/SKILL.md)
+- **What It Teaches:** Running a high-velocity Instagram Trial Reels testing loop with Claude + Ripping (up to 10 Trial Reels/day to non-followers across 5 framing angles — *surprise*, *myth*, *warning*, *question*, *list*), inspecting second-by-second skip curves (`0:00–0:30`) for "Take 2" rewrites, and boosting only proven `100K`-view winners at `$20/day` — with explicit Meta/Instagram OAuth and policy guardrails.
+- **Example Prompts:**
+  > *"Walk me through the `claude-instagram-trial-reels-growth` workflow: generate 5 framing angles for my product's Trial Reels, give me the Take 2 skip-timestamp audit template, and outline the 100K-view / $20-per-day boost gate."*
+  >
+  > *"Audit my Trial Reel drop-off at 0:04 using the `claude-instagram-trial-reels-growth` Take 2 template and rewrite the opening hook."*
+
+### 13. [`rustyfiles-fast-file-manager`](rustyfiles-fast-file-manager/SKILL.md)
+- **What It Teaches:** Verifying and installing open-source `rustyfiles` (`github.com/gelenmedya/rustyfiles`, MIT license) as a fast Rust alternative/companion to Windows File Explorer and macOS Finder, covering bulk file copies (`1.0s` vs `17.0s`), `101ms` 100k-file folder opens, offline end-to-end encrypted LAN transfers (`Send with Ferry`), `Space` inline video preview, native `.zip`/`.rar` browsing, and reversible `Downloads > Rules` (`Rules for Downloads`) with `Ctrl+Z` undo.
+- **Example Prompts:**
+  > *"Walk me through verifying and setting up `rustyfiles` from GitHub, configuring `Send with Ferry` between my Windows PC and MacBook, and setting up reversible `Rules for Downloads` sorting."*
+  >
+  > *"Build me a starter `Rules for Downloads` extension-mapping table in `rustyfiles` for Pictures, Documents, Installers, and Music, and explain how to undo moves with `Ctrl+Z`."*
 
 ---
 
