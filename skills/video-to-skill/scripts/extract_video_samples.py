@@ -163,6 +163,7 @@ def extract_keyframes(
     # 2. Scene-change keyframes + exact timestamps via showinfo
     scene_dir = out_dir / "scene_cuts"
     scene_dir.mkdir(parents=True, exist_ok=True)
+    # ffmpeg 8 fails on videos with no scene cuts unless the JPEG pixel format is explicit.
     scene_proc = subprocess.run(
         [
             ffmpeg,
@@ -172,7 +173,7 @@ def extract_keyframes(
             "-i",
             str(video_path),
             "-vf",
-            f"select='gt(scene,{scene_threshold})',showinfo,scale='min(960,iw)':-2",
+            f"select='gt(scene,{scene_threshold})',showinfo,scale='min(960,iw)':-2,format=yuvj420p",
             "-vsync",
             "vfr",
             "-frames:v",
