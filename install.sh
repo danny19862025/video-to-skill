@@ -33,7 +33,7 @@ copy_skill() {
   mkdir -p "$(dirname "$dest")"
   rm -rf "$dest"
   cp -R "$SKILL_SRC" "$dest"
-  chmod +x "$dest/scripts/extract_video_samples.py"
+  chmod +x "$dest/scripts/"*.py
   echo "Installed video-to-skill -> $dest"
 }
 

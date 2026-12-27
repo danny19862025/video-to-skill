@@ -89,7 +89,7 @@
       <div><dt>Output format</dt><dd>Portable SKILL.md + templates</dd></div>
     </dl>
 
-    <section class="sf" id="pipeline" aria-label="Five stages from a video link to automatic reuse">
+    <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
       <div class="sf-panel">
         <div class="sf-slot" id="sf-slot"></div>
 
@@ -115,7 +115,7 @@
             <rect width="100%" height="100%" filter="url(#sf-grain-filter)"/>
           </svg>
           <div class="sf-glow" aria-hidden="true"></div>
-          <canvas id="sf-canvas" role="img" aria-label="Interactive isometric five-layer diagram: video link, multimodal watch, pattern split, SKILL.md file, and automatic reuse"></canvas>
+          <canvas id="sf-canvas" role="img" aria-label="Interactive isometric five-layer diagram: Acquire, Analyze, Decompose, Author, and Review and install"></canvas>
         </div>
       </div>
     </section>
@@ -388,13 +388,15 @@ export GEMINI_API_KEY="your-api-key"</code></pre>
                   </div>
                   <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
                 </div>
-                <p>No API key is required for local MP4 files or Google Drive videos. Installing <code>ffmpeg</code> lets the bundled <code>extract_video_samples.py</code> script extract keyframes, scene cuts, and a normalized 3-second reference clip:</p>
+                <p>No API key is required for local MP4 files or Google Drive videos. With <code>ffmpeg</code>, the bundled scripts generate timestamped contact sheets, pull denser frames only where needed, and validate safety &amp; collisions before install:</p>
                 <div class="code-block">
-                  <pre><code id="cmd-ffmpeg"># macOS:    brew install ffmpeg
-# Ubuntu:   sudo apt-get update &amp;&amp; sudo apt-get install -y ffmpeg
-
+                  <pre><code id="cmd-ffmpeg"># Stage 02: contact sheet, chapters, scene cuts, OCR &amp; 3s clip
 python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
-  --out-dir ./video_analysis --keyframes 12 --clip-start 0 --clip-duration 3</code></pre>
+  --out-dir ./video_analysis --contact-sheet --ocr --clip-start 0 --clip-duration 3
+
+# Stage 05: validate structure, safety &amp; non-overwrite before install
+python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
+  --target-dir ~/.gemini/config/skills</code></pre>
                   <button type="button" class="copy-btn" data-copy-target="cmd-ffmpeg">Copy</button>
                 </div>
               </li>
@@ -583,43 +585,43 @@ python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
     "layers": [
       {
         "num": "01",
-        "title": "Video link",
-        "kicker": "Stage 01 — Input",
-        "head": "Start with any *video link*.",
-        "body": "Paste a YouTube URL, a Google Drive file, or a local MP4. No manual prompt writing or timecoded notes required.",
-        "metric": "YouTube, Drive, or local MP4"
+        "title": "Acquire",
+        "kicker": "Stage 01 — Acquire",
+        "head": "Resolve *playlists* and local files.",
+        "body": "Collects metadata, captions, audio, and analysis video. A failed item is recorded in sources.md; the rest carry on.",
+        "metric": "Fault-tolerant sources.md log"
       },
       {
         "num": "02",
-        "title": "Multimodal watch",
-        "kicker": "Stage 02 — Inspection",
-        "head": "AI watches *frames and audio*.",
-        "body": "Instead of skimming a title, the agent inspects on-screen commands, motion curves, transitions, captions, and sound cues.",
-        "metric": "Visual frames + spoken narration + SFX"
+        "title": "Analyze",
+        "kicker": "Stage 02 — Analyze",
+        "head": "Inspect *contact sheets* with vision.",
+        "body": "Aligns transcripts, chapters, scene changes, and OCR. Your agent inspects contact sheets and pulls denser frames only where needed.",
+        "metric": "Contact sheets + targeted --dense-window"
       },
       {
         "num": "03",
-        "title": "Pattern split",
-        "kicker": "Stage 03 — Extraction",
-        "head": "Pick *workflow* or *video style*.",
-        "body": "Pattern 1 distills repeatable steps for daily tasks. Pattern 2 extracts 8-dimension Style DNA separated from the original topic.",
-        "metric": "Daily-Task Skill or 8-Dimension Style DNA"
+        "title": "Decompose",
+        "kicker": "Stage 03 — Decompose",
+        "head": "One Skill or a *focused pack*.",
+        "body": "Keeps a cohesive video as one Skill. Splits long or multi-topic material into focused Skills with a shared pack-manifest.json.",
+        "metric": "Single Skill or pack-manifest.json"
       },
       {
         "num": "04",
-        "title": "SKILL.md file",
-        "kicker": "Stage 04 — Persistence",
-        "head": "Saved as a portable *SKILL.md*.",
-        "body": "Stored in your agent’s skills folder with clear trigger rules, templates, checklists, and optional 3-second reference clips.",
-        "metric": "Antigravity, Claude Code, Codex, Cursor"
+        "title": "Author",
+        "kicker": "Stage 04 — Author",
+        "head": "Plan a *curriculum*, stay grounded.",
+        "body": "Plans a curriculum for each Skill, writes Markdown grounded in the evidence, and selects only the visuals that teach something.",
+        "metric": "Daily-Task or 8-Dimension Style DNA"
       },
       {
         "num": "05",
-        "title": "Automatic reuse",
-        "kicker": "Stage 05 — Execution",
-        "head": "Reused in *every future chat*.",
-        "body": "Ask for the task in plain English or request a new video on any topic in that style — your agent loads the skill automatically.",
-        "metric": "Teach once, run anywhere"
+        "title": "Review and install",
+        "kicker": "Stage 05 — Review and install",
+        "head": "Independent *critic* before install.",
+        "body": "An independent critic reviews each Skill with up to two repair cycles. Structure and safety are validated, and an existing different Skill is never silently overwritten.",
+        "metric": "Up to 2 repair cycles + validate_skill.py"
       }
     ]
   }

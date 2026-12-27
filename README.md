@@ -36,13 +36,19 @@ Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**
 Think of an AI **Skill** as a permanent recipe card stored in your AI agent's folder (`SKILL.md`).
 Once a skill is saved, your AI agent remembers it across future conversations and loads it automatically whenever you ask for that kind of task.
 
-With **`video-to-skill`**, you teach your AI by sharing a video link instead of writing instructions by hand:
+With **`video-to-skill`**, you teach your AI by sharing a video link, playlist, or local file instead of writing instructions by hand. Every run follows a disciplined **5-stage pipeline**:
 
-1. **You paste a video link** (YouTube, Google Drive, direct `.mp4`, or a local video file).
-2. **Your AI watches the video** (both what happens on screen *and* what is spoken/heard).
-3. **Your AI saves a brand-new reusable skill** using one of two clear patterns:
-   - **Pattern 1 — Daily-Task Skill**: Learns *what the video teaches* so the AI can do that workflow for you every day.
-   - **Pattern 2 — Video-Style Skill**: Learns *how the video looks, animates, and sounds* so the AI can create brand-new videos using that video as a sample.
+| Stage | What Your AI Agent Does |
+|---|---|
+| **01 Acquire** | Resolves playlists and local files, then collects metadata, captions, audio, and analysis video. A failed item is recorded in `sources.md`; the rest carry on. |
+| **02 Analyze** | Aligns transcripts, chapters, scene changes, and OCR. Your agent inspects contact sheets with its own vision and pulls denser frames only where needed. |
+| **03 Decompose** | Keeps a cohesive video as one Skill. Splits long or multi-topic material into focused Skills with a shared `pack-manifest.json`. |
+| **04 Author** | Plans a curriculum for each Skill, writes Markdown grounded in the evidence, and selects only the visuals that teach something. |
+| **05 Review and install** | An independent critic reviews each Skill, with up to two repair cycles. Structure and safety are validated (`validate_skill.py`) before install, and an existing different Skill is never silently overwritten. |
+
+And the output follows one of **two clear Skill Patterns** (or both):
+- **Pattern 1 — Daily-Task Skill**: Learns *what the video teaches* so the AI can do that workflow for you every day.
+- **Pattern 2 — Video-Style Skill**: Learns *how the video looks, animates, and sounds* so the AI can create brand-new videos using that video as a sample.
 
 ---
 
@@ -235,16 +241,24 @@ curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/s
 export GEMINI_API_KEY="your-gemini-api-key"
 ```
 
-### Using the Included Frame & Sample Clip Extractor
+### Using the Included Analyzer & Validator Scripts
 
-The skill includes [`skills/video-to-skill/scripts/extract_video_samples.py`](skills/video-to-skill/scripts/extract_video_samples.py), which uses `ffmpeg`/`ffprobe` to pull exact metadata, timeline keyframes, scene-cut frames, and a clean 3-second reference clip:
+The skill includes two zero-dependency Python helpers:
+- [`skills/video-to-skill/scripts/extract_video_samples.py`](skills/video-to-skill/scripts/extract_video_samples.py) — extracts metadata, chapters, scene-cut timestamps, a tiled `contact_sheet.jpg`, targeted `--dense-window` frames, optional OCR, and a clean 3-second reference clip.
+- [`skills/video-to-skill/scripts/validate_skill.py`](skills/video-to-skill/scripts/validate_skill.py) — validates structure, safety, and collision protection (never silently overwrites an existing different Skill) before install.
 
 ```bash
+# Stage 02: contact sheet + chapters + scene cuts + 3s reference clip
 python3 skills/video-to-skill/scripts/extract_video_samples.py my-sample.mp4 \
-  --out-dir ./video_analysis \
-  --keyframes 12 \
-  --clip-start 0 \
-  --clip-duration 3
+  --out-dir ./video_analysis --keyframes 12 --contact-sheet --ocr --clip-start 0 --clip-duration 3
+
+# Stage 02 (follow-up): pull denser frames only in busy windows
+python3 skills/video-to-skill/scripts/extract_video_samples.py my-sample.mp4 \
+  --out-dir ./video_analysis --dense-window 14:22 --dense-fps 2
+
+# Stage 05: validate structure, safety, and non-overwrite collisions before install
+python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
+  --target-dir ~/.gemini/config/skills
 ```
 
 ---
@@ -281,6 +295,7 @@ video-to-skill/
 ├── README.md                                          # This plain-English guide
 ├── install.sh                                         # 1-command installer for all AI agents
 ├── LICENSE                                            # MIT License
+├── docs/                                              # Live interactive GitHub Pages website
 ├── assets/                                            # Clear visual diagrams & demo photos
 │   ├── overview-hero.jpg                              # Big-picture workflow overview
 │   ├── pattern-1-daily-task.jpg                       # Pattern 1: Daily-Task Skill path
@@ -289,12 +304,14 @@ video-to-skill/
 │   └── multi-agent-setup.jpg                          # Multi-agent folder deployment map
 ├── skills/
 │   └── video-to-skill/                                # The installable skill folder
-│       ├── SKILL.md                                   # Main universal AI agent instructions
+│       ├── SKILL.md                                   # Main 5-stage universal AI agent skill
 │       ├── references/
 │       │   ├── daily-task-skill-template.md           # Pattern 1 extraction prompt & template
-│       │   └── video-style-skill-template.md          # Pattern 2 8-dimension Style DNA template
+│       │   ├── video-style-skill-template.md          # Pattern 2 8-dimension Style DNA template
+│       │   └── pipeline-artifacts.md                  # sources.md, pack-manifest.json & critic rubric
 │       └── scripts/
-│           └── extract_video_samples.py               # Keyframe, metadata & 3s clip helper
+│           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
+│           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
     ├── daily-task-example/SKILL.md                    # Sample output of Pattern 1
     └── video-style-example/SKILL.md                   # Sample output of Pattern 2
