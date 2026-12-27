@@ -33,7 +33,44 @@
   }
 
   initTabs(".segmented");
+  initTabs(".examples-tabs");
   initTabs(".agent-tabs");
+
+  // 1b. Interactive 3-second motion clip preview controls
+  const clipVideos = Array.from(document.querySelectorAll(".ex-media video"));
+
+  document.querySelectorAll(".ex-media").forEach((box) => {
+    const video = box.querySelector("video");
+    const btn = box.querySelector(".ex-clip-toggle");
+    if (!video || !btn) return;
+
+    function syncBtn() {
+      const playing = !video.paused && !video.ended;
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.textContent = playing ? "Pause 3s clip" : "Play 3s clip";
+    }
+
+    function togglePlay() {
+      if (video.paused) {
+        clipVideos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
+        });
+        video.play().then(syncBtn).catch(syncBtn);
+      } else {
+        video.pause();
+        syncBtn();
+      }
+    }
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+    video.addEventListener("click", togglePlay);
+    video.addEventListener("play", syncBtn);
+    video.addEventListener("pause", syncBtn);
+    syncBtn();
+  });
 
   // 2. Copy-to-Clipboard buttons (commands & copy-paste prompts)
   async function copyText(text) {

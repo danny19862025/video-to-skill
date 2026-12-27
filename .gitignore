@@ -4,6 +4,7 @@ __pycache__/
 video_analysis/
 *.mp4
 !examples/**/assets/ref_clip_3s.mp4
+!docs/assets/examples/*.mp4
 *.mov
 *.webm
 .env

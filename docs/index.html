@@ -30,6 +30,7 @@
     <div class="nav-links">
       <a href="#pipeline">How it works</a>
       <a href="#patterns">Two patterns</a>
+      <a href="#examples">Examples</a>
       <a href="#guide">Setup guide</a>
       <a href="#agents">All agents</a>
       <a href="#help">FAQ</a>
@@ -47,10 +48,10 @@
     <header class="hero">
       <div class="hero-copy">
         <h1>Show your AI a video.<br><span>Keep the skill forever.</span></h1>
-        <p class="lede">Paste a YouTube link, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
+        <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="https://github.com/danny19862025/video-to-skill" class="btn btn-ghost">Browse repo on GitHub</a>
+          <a href="#examples" class="btn btn-ghost">Browse 6 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -85,8 +86,8 @@
     <dl class="specs">
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
-      <div><dt>Video inputs</dt><dd>YouTube, Google Drive, or MP4</dd></div>
-      <div><dt>Output format</dt><dd>Portable SKILL.md + templates</dd></div>
+      <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
+      <div><dt>Included examples</dt><dd>6 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -253,6 +254,237 @@
               <span>Enlarge</span>
             </span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="examples">
+      <div class="section-head">
+        <h2>Ready-to-use skills &amp; prompts.</h2>
+        <p class="lede">Six real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+      </div>
+
+      <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (3)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (3)</button>
+      </div>
+
+      <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
+        <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media is-landscape">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/obsidian-amber-poster.jpg" aria-label="3-second motion preview of obsidian-amber explainer style">
+                <source src="assets/examples/obsidian-amber-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">16:9 · 60fps · No VO</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-obsidian-amber-explainer</span>
+                <span class="ex-swatches" aria-label="Measured palette: #06070A, #E0A64D, #C59346, #67E6A7">
+                  <span style="background:#06070A"></span>
+                  <span style="background:#E0A64D"></span>
+                  <span style="background:#C59346"></span>
+                  <span style="background:#67E6A7"></span>
+                </span>
+              </div>
+              <h3>Obsidian &amp; Amber Kinetic Explainer</h3>
+              <p class="ex-desc">Dark-obsidian SaaS/dev explainer with blocky pixel-mosaic amber chapter wipes, accordion card collapse into an expanding amber shockwave ring, 5-stage top stepper, live-typed terminals, and 120 BPM synth-pop + UI SFX.</p>
+              <ul class="ex-tags">
+                <li>Pixel-mosaic wipe</li>
+                <li>Shockwave ring</li>
+                <li>5-stage stepper</li>
+                <li>120 BPM + SFX</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-obsidian">Copy</button>
+                </div>
+                <p id="ex-p-obsidian">Create a 30-second product launch video for my CLI app in the video-style-obsidian-amber-explainer style — open with a 4-card pain-point stack collapsing into an amber shockwave ring, include a pixel-mosaic chapter wipe, and finish with a live-typed terminal install demo.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-obsidian-amber-explainer/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/obsidian-amber-poster.jpg" data-lightbox-caption="Obsidian &amp; Amber Explainer — 35/65 split terminal layout, amber squircle badge, monochrome window dots">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/voxel-brick-poster.jpg" aria-label="3-second motion preview of 3D voxel-brick UI Reel style">
+                <source src="assets/examples/voxel-brick-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D Voxel · Loop</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-voxel-brick-ui-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #FF4A7B, #D47A5E, #549CFF, #38D088">
+                  <span style="background:#FF4A7B"></span>
+                  <span style="background:#D47A5E"></span>
+                  <span style="background:#549CFF"></span>
+                  <span style="background:#38D088"></span>
+                </span>
+              </div>
+              <h3>3D Voxel-Brick UI Explainer Reel</h3>
+              <p class="ex-desc">Dark-void 3D diorama with studded LEGO-style brick UI frames across 4 color chapters, tumbling brick-shatter swarm transitions, color-coded dual-layer headlines + speech captions, seamless loop, and rapid-fire VO.</p>
+              <ul class="ex-tags">
+                <li>Studded 3D bricks</li>
+                <li>Swarm shatter</li>
+                <li>4 color chapters</li>
+                <li>Seamless loop</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-voxel">Copy</button>
+                </div>
+                <p id="ex-p-voxel">Create a 45-second vertical tech Reel explaining my app in the video-style-voxel-brick-ui-reel style — use studded 3D brick UI frames, voxel-swarm shatter transitions, a cobalt-blue analytics reveal, and a seamless loop ending.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-voxel-brick-ui-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/voxel-brick-poster.jpg" data-lightbox-caption="3D Voxel-Brick UI Reel — Cobalt studded-brick browser window, drop-off pill, periwinkle top headline">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/neon-lime-poster.jpg" aria-label="3-second motion preview of neon-lime avatar explainer Reel style">
+                <source src="assets/examples/neon-lime-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Zero Music · SFX</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-neon-lime-avatar-explainer</span>
+                <span class="ex-swatches" aria-label="Measured palette: #0B0A0F, #CEF842, #6F8CC1, #FFFFFF">
+                  <span style="background:#0B0A0F"></span>
+                  <span style="background:#CEF842"></span>
+                  <span style="background:#6F8CC1"></span>
+                  <span style="background:#FFFFFF"></span>
+                </span>
+              </div>
+              <h3>Neon-Lime Hex HUD &amp; Avatar Reel</h3>
+              <p class="ex-desc">Dark-carbon grid HUD energized by electric acid-lime circuits and hexagonal skill honeycombs above a gesturing flat-vector cartoon host, Figma-style 2-dot selection-box captions, and zero-music VO + crisp UI/sci-fi SFX.</p>
+              <ul class="ex-tags">
+                <li>Hex honeycomb</li>
+                <li>Cartoon host</li>
+                <li>2-dot selection box</li>
+                <li>Zero music + SFX</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-lime">Copy</button>
+                </div>
+                <p id="ex-p-lime">Create a 45-second vertical AI workflow Reel for my dev tool in the video-style-neon-lime-avatar-explainer style — include a glowing acid-lime hexagonal feature honeycomb, Figma-style 2-dot selection-box captions above a cartoon host, and zero-music voiceover with crisp UI SFX.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-neon-lime-avatar-explainer/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/neon-lime-poster.jpg" data-lightbox-caption="Neon-Lime Avatar Explainer — Acid-lime cards beside voice.md code block, radar overlay, 2-dot selection-box caption">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="pattern-panel" id="epanel-task" role="tabpanel" aria-labelledby="etab-task" hidden>
+        <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-to-skill-setup</span>
+              </div>
+              <h3>Video-to-Skill Setup &amp; Prompting</h3>
+              <p class="ex-desc">Step-by-step installer workflow across all 6 supported targets (<code>claude</code>, <code>antigravity</code>, <code>codex</code>, <code>cursor</code>, <code>workspace</code>, <code>all</code>), per-source prerequisite matrix (YouTube, local MP4/MOV, Google Drive), and verbatim prompt templates.</p>
+              <ul class="ex-tags">
+                <li>6 agent targets</li>
+                <li>Source matrix</li>
+                <li>Fresh-session check</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-setup">Copy</button>
+                </div>
+                <p id="ex-p-setup">Help me install video-to-skill for Cursor and tell me what prerequisites I need before feeding it a YouTube link vs a local MP4.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-to-skill-setup/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">claude-youtube-channel-automation</span>
+              </div>
+              <h3>Claude YouTube Channel Automation</h3>
+              <p class="ex-desc">Audits and installs the 12-skill YouTube pack in Claude Code (scripts, 10 titles from 30 formulas, 3 thumbnails, 5 Shorts, chapters, comment replies) and connects Google Chrome to diagnose YouTube Studio retention drop-offs.</p>
+              <ul class="ex-tags">
+                <li>12 YouTube skills</li>
+                <li>Chrome connector</li>
+                <li>Retention audit</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-yt">Copy</button>
+                </div>
+                <p id="ex-p-yt">Walk me through setting up the 12-skill YouTube agent pack in Claude Code and connecting Chrome to audit my YouTube Studio retention drop-offs.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/claude-youtube-channel-automation/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">claude-instagram-agent-workflow</span>
+              </div>
+              <h3>Claude 13-Skill Instagram Workflow</h3>
+              <p class="ex-desc">Audits and installs the MIT 13-skill Instagram pack in Claude (no API key required), configures <code>templates/voice.md</code>, and runs <code>/ig-reel</code> (26 hook formulas), <code>/ig-profile</code> (12-part rubric), <code>/ig-plan</code>, and <code>/ig-viral</code>.</p>
+              <ul class="ex-tags">
+                <li>13 Instagram skills</li>
+                <li>templates/voice.md</li>
+                <li>/ig-viral outliers</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-ig">Copy</button>
+                </div>
+                <p id="ex-p-ig">Help me set up the 13-skill Instagram agent pack in Claude, write my templates/voice.md profile, and run /ig-viral and /ig-plan for this week’s Reels.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/claude-instagram-agent-workflow/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="ex-install-bar">
+        <div class="ex-install-head">
+          <h3>Install any example skill locally</h3>
+          <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/README.md">Browse full examples/README.md -&gt;</a>
+        </div>
+        <div class="code-block">
+          <pre><code id="cmd-ex-install"># Copy any folder from examples/ into your AI agent's skills directory
+cp -R examples/video-style-obsidian-amber-explainer ~/.gemini/config/skills/
+# Or for Claude Code / Codex: ~/.claude/skills/ or ~/.codex/skills/</code></pre>
+          <button type="button" class="copy-btn" data-copy-target="cmd-ex-install">Copy</button>
         </div>
       </div>
     </section>
