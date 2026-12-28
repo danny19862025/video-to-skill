@@ -323,6 +323,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`rustyfiles-fast-file-manager`](examples/rustyfiles-fast-file-manager/SKILL.md) | Installing & using open-source `rustyfiles` (`github.com/gelenmedya/rustyfiles`, MIT) for fast Rust bulk copies, encrypted offline LAN `Send with Ferry` transfers, Spacebar inline video preview, native `.zip`/`.rar` browsing, and reversible `Rules for Downloads` | *"Walk me through verifying and setting up `rustyfiles` from GitHub, configuring `Send with Ferry` between my Windows PC and MacBook, and setting up reversible `Rules for Downloads` sorting."* |
 | [`agent-reach-internet-skill`](examples/agent-reach-internet-skill/SKILL.md) | Auditing, installing, and responsibly using open-source Agent Reach (`github.com/Panniantong/Agent-Reach`, MIT) for API-key-free platform research and "Hype vs Legit" Reddit/Twitter tool vetting with ToS & account-safety guardrails | *"Walk me through auditing and installing `Panniantong/Agent-Reach` in Claude Code, explain the experimental-channel and ToS caveats, and give me the Hype vs Legit pre-purchase audit prompt."* |
 | [`ripping-claude-reels-pipeline`](examples/ripping-claude-reels-pipeline/SKILL.md) | Running the 4-stage Ripping v2.0 Claude plugin (`getripping.com/product`) on your own Claude account: niche outlier research (`40x` baseline), Ideal Customer Avatar (`PAINS` + `WANTS`) script rebuilding, 100-style/custom faceless `Motion` or `Presenter` rendering, and scheduled posting + mobile learning loop | *"Walk me through the 4-stage `ripping-claude-reels-pipeline` workflow: build my Ideal Customer Avatar card (`PAINS` + `WANTS`), deconstruct a niche outlier across `HOOK`/`TOPIC`/`PACING`, and set up faceless `Motion` rendering with a custom style."* |
+| [`3d-animator`](examples/3d-animator/SKILL.md) | Directing 3D videos in code with Remotion and three.js (camera, light, motion, sound). Community skill by [@whats.nextai](https://github.com/Haseeburrahmann/3d-animator-skill) (MIT), not made from a video | *"Use `3d-animator` to make a 10-second vertical 3D video of a mechanical watch that opens, separates into its parts, and closes on the opening shot. Show me the shot list first."* |
 
 ---
 
@@ -373,6 +374,7 @@ video-to-skill/
     ├── video-style-lamplit-gadget-swap-reel/          # Video-style skill + 3s clip & keyframes (9:16 night-desk gadget swap, face-free)
     ├── video-style-cartridge-countdown-reel/          # Video-style skill + 3s clip & keyframes (9:16 cartridge countdown, face-free)
     ├── ripping-claude-reels-pipeline/SKILL.md         # Daily-task skill: Ripping v2.0 4-stage Claude Reels pipeline
+    ├── 3d-animator/                                   # Community skill (MIT): 3D videos with Remotion + three.js
     ├── video-style-emerald-pixel-saas-reel/           # Video-style skill + 3s clip & keyframes (9:16 emerald-pixel SaaS)
     └── video-style-night-tower-cutaway-reel/          # Video-style skill + 3s clip & keyframes (9:16 night tower cutaway, face-free)
 ```
