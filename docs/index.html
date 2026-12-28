@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 17 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 18 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>17 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>18 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Seventeen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+        <p class="lede">Eighteen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (9)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (10)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (8)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/cartridge-countdown-poster.jpg" aria-label="3-second motion preview of cartridge countdown Reel style">
+                <source src="assets/examples/cartridge-countdown-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D cartridges · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-cartridge-countdown-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #95D7E5, #BB664C, #ECD063, #202D2F">
+                  <span style="background:#95D7E5"></span>
+                  <span style="background:#BB664C"></span>
+                  <span style="background:#ECD063"></span>
+                  <span style="background:#202D2F"></span>
+                </span>
+              </div>
+              <h3>Cartridge Countdown Reel</h3>
+              <p class="ex-desc">Face-free top-five countdown on a sky-blue stage. Each item is a chunky game cartridge that slams into one terracotta console, rolls its counter, and turns its label into a physical demo, while number one stays hidden until the end.</p>
+              <ul class="ex-tags">
+                <li>Cartridge slot slams</li>
+                <li>Rolling counters</li>
+                <li>Hidden number one</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-cartridge-countdown">Copy</button>
+                </div>
+                <p id="ex-p-cartridge-countdown">Create a 45-second vertical top-five countdown Reel in the video-style-cartridge-countdown-reel style — open on a sky-blue stage with five chunky game cartridges slamming into a terracotta console, stamp a metal seal on each one, keep number one hidden behind a WAIT FOR IT plate, flip each cartridge to camera with a rolling counter, turn its label into a physical demo of what the item does, reveal number one last, and use dark word-by-word captions with a blue selection box on the key word, foley SFX, and no host, face, face emoji, emoji row, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-cartridge-countdown-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/cartridge-countdown-poster.jpg" data-lightbox-caption="Cartridge Countdown Reel — five ranked cartridges in a terracotta console, metal seals, and a covered number one">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/lamplit-gadget-poster.jpg" aria-label="3-second motion preview of lamplit gadget swap Reel style">
