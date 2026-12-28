@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 18 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 20 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>18 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>20 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Eighteen real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
+        <p class="lede">Twenty real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (10)</button>
-        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (8)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (11)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (9)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/emerald-pixel-poster.jpg" aria-label="3-second motion preview of emerald-pixel SaaS launch Reel style">
+                <source src="assets/examples/emerald-pixel-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Pixel Wipe · SaaS</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-emerald-pixel-saas-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F5F5F5, #2E2D32, #1ED2AC, #DC2529">
+                  <span style="background:#F5F5F5"></span>
+                  <span style="background:#2E2D32"></span>
+                  <span style="background:#1ED2AC"></span>
+                  <span style="background:#DC2529"></span>
+                </span>
+              </div>
+              <h3>Emerald-Pixel Dual-Mode SaaS Reel</h3>
+              <p class="ex-desc">Avatar-free SaaS launch alternating between clean <code>#F5F5F5</code> light neutral and <code>#2E2D32</code> charcoal-emerald UI stages with cascading square pixel-block mosaic wipes, dithered corner pixels, oversized emerald headlines, radial EASY/HARD gauges, and pop-electronic groove.</p>
+              <ul class="ex-tags">
+                <li>Pixel-mosaic wipes</li>
+                <li>Emerald radial glow</li>
+                <li>EASY/HARD gauges</li>
+                <li>Pop-electronic + VO</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-emerald-pixel">Copy</button>
+                </div>
+                <p id="ex-p-emerald-pixel">Create a 45-second vertical SaaS launch Reel in the video-style-emerald-pixel-saas-reel style — open on a #F5F5F5 integration card with emerald connector nodes, transition via a cascading square pixel-block mosaic wipe into dark #2E2D32 UI cards with radial EASY/HARD gauges, and pair with an upbeat pop-electronic groove.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-emerald-pixel-saas-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/emerald-pixel-poster.jpg" data-lightbox-caption="Emerald-Pixel SaaS Reel — Dark #2E2D32 fine-grid stage with dithered corner pixels, fanned style deck, color/font customizer, and glowing #1ED2AC Save style button">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/cartridge-countdown-poster.jpg" aria-label="3-second motion preview of cartridge countdown Reel style">
@@ -878,6 +918,32 @@
               </div>
               <div class="ex-foot">
                 <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/agent-reach-internet-skill/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">ripping-claude-reels-pipeline</span>
+              </div>
+              <h3>Ripping v2.0 4-Stage Claude Pipeline</h3>
+              <p class="ex-desc">Runs the 4-stage Ripping v2.0 Claude plugin (<code>getripping.com/product</code>) on your own Claude account: niche outlier research (<code>40x</code> baseline), Ideal Customer Avatar (<code>PAINS</code> + <code>WANTS</code>) script rebuilding, 100-style/custom faceless <code>Motion</code> rendering, and scheduled posting + mobile learning loop.</p>
+              <ul class="ex-tags">
+                <li>4-stage Claude plugin</li>
+                <li>Avatar PAINS + WANTS</li>
+                <li>Faceless Motion · 100 styles</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-ripping">Copy</button>
+                </div>
+                <p id="ex-p-ripping">Walk me through the 4-stage ripping-claude-reels-pipeline workflow: build my Ideal Customer Avatar card (PAINS + WANTS), deconstruct a niche outlier across HOOK/TOPIC/PACING, and set up faceless Motion rendering with a custom style.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/ripping-claude-reels-pipeline/SKILL.md">View SKILL.md -&gt;</a>
                 <span>Pattern 1 · Daily-Task</span>
               </div>
             </div>
