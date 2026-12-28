@@ -304,6 +304,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-editorial-graph-paper-reel`](examples/video-style-editorial-graph-paper-reel/SKILL.md) | `9:16` vertical light-mode warm cream graph paper (`#F2EEE4`) with debossed scrolling numerals, glossy 3D clay racing bars & Sankey ribbons (`#CA4D1C`, `#DA8322`, `#CB2D74`, `#449D95`, `#1B1C1E`), persistent 14-day timeline scrubber, split-flap odometers, pill-badged black editorial captions, and zero-music VO + tactile physical foley SFX | *"Create a 45-second vertical growth-metrics Reel in the `video-style-editorial-graph-paper-reel` style — race glossy 3D terracotta and charcoal clay bars across warm cream graph paper, roll a mechanical split-flap odometer to my milestone number, finish with glossy 3D Sankey ribbons, and use zero-music VO + mechanical foley."* |
 | [`video-style-dark-light-benchmark-reel`](examples/video-style-dark-light-benchmark-reel/SKILL.md) | `9:16` vertical avatar-free dual-mode software benchmark flipping sharply between obsidian-ember dark mode (`#0A090E` / `#FC691D`) for split-screen stopwatch races, ember particle bursts, and encrypted LAN beams, and ice-white light mode (`#E3F1FD`) for code/hardware deep-dives & clean UX demos — paired with adaptive `#3B83E7` 2-dot captions and zero-music VO + mechanical/digital foley SFX | *"Create a 60-second vertical software launch Reel in the `video-style-dark-light-benchmark-reel` style — open with a dark-mode split-screen stopwatch speed race and ember particle burst, flip into crisp ice-white light mode for a front-on code & CPU/RAM breakdown, and use adaptive blue 2-dot captions with zero-music foley SFX."* |
 | [`video-style-glass-stack-blueprint-reel`](examples/video-style-glass-stack-blueprint-reel/SKILL.md) | `9:16` vertical dual-world explainer morphing between an obsidian smoked-glass 3D architectural stack (`#101010`, copper glow `#CB866F`, `$0.00` rim counters, mini-CRTs, brushed-gold `#CCA15A` analog VU meter) and crisp white CAD drafting blueprints (`#F9F9F9` + `#B84446` red-ink circles/stamps) — anchored by a bottom cartoon host, `#4679E1` 2-dot captions, and upbeat electronic synth underscore + mechanical SFX | *"Create a 60-second vertical developer-tool Reel in the `video-style-glass-stack-blueprint-reel` style — open on an obsidian smoked-glass 3D architectural stack, flip to a white CAD blueprint with red-ink stamps for honest caveats, morph back with a rolling `$0.00` counter and brushed-gold analog VU meter, and pair with an upbeat electronic underscore."* |
+| [`video-style-clay-pixel-hardware-reel`](examples/video-style-clay-pixel-hardware-reel/SKILL.md) | `9:16` vertical host-free explainer built from glossy terracotta clay (`#BA674D`) and charcoal toy hardware on alternating dark (`#211D19`) and cream (`#F1EDE7`) stages, with stepped pixel-skyline wipes, exploding block walls, rolling counters, gauges, a step-tracker panel, word-by-word gradient captions, and foley SFX with no music bed | *"Create a 50-second vertical AI-tool explainer Reel in the `video-style-clay-pixel-hardware-reel` style — open on a dark stage with a clay toy PC and a $0 stamp, wipe through a stepped pixel skyline to a cream stage, crack a clay block into a wall of tiny cubes with a rolling counter, finish on a speed gauge with WITHOUT / WITH race bars, and use word-by-word terracotta captions, foley SFX, and no host, face, or avatar."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -345,7 +346,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all 15 example skills
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 16 example skills
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -362,7 +363,8 @@ video-to-skill/
     ├── rustyfiles-fast-file-manager/SKILL.md          # Daily-task skill: rustyfiles Rust file manager, Ferry LAN & rules
     ├── video-style-dark-light-benchmark-reel/         # Video-style skill + 3s clip & keyframes (9:16 dual-mode benchmark)
     ├── agent-reach-internet-skill/SKILL.md            # Daily-task skill: Agent Reach API-key-free research & Hype-vs-Legit audit
-    └── video-style-glass-stack-blueprint-reel/        # Video-style skill + 3s clip & keyframes (9:16 smoked-glass & CAD blueprint)
+    ├── video-style-glass-stack-blueprint-reel/        # Video-style skill + 3s clip & keyframes (9:16 smoked-glass & CAD blueprint)
+    └── video-style-clay-pixel-hardware-reel/          # Video-style skill + 3s clip & keyframes (9:16 clay & pixel hardware, host-free)
 ```
 
 ---
