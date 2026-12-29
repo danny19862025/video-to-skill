@@ -310,6 +310,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-emerald-pixel-saas-reel`](examples/video-style-emerald-pixel-saas-reel/SKILL.md) | `9:16` vertical avatar-free SaaS launch alternating between light-neutral (`#F5F5F5`) and dark slate-charcoal (`#2E2D32`) stages energized by electric mint-emerald (`#1ED2AC` / `#3BD2B2`) glows, cascading square pixel-block mosaic wipes, dithered corner pixels, oversized emerald-keyword headlines, radial EASY/HARD gauges, and upbeat pop-electronic music + rapid-fire VO | *"Create a 45-second vertical SaaS launch Reel in the `video-style-emerald-pixel-saas-reel` style — open on a `#F5F5F5` integration card with emerald connector nodes, transition via a cascading square pixel-block mosaic wipe into dark `#2E2D32` UI cards with radial EASY/HARD gauges, and pair with an upbeat pop-electronic groove."* |
 | [`video-style-night-tower-cutaway-reel`](examples/video-style-night-tower-cutaway-reel/SKILL.md) | `9:16` vertical face-free explainer Reel where the subject becomes one illustrated office tower on a near-black night street (`#12151A`), with floor-by-floor building, labeled side doors, a dollhouse cutaway, a scan line and counters, warm light (`#F5CA6F`) climbing the stairs to a gold key, white source cards with highlighted quotes, a white daylight switch, selection-box captions, and foley SFX with no music bed | *"Create a 45-second vertical explainer Reel in the `video-style-night-tower-cutaway-reel` style about how a home Wi-Fi network stays safe — build one office tower floor by floor on a near-black night street, slide past a bright front door and three labeled side doors, open the facade into a cutaway with a scan line and rolling counter, send warm light up the stairs to a gold key on the top floor, light every room at once, show one white source card with a highlighted quote, switch to a white daylight tower for what to do next, and use white word-by-word captions with a blue selection box on the key word, foley SFX, and no host, face, face emoji, emoji row, profile photo, or avatar."* |
 | [`video-style-noir-amber-cloud-reel`](examples/video-style-noir-amber-cloud-reel/SKILL.md) | `9:16` vertical all-dark noir-amber cloud cinema (`#0A0C0C` obsidian canvas, molten-amber `#E7A955` portal flares, burnt-amber `#E2672D` 2-dot selection-box captions, isometric dark-glass OS stack, vignetted photoreal server/fiber/NASA Earth backdrops, perspective-tilted `#329852` HTTP 200 logs, `#C5213E` outage-rollback pulse, zero avatar, upbeat synth underscore + mechanical SFX) | *"Create a 35-second vertical cloud-platform launch Reel in the `video-style-noir-amber-cloud-reel` style — split two legacy dashboards along a glowing molten-amber portal, stack 4 isometric dark-glass OS layers over dark server racks, show a glowing night-Earth globe feeding a tilted HTTP 200 log, and use burnt-amber 2-dot captions with zero avatar."* |
+| [`video-style-gold-tile-globe-reel`](examples/video-style-gold-tile-globe-reel/SKILL.md) | `9:16` vertical dark stage (`#09090F`) with a 3D globe of slate name-plate tiles, gold (`#FFBD33`) search beams, gold-rimmed hero cards, tilted results list with scan line, giant milestone counter, blue (`#4782CF`) 2-dot captions, gold globe payoff, zero avatar, voice-led with no music bed | *"Create a 40-second vertical Reel about my recipe app in the `video-style-gold-tile-globe-reel` style — a dark globe tiled with recipe names, a gold beam that finds one dish, a tilted results list with a gold scan line, a counter crossing a milestone, and the whole globe turning gold at the end."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -355,7 +356,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all 24 example skills + 1 community skill
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 25 example skills + 1 community skill
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -382,7 +383,8 @@ video-to-skill/
     ├── video-style-night-tower-cutaway-reel/          # Video-style skill + 3s clip & keyframes (9:16 night tower cutaway, face-free)
     ├── aws-amplify-ai-agent-deploy/SKILL.md           # Daily-task skill: AWS Amplify Gen 3 $0/mo full-stack & AI-agent deploy
     ├── find-skills-directory-search/SKILL.md          # Daily-task skill: find, vet & install skills from skills.sh
-    └── video-style-noir-amber-cloud-reel/             # Video-style skill + 3s clip & keyframes (9:16 noir-amber cloud cinema)
+    ├── video-style-noir-amber-cloud-reel/             # Video-style skill + 3s clip & keyframes (9:16 noir-amber cloud cinema)
+    └── video-style-gold-tile-globe-reel/              # Video-style skill + 3s clip & keyframes (9:16 gold tile globe, face-free)
 ```
 
 ---
