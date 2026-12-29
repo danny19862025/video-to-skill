@@ -312,6 +312,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`video-style-noir-amber-cloud-reel`](examples/video-style-noir-amber-cloud-reel/SKILL.md) | `9:16` vertical all-dark noir-amber cloud cinema (`#0A0C0C` obsidian canvas, molten-amber `#E7A955` portal flares, burnt-amber `#E2672D` 2-dot selection-box captions, isometric dark-glass OS stack, vignetted photoreal server/fiber/NASA Earth backdrops, perspective-tilted `#329852` HTTP 200 logs, `#C5213E` outage-rollback pulse, zero avatar, upbeat synth underscore + mechanical SFX) | *"Create a 35-second vertical cloud-platform launch Reel in the `video-style-noir-amber-cloud-reel` style — split two legacy dashboards along a glowing molten-amber portal, stack 4 isometric dark-glass OS layers over dark server racks, show a glowing night-Earth globe feeding a tilted HTTP 200 log, and use burnt-amber 2-dot captions with zero avatar."* |
 | [`video-style-gold-tile-globe-reel`](examples/video-style-gold-tile-globe-reel/SKILL.md) | `9:16` vertical dark stage (`#09090F`) with a 3D globe of slate name-plate tiles, gold (`#FFBD33`) search beams, gold-rimmed hero cards, tilted results list with scan line, giant milestone counter, blue (`#4782CF`) 2-dot captions, gold globe payoff, zero avatar, voice-led with no music bed | *"Create a 40-second vertical Reel about my recipe app in the `video-style-gold-tile-globe-reel` style — a dark globe tiled with recipe names, a gold beam that finds one dish, a tilted results list with a gold scan line, a counter crossing a milestone, and the whole globe turning gold at the end."* |
 | [`video-style-3d-mascot-team-reel`](examples/video-style-3d-mascot-team-reel/SKILL.md) | `9:16` vertical black studio (`#030303`) with glossy toy-like 3D block mascots on numbered podiums, one accent color per role (orange, blue, purple), giant 3D numbers, job-title nameplates, chunky props, mirror floor, blue 2-dot captions, seamless loop (sound not analyzed) | *"Create a 30-second vertical Reel in the `video-style-3d-mascot-team-reel` style that introduces my online shop as a team of three original 3D block mascots — a packer, a support agent, and a delivery driver — each with a giant number, one accent color, a prop, and a job-title nameplate."* |
+| [`video-style-agent-swarm-timeline-intro`](examples/video-style-agent-swarm-timeline-intro/SKILL.md) | `9:16` vertical product intro on a laptop in a warm amber room, where labelled agent cursors fill an empty dark editing timeline (`#1D1E23`) as a live counter climbs, then collapse, flash white, and burst through neon right-angle paths into a full-screen one-take product film with a typed search bar, a 3D city dive, a rainbow arrival wave, and a looping logo card | *"Create a 25-second vertical product intro for [my product] in the `video-style-agent-swarm-timeline-intro` style — open on a laptop showing an empty editing timeline, let named agent cursors throw clips into it while a live counter climbs, collapse the swarm into one point, use one white flash and a neon path burst, then play the finished film full screen: a search bar that types itself, a dive into a 3D world, a rainbow arrival wave, and my logo looping back to the first frame. Use my own branding, and no face, face emoji, or avatar."* |
 
 ### Daily-Task Skills (Pattern 1)
 
@@ -357,7 +358,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all 26 example skills + 1 community skill
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 27 example skills + 1 community skill
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -386,7 +387,8 @@ video-to-skill/
     ├── find-skills-directory-search/SKILL.md          # Daily-task skill: find, vet & install skills from skills.sh
     ├── video-style-noir-amber-cloud-reel/             # Video-style skill + 3s clip & keyframes (9:16 noir-amber cloud cinema)
     ├── video-style-gold-tile-globe-reel/              # Video-style skill + 3s clip & keyframes (9:16 gold tile globe, face-free)
-    └── video-style-3d-mascot-team-reel/              # Video-style skill + 3s clip & keyframes (9:16 3D mascot team)
+    ├── video-style-3d-mascot-team-reel/              # Video-style skill + 3s clip & keyframes (9:16 3D mascot team)
+    └── video-style-agent-swarm-timeline-intro/        # Video-style skill + 3s clip & keyframes (9:16 agent swarm product intro)
 ```
 
 ---

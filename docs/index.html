@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 26 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 27 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>26 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>27 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Twenty-six real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Twenty-seven real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (16)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (17)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/agent-swarm-timeline-poster.jpg" aria-label="3-second motion preview of Agent Swarm Timeline Intro style">
+                <source src="assets/examples/agent-swarm-timeline-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Product intro · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-agent-swarm-timeline-intro</span>
+                <span class="ex-swatches" aria-label="Measured palette: #1D1E23, #E8AC1B, #3E83E4, #EF0002">
+                  <span style="background:#1D1E23"></span>
+                  <span style="background:#E8AC1B"></span>
+                  <span style="background:#3E83E4"></span>
+                  <span style="background:#EF0002"></span>
+                </span>
+              </div>
+              <h3>Agent Swarm Timeline Intro</h3>
+              <p class="ex-desc">Product intro that shows the making, then the result. Labelled agent cursors fill an empty editing timeline on a laptop, collapse into one point, flash white, and burst into the finished film, which ends on a logo that loops back to the start.</p>
+              <ul class="ex-tags">
+                <li>Agent cursor swarm</li>
+                <li>Neon path burst</li>
+                <li>One-take product film</li>
+                <li>Seamless logo loop</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-agent-swarm-timeline">Copy</button>
+                </div>
+                <p id="ex-p-agent-swarm-timeline">Create a 25-second vertical product intro for [my product] in the video-style-agent-swarm-timeline-intro style — open on a laptop showing an empty editing timeline, let named agent cursors throw clips into it while a live counter climbs, collapse the swarm into one point, use one white flash and a neon path burst, then play the finished film full screen: a search bar that types itself, a dive into a 3D world, a rainbow arrival wave, and my logo looping back to the first frame. Use my own branding, and no face, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-agent-swarm-timeline-intro/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/agent-swarm-timeline-poster.jpg" data-lightbox-caption="Agent Swarm Timeline Intro — agent cursors swarming a full editing timeline as a rainbow ring sweeps the screen">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card ex-community">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/3d-animator-poster.jpg" aria-label="3-second motion preview of a 3D watch separating into its parts">
