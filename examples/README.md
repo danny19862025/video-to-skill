@@ -202,6 +202,13 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   >
   > *"Give me the exact AWS CLI commands from `aws-amplify-ai-agent-deploy` to verify my AWS identity, install the Amplify skill, deploy my app, and roll back a broken Friday-night update."*
 
+### 25. [`find-skills-directory-search`](find-skills-directory-search/SKILL.md)
+- **What It Teaches:** Installing Vercel's open-source `find-skills` skill (`github.com/vercel-labs/skills`, MIT license), searching the skills.sh directory with `npx skills find`, vetting each match (installs, source, stars, `SKILL.md` content), and running `npx skills add` only after you approve the skill and scope.
+- **Example Prompts:**
+  > *"Find an existing skill for writing Instagram captions using find-skills: search skills.sh, show me the top 3 with source, installs and any risks, and wait for my approval before installing."*
+  >
+  > *"Walk me through installing `find-skills` in Claude Code for all my projects, and explain how to check a third-party skill before I add it."*
+
 ---
 
 ## Minimal Reference Templates

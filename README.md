@@ -325,6 +325,7 @@ Want to see real critic-reviewed, `validate_skill.py`-verified skills generated 
 | [`agent-reach-internet-skill`](examples/agent-reach-internet-skill/SKILL.md) | Auditing, installing, and responsibly using open-source Agent Reach (`github.com/Panniantong/Agent-Reach`, MIT) for API-key-free platform research and "Hype vs Legit" Reddit/Twitter tool vetting with ToS & account-safety guardrails | *"Walk me through auditing and installing `Panniantong/Agent-Reach` in Claude Code, explain the experimental-channel and ToS caveats, and give me the Hype vs Legit pre-purchase audit prompt."* |
 | [`ripping-claude-reels-pipeline`](examples/ripping-claude-reels-pipeline/SKILL.md) | Running the 4-stage Ripping v2.0 Claude plugin (`getripping.com/product`) on your own Claude account: niche outlier research (`40x` baseline), Ideal Customer Avatar (`PAINS` + `WANTS`) script rebuilding, 100-style/custom faceless `Motion` or `Presenter` rendering, and scheduled posting + mobile learning loop | *"Walk me through the 4-stage `ripping-claude-reels-pipeline` workflow: build my Ideal Customer Avatar card (`PAINS` + `WANTS`), deconstruct a niche outlier across `HOOK`/`TOPIC`/`PACING`, and set up faceless `Motion` rendering with a custom style."* |
 | [`aws-amplify-ai-agent-deploy`](examples/aws-amplify-ai-agent-deploy/SKILL.md) | Deploying full-stack apps (hosting, Postgres, logins, REST API) on AWS Amplify Gen 3's free `$0/mo` Basic plan via AWS CLI (`aws amplifygen3 create/deploy`) or Claude Code following `deploy-with-ai-agents.md`, with 18 frameworks and instant rollbacks | *"Walk me through setting up and deploying my Next.js app to AWS Amplify Gen 3 on the free `$0/mo` Basic plan using Claude Code and `deploy-with-ai-agents.md`, and summarize the Basic plan allowances."* |
+| [`find-skills-directory-search`](examples/find-skills-directory-search/SKILL.md) | Installing Vercel's open-source `find-skills` (`github.com/vercel-labs/skills`, MIT) to search the skills.sh directory with `npx skills find`, vet matches by source, installs & content, and install only after you approve | *"Find an existing skill for writing Instagram captions using find-skills: search skills.sh, show me the top 3 with source, installs and any risks, and wait for my approval before installing."* |
 | [`3d-animator`](examples/3d-animator/SKILL.md) | Directing 3D videos in code with Remotion and three.js (camera, light, motion, sound). Community skill by [@whats.nextai](https://github.com/Haseeburrahmann/3d-animator-skill) (MIT), not made from a video | *"Use `3d-animator` to make a 10-second vertical 3D video of a mechanical watch that opens, separates into its parts, and closes on the opening shot. Show me the shot list first."* |
 
 ---
@@ -354,7 +355,7 @@ video-to-skill/
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
 └── examples/
-    ├── README.md                                      # Catalog & copy-paste example prompts for all 23 example skills + 1 community skill
+    ├── README.md                                      # Catalog & copy-paste example prompts for all 24 example skills + 1 community skill
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
     ├── video-style-example/SKILL.md                   # Minimal sample output of Pattern 2
     ├── video-to-skill-setup/SKILL.md                  # Daily-task skill: install & source prerequisites guide
@@ -380,6 +381,7 @@ video-to-skill/
     ├── video-style-emerald-pixel-saas-reel/           # Video-style skill + 3s clip & keyframes (9:16 emerald-pixel SaaS)
     ├── video-style-night-tower-cutaway-reel/          # Video-style skill + 3s clip & keyframes (9:16 night tower cutaway, face-free)
     ├── aws-amplify-ai-agent-deploy/SKILL.md           # Daily-task skill: AWS Amplify Gen 3 $0/mo full-stack & AI-agent deploy
+    ├── find-skills-directory-search/SKILL.md          # Daily-task skill: find, vet & install skills from skills.sh
     └── video-style-noir-amber-cloud-reel/             # Video-style skill + 3s clip & keyframes (9:16 noir-amber cloud cinema)
 ```
 

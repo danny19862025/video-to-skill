@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 23 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 24 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>23 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>24 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,12 +261,12 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Twenty-three real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Twenty-four real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
         <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (14)</button>
-        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (10)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
@@ -1083,6 +1083,32 @@
               </div>
               <div class="ex-foot">
                 <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/aws-amplify-ai-agent-deploy/SKILL.md">View SKILL.md -&gt;</a>
+                <span>Pattern 1 · Daily-Task</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">find-skills-directory-search</span>
+              </div>
+              <h3>find-skills: Search &amp; Vet Agent Skills</h3>
+              <p class="ex-desc">Installs Vercel’s open-source <code>find-skills</code> (MIT) so your agent can search the skills.sh directory with <code>npx skills find</code>, vet each match by source, installs, and content, and add it only after you approve.</p>
+              <ul class="ex-tags">
+                <li>skills.sh search</li>
+                <li>Vet before install</li>
+                <li>Claude Code + npx CLI</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-find-skills">Copy</button>
+                </div>
+                <p id="ex-p-find-skills">Find an existing skill for writing Instagram captions using find-skills: search skills.sh, show me the top 3 with source, installs and any risks, and wait for my approval before installing.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/find-skills-directory-search/SKILL.md">View SKILL.md -&gt;</a>
                 <span>Pattern 1 · Daily-Task</span>
               </div>
             </div>
