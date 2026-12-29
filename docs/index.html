@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 28 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 29 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>28 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>29 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Twenty-eight real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Twenty-nine real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (18)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (19)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/exploded-desk-rig-poster.jpg" aria-label="3-second motion preview of Exploded Desk Rig Reel style">
+                <source src="assets/examples/exploded-desk-rig-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D teardown · No host</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-exploded-desk-rig-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F1F1EA, #1D1D16, #D35532, #EFE1CC">
+                  <span style="background:#F1F1EA"></span>
+                  <span style="background:#1D1D16"></span>
+                  <span style="background:#D35532"></span>
+                  <span style="background:#EFE1CC"></span>
+                </span>
+              </div>
+              <h3>Exploded Desk Rig Reel</h3>
+              <p class="ex-desc">Red, black, and cream 3D explainer. A light sheet scans one machine on a desk stand, then it comes apart into floating labelled parts. Every claim becomes a physical device, and pixel-block dissolves flip between a cream studio and a dark stage.</p>
+              <ul class="ex-tags">
+                <li>Exploded view</li>
+                <li>Light-sheet scan</li>
+                <li>Pixel dissolve</li>
+                <li>No host or avatar</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-exploded-desk-rig">Copy</button>
+                </div>
+                <p id="ex-p-exploded-desk-rig">Create a 40-second vertical explainer about [my topic] in the video-style-exploded-desk-rig-reel style — start on one 3D machine on a desk stand, sweep a coral light sheet across it, slide its parts out with short labels, then show each claim as a physical device such as a gauge rack, a split-flap counter, or a wall of keys. Alternate cream and dark stages with a pixel-block dissolve, keep to red, black, and cream, and use big top captions with coral key words. Verified numbers only, and no host, face, mascot face, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-exploded-desk-rig-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/exploded-desk-rig-poster.jpg" data-lightbox-caption="Exploded Desk Rig Reel — PC taken apart into labelled floating parts on a desk stand">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/lime-prize-wheel-poster.jpg" aria-label="3-second motion preview of Lime Prize Wheel Countdown style">
