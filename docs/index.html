@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 27 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 28 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>27 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>28 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Twenty-seven real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Twenty-eight real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (17)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (18)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/lime-prize-wheel-poster.jpg" aria-label="3-second motion preview of Lime Prize Wheel Countdown style">
+                <source src="assets/examples/lime-prize-wheel-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Wheel intro · No host</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-lime-prize-wheel-countdown-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #0C0B12, #CDF845, #86AC37, #ECEEED">
+                  <span style="background:#0C0B12"></span>
+                  <span style="background:#CDF845"></span>
+                  <span style="background:#86AC37"></span>
+                  <span style="background:#ECEEED"></span>
+                </span>
+              </div>
+              <h3>Lime Prize Wheel Countdown</h3>
+              <p class="ex-desc">Top-five countdown with a 3-second prize wheel intro. Mystery cartridges spin on a dark stage, flip to show their numbers while names stay hidden, then the wheel stops on number one in a lime sunburst and the cards slide out of a handheld console.</p>
+              <ul class="ex-tags">
+                <li>Prize wheel intro</li>
+                <li>Hidden names</li>
+                <li>Lime sunburst</li>
+                <li>No host or avatar</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-lime-prize-wheel">Copy</button>
+                </div>
+                <p id="ex-p-lime-prize-wheel">Create a 40-second vertical top-five Reel about [my topic] in the video-style-lime-prize-wheel-countdown-reel style — zoom out from one mystery card to a spinning prize wheel, change the hub with each spoken word, flip the cards to show verified numbers while names stay ???, stop on number one with a lime sunburst, slide the cards out of a handheld console, then count down from five with a themed set for each item and lime selection-box captions. No host, face, animal face, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-lime-prize-wheel-countdown-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/lime-prize-wheel-poster.jpg" data-lightbox-caption="Lime Prize Wheel Countdown — prize wheel stopped on number one with a lime sunburst and hidden card names">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/agent-swarm-timeline-poster.jpg" aria-label="3-second motion preview of Agent Swarm Timeline Intro style">
