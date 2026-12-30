@@ -163,81 +163,109 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   >
   > *"Generate only the 3-second scan-and-explode intro using `video-style-exploded-desk-rig-reel` and its bundled `assets/ref_clip_3s.mp4` clip, with no host or face."*
 
+### 20. [`video-style-yellow-bar-ranking-reel`](video-style-yellow-bar-ranking-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical face-free ranked-list Reel in flat light-paper UI (`#F4F4EC`) where glossy black pill bars grow beside one yellow winner, a tilted badge rolls to the total, and each item gets a white card with a thin count-up number, mini bars, and a working UI demo, with blurred card handoffs and yellow highlighter captions.
+- **Example Prompts:**
+  > *"Create a 45-second vertical ranking Reel in the `video-style-yellow-bar-ranking-reel` style — open on warm off-white grid paper with nine glossy black pill bars growing one by one, the winner in yellow, and a tilted badge rolling up to the total, then give each item one white detail card with a numbered progress strip, a thin oversized count-up number, seven mini bars, and a small UI demo that acts out its benefit, blur each card upward into the next, use bold word-by-word captions with a yellow highlighter on key words, show the source and date of every number, and use no host, portrait icon, avatar, or face emoji."*
+  >
+  > *"Generate a 10-second vertical teaser using `video-style-yellow-bar-ranking-reel` and its bundled `assets/ref_clip_3s.mp4` growing-bars clip, with my own five items and verified numbers."*
+
+### 21. [`video-style-violet-transit-line-reel`](video-style-violet-transit-line-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical face-free SaaS explainer built on a metro map, where a glowing violet line carries riders into a phone and each tip is a numbered station, with a split-flap arrivals board, route bar, running counter, hard switches between lavender (`#ECECFC`) and midnight indigo (`#1C143C`), zoomed web pages with selection boxes, and 3D weekday bars.
+- **Example Prompts:**
+  > *"Create a 45-second vertical Reel in the `video-style-violet-transit-line-reel` style about five places to find first users for my app — open on a midnight indigo stage with a split-flap arrivals board spelling the promise and small faceless riders gliding along glowing violet rails into a phone that fills with notifications, cut to a pale lavender stage for the problem, draw a station map with five stops and a dashed last one, move a route bar and user counter forward at every stop, zoom real pages to one phrase with a violet selection box, use top captions that fade to gray once spoken with key phrases in violet, label example numbers as examples, and use no host, face emoji, or avatar."*
+  >
+  > *"Generate a 10-second vertical teaser using `video-style-violet-transit-line-reel` and its bundled `assets/ref_clip_3s.mp4` arrivals-board clip, with my app icon and no face emoji."*
+
+### 22. [`video-style-spark-blueprint-laptop-reel`](video-style-spark-blueprint-laptop-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical face-free Reel of a laptop on a dark lamplit desk whose screen plays a `16:9` navy blueprint film (`#121E36`), where one orange spark draws grids and diagrams, words heat from outline to orange to ice white, prompts type over a perspective floor, and orange slams and white paper forms light up the room.
+- **Example Prompts:**
+  > *"Create a 60-second Reel in the `video-style-spark-blueprint-laptop-reel` style — first make a 16:9 film on a navy blueprint grid where one glowing orange spark draws the axes, diagrams, and titles, every spoken word goes from faint outline to hot orange to glowing ice white, a prompt types itself over a 3D perspective floor, code builds a live preview beside it, one orange full-screen word slam lands the main point, and one white paper form crosses out the old process in red pen, then place that film on a laptop screen on a dark lamplit desk in 9:16 with a short question fixed at the top, and use no host, face, borrowed logos, or branded items."*
+  >
+  > *"Generate a 10-second teaser using `video-style-spark-blueprint-laptop-reel` and its bundled `assets/ref_clip_3s.mp4` spark-and-title clip, with my own two-word title."*
+
+### 23. [`video-style-keycap-transform-breakout-reel`](video-style-keycap-transform-breakout-reel/SKILL.md)
+- **Look & Feel:** `9:16` vertical wordless 3D Reel at keyboard scale where one red keycap unfolds part by part into a car amid sparks and blue lightning, then smashes through the laptop screen into a sunset desert, with one continuous low orbiting camera, warm lamp against cold blue light, a cell-shaped glass shatter as the scene change, and a calm hero stop.
+- **Example Prompts:**
+  > *"Create a 25-second wordless vertical 3D Reel in the `video-style-keycap-transform-breakout-reel` style in Blender — start with a spark racing across a black laptop keyboard and a lightning strike that cracks the desk, raise one red keycap on tiny mechanical legs, unfold it into a black frame and then lock on wheels, panels, doors, and lights with sparks as one low camera circles the hero, hold a quiet beat, charge at the glowing screen with blue exhaust, shatter it into cell-shaped shards with daylight behind, swing around the hero as it lands on a desert road, and finish on a calm low front view, using an original unbadged model and no mascot, driver, face, captions, or voiceover."*
+  >
+  > *"Generate an 8-second vertical teaser using `video-style-keycap-transform-breakout-reel` and its bundled `assets/ref_clip_3s.mp4` screen-breakout clip, with my own product as the hero."*
+
 ---
 
 ## Daily-Task Skills (Pattern 1)
 
-### 20. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
+### 24. [`video-to-skill-setup`](video-to-skill-setup/SKILL.md)
 - **What It Teaches:** Installing `video-to-skill` across Claude Code, Antigravity, Codex, Cursor, workspace, or all targets; checking per-source prerequisites (YouTube, local MP4/MOV, Google Drive); and selecting the exact prompt template for daily-task, video-style, or combined runs.
 - **Example Prompts:**
   > *"Help me install `video-to-skill` for Cursor and tell me what prerequisites I need before feeding it a YouTube link vs a local MP4."*
   >
   > *"Give me the exact prompt template to extract both a daily-task skill and a video-style skill from one Google Drive video."*
 
-### 21. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
+### 25. [`claude-youtube-channel-automation`](claude-youtube-channel-automation/SKILL.md)
 - **What It Teaches:** Auditing and installing the 12-skill YouTube agent pack in Claude Code (`github.com/pedrambuilds/youtube-agent-skill`), generating full video packages (script, 10 titles from 30 formulas, 3 thumbnails, 5 Shorts, comment replies, chaptered SEO description), and connecting Google Chrome to audit `studio.youtube.com` retention drop-offs.
 - **Example Prompts:**
   > *"Walk me through setting up the 12-skill YouTube agent pack in Claude Code and connecting Chrome to audit my YouTube Studio retention drop-offs."*
   >
   > *"Use the `claude-youtube-channel-automation` workflow to plan a complete YouTube video package (script, 10 formula-backed titles, 3 thumbnail concepts, 5 Shorts, and chaptered description) and give me the exact retention-audit prompt."*
 
-### 22. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
+### 26. [`claude-instagram-agent-workflow`](claude-instagram-agent-workflow/SKILL.md)
 - **What It Teaches:** Auditing and installing the 13-skill Instagram agent pack in Claude (`github.com/Jakeschincariol/instagram-agent-skill`), configuring `templates/voice.md`, and running `/ig-reel` (26 hook formulas + `hookscore.py`), `/ig-comment`, `/ig-reply`, `/ig-profile` (12-part `rubric.json`), `/ig-plan`, and `/ig-viral`.
 - **Example Prompts:**
   > *"Help me set up the 13-skill Instagram agent pack in Claude and write my `templates/voice.md` profile for `/ig-viral`."*
   >
   > *"Walk me through using `/ig-profile`, `/ig-viral`, `/ig-reel`, and `/ig-plan` from `claude-instagram-agent-workflow` to plan my next week of Reels."*
 
-### 23. [`antigravity-reels-studio-workflow`](antigravity-reels-studio-workflow/SKILL.md)
+### 27. [`antigravity-reels-studio-workflow`](antigravity-reels-studio-workflow/SKILL.md)
 - **What It Teaches:** Setting up a zero-cost animated Reels studio inside Google Antigravity (`Reels Studio/` with `raw videos`, `style reference`, `export`), installing 4 free local tools (HyperFrames, FFmpeg, Whisper, Edge TTS), saving an extracted `style-sheet.md` as an Always-on `reel-style.md` rule, and rendering Reels from `voice.mp3` with one prompt.
 - **Example Prompts:**
   > *"Help me set up the free `Reels Studio` workspace in Google Antigravity with HyperFrames, FFmpeg, Whisper, and Edge TTS, and turn my reference Reels into an Always-on `reel-style.md` rule."*
   >
   > *"Walk me through rendering a new animated Reel from `voice.mp3` using `antigravity-reels-studio-workflow`."*
 
-### 24. [`phonebox-android-dev-deck`](phonebox-android-dev-deck/SKILL.md)
+### 28. [`phonebox-android-dev-deck`](phonebox-android-dev-deck/SKILL.md)
 - **What It Teaches:** Repurposing an old Android 5+ phone into a local desktop control panel and Claude Code / Codex / Cursor approval deck with open-source PhoneBox (`github.com/ersinkoc/phonebox`), covering official GitHub APK sideloading, desktop helper caveats, widget pages (shortcuts, CPU process killer, volume, focus timer), and phone-based Allow/Deny permission prompts + session quota gauges.
 - **Example Prompts:**
   > *"Walk me through setting up PhoneBox on my old Android phone over USB/Wi-Fi and enabling Claude Code permission prompts and quota gauges."*
   >
   > *"What security checks and caveats should I know before installing PhoneBox on Windows and enabling remote Allow/Deny hooks?"*
 
-### 25. [`claude-instagram-trial-reels-growth`](claude-instagram-trial-reels-growth/SKILL.md)
+### 29. [`claude-instagram-trial-reels-growth`](claude-instagram-trial-reels-growth/SKILL.md)
 - **What It Teaches:** Running a high-velocity Instagram Trial Reels testing loop with Claude + Ripping (up to 10 Trial Reels/day to non-followers across 5 framing angles — *surprise*, *myth*, *warning*, *question*, *list*), inspecting second-by-second skip curves (`0:00–0:30`) for "Take 2" rewrites, and boosting only proven `100K`-view winners at `$20/day` — with explicit Meta/Instagram OAuth and policy guardrails.
 - **Example Prompts:**
   > *"Walk me through the `claude-instagram-trial-reels-growth` workflow: generate 5 framing angles for my product's Trial Reels, give me the Take 2 skip-timestamp audit template, and outline the 100K-view / $20-per-day boost gate."*
   >
   > *"Audit my Trial Reel drop-off at 0:04 using the `claude-instagram-trial-reels-growth` Take 2 template and rewrite the opening hook."*
 
-### 26. [`rustyfiles-fast-file-manager`](rustyfiles-fast-file-manager/SKILL.md)
+### 30. [`rustyfiles-fast-file-manager`](rustyfiles-fast-file-manager/SKILL.md)
 - **What It Teaches:** Verifying and installing open-source `rustyfiles` (`github.com/gelenmedya/rustyfiles`, MIT license) as a fast Rust alternative/companion to Windows File Explorer and macOS Finder, covering bulk file copies (`1.0s` vs `17.0s`), `101ms` 100k-file folder opens, offline end-to-end encrypted LAN transfers (`Send with Ferry`), `Space` inline video preview, native `.zip`/`.rar` browsing, and reversible `Downloads > Rules` (`Rules for Downloads`) with `Ctrl+Z` undo.
 - **Example Prompts:**
   > *"Walk me through verifying and setting up `rustyfiles` from GitHub, configuring `Send with Ferry` between my Windows PC and MacBook, and setting up reversible `Rules for Downloads` sorting."*
   >
   > *"Build me a starter `Rules for Downloads` extension-mapping table in `rustyfiles` for Pictures, Documents, Installers, and Music, and explain how to undo moves with `Ctrl+Z`."*
 
-### 27. [`agent-reach-internet-skill`](agent-reach-internet-skill/SKILL.md)
+### 31. [`agent-reach-internet-skill`](agent-reach-internet-skill/SKILL.md)
 - **What It Teaches:** Auditing, installing, and responsibly using open-source Agent Reach (`github.com/Panniantong/Agent-Reach`, MIT license) so AI agents like Claude Code can read YouTube, Reddit, LinkedIn, X/Twitter, and Instagram without paid API keys — plus the "Hype vs Legit" pre-purchase tool-vetting workflow using real Reddit/Twitter feedback, mandatory `docs/install.md` auditing, experimental-channel caveats, and ToS / account-safety guardrails.
 - **Example Prompts:**
   > *"Walk me through auditing and installing `Panniantong/Agent-Reach` in Claude Code, explain the experimental-channel and ToS caveats, and give me the Hype vs Legit pre-purchase audit prompt."*
   >
   > *"Use the `agent-reach-internet-skill` Hype vs Legit audit template to vet a viral `$19.99/month` AI app using real Reddit and X/Twitter user discussions."*
 
-### 28. [`ripping-claude-reels-pipeline`](ripping-claude-reels-pipeline/SKILL.md)
+### 32. [`ripping-claude-reels-pipeline`](ripping-claude-reels-pipeline/SKILL.md)
 - **What It Teaches:** Setting up and running the 4-stage Ripping v2.0 Claude plugin (`getripping.com/product`) on your own Claude account (no extra API credits or platform caps): Stage 1 niche outlier research (`40x` baseline, `HOOK`/`TOPIC`/`PACING`), Stage 2 Ideal Customer Avatar (`PAINS` + `WANTS`) original script rebuilding, Stage 3 faceless `Motion` or `Presenter` rendering with 100 built-in or custom `My style` palettes/fonts, and Stage 4 scheduled posting + mobile `Post -> Learn -> Next Script` loop.
 - **Example Prompts:**
   > *"Walk me through the 4-stage `ripping-claude-reels-pipeline` workflow: build my Ideal Customer Avatar card (`PAINS` + `WANTS`), deconstruct a niche outlier across `HOOK`/`TOPIC`/`PACING`, and set up faceless `Motion` rendering with a custom style."*
   >
   > *"Use the `ripping-claude-reels-pipeline` Outlier Deconstruction Brief to turn a winning competitor Reel into an original script for my SaaS founders avatar."*
 
-### 29. [`aws-amplify-ai-agent-deploy`](aws-amplify-ai-agent-deploy/SKILL.md)
+### 33. [`aws-amplify-ai-agent-deploy`](aws-amplify-ai-agent-deploy/SKILL.md)
 - **What It Teaches:** Setting up and deploying full-stack web apps (hosting, Postgres database, logins, REST API) on the relaunched AWS Amplify Gen 3 free `$0/mo` Basic plan (25 apps, 100 GB transfer, 1M requests/month, pauses on limit) using either the AWS CLI (`aws login`, `aws agent-toolkit add-skill --skill-name aws-amplify`, `aws amplifygen3 create/deploy`) or Claude Code via AWS's official `deploy-with-ai-agents.md` guide, across 18 frameworks with instant rollbacks.
 - **Example Prompts:**
   > *"Walk me through setting up and deploying my Next.js app to AWS Amplify Gen 3 on the free `$0/mo` Basic plan using Claude Code and `deploy-with-ai-agents.md`, and summarize the Basic plan allowances."*
   >
   > *"Give me the exact AWS CLI commands from `aws-amplify-ai-agent-deploy` to verify my AWS identity, install the Amplify skill, deploy my app, and roll back a broken Friday-night update."*
 
-### 30. [`find-skills-directory-search`](find-skills-directory-search/SKILL.md)
+### 34. [`find-skills-directory-search`](find-skills-directory-search/SKILL.md)
 - **What It Teaches:** Installing Vercel's open-source `find-skills` skill (`github.com/vercel-labs/skills`, MIT license), searching the skills.sh directory with `npx skills find`, vetting each match (installs, source, stars, `SKILL.md` content), and running `npx skills add` only after you approve the skill and scope.
 - **Example Prompts:**
   > *"Find an existing skill for writing Instagram captions using find-skills: search skills.sh, show me the top 3 with source, installs and any risks, and wait for my approval before installing."*

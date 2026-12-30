@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 29 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 33 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>29 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>33 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,176 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Twenty-nine real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Thirty-three real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (19)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (23)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/keycap-breakout-poster.jpg" aria-label="3-second motion preview of Keycap Transform Breakout Reel style">
+                <source src="assets/examples/keycap-breakout-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Blender 3D · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-keycap-transform-breakout-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #C4152B, #182848, #B88868, #C88868">
+                  <span style="background:#C4152B"></span>
+                  <span style="background:#182848"></span>
+                  <span style="background:#B88868"></span>
+                  <span style="background:#C88868"></span>
+                </span>
+              </div>
+              <h3>Keycap Transform Breakout Reel</h3>
+              <p class="ex-desc">Wordless 3D action film at keyboard scale. One red keycap unfolds part by part into a car under blue lightning, then charges the laptop screen and smashes through it into a desert.</p>
+              <ul class="ex-tags">
+                <li>Keycap transformation</li>
+                <li>Screen shatter</li>
+                <li>One moving camera</li>
+                <li>No voice or captions</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-keycap-breakout">Copy</button>
+                </div>
+                <p id="ex-p-keycap-breakout">Create a 25-second wordless vertical 3D Reel in the video-style-keycap-transform-breakout-reel style in Blender — start with a spark racing across a black laptop keyboard and a lightning strike that cracks the desk, raise one red keycap on tiny mechanical legs, unfold it into a black frame and then lock on wheels, panels, doors, and lights with sparks as one low camera circles the hero, hold a quiet beat, charge at the glowing screen with blue exhaust, shatter it into cell-shaped shards with daylight behind, swing around the hero as it lands on a desert road, and finish on a calm low front view, using an original unbadged model and no mascot, driver, face, captions, or voiceover.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-keycap-transform-breakout-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/keycap-breakout-poster.jpg" data-lightbox-caption="Keycap Transform Breakout Reel — red car smashing through a laptop screen into the desert">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/spark-blueprint-laptop-poster.jpg" aria-label="3-second motion preview of Spark Blueprint Laptop Reel style">
+                <source src="assets/examples/spark-blueprint-laptop-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Filmed laptop · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-spark-blueprint-laptop-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #121E36, #FF6A2B, #EAF6FF, #36425A">
+                  <span style="background:#121E36"></span>
+                  <span style="background:#FF6A2B"></span>
+                  <span style="background:#EAF6FF"></span>
+                  <span style="background:#36425A"></span>
+                </span>
+              </div>
+              <h3>Spark Blueprint Laptop Reel</h3>
+              <p class="ex-desc">A real laptop on a dark, lamplit desk plays a glowing blueprint animation. One orange spark draws every grid, diagram, and title, and each spoken word goes from outline to hot orange to ice white.</p>
+              <ul class="ex-tags">
+                <li>Spark-drawn lines</li>
+                <li>Outline to orange to white</li>
+                <li>Paper form cuts</li>
+                <li>Film or composite</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-spark-blueprint-laptop">Copy</button>
+                </div>
+                <p id="ex-p-spark-blueprint-laptop">Create a 60-second Reel in the video-style-spark-blueprint-laptop-reel style — first make a 16:9 film on a navy blueprint grid where one glowing orange spark draws the axes, diagrams, and titles, every spoken word goes from faint outline to hot orange to glowing ice white, a prompt types itself over a 3D perspective floor, code builds a live preview beside it, one orange full-screen word slam lands the main point, and one white paper form crosses out the old process in red pen, then place that film on a laptop screen on a dark lamplit desk in 9:16 with a short question fixed at the top, and use no host, face, borrowed logos, or branded items.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-spark-blueprint-laptop-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/spark-blueprint-laptop-poster.jpg" data-lightbox-caption="Spark Blueprint Laptop Reel — laptop on a lamplit desk with a glowing blueprint title drawn by an orange spark">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/violet-transit-line-poster.jpg" aria-label="3-second motion preview of Violet Transit Line Reel style">
+                <source src="assets/examples/violet-transit-line-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Metro map · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-violet-transit-line-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #ECECFC, #7C4DFF, #1C143C, #F4DCEC">
+                  <span style="background:#ECECFC"></span>
+                  <span style="background:#7C4DFF"></span>
+                  <span style="background:#1C143C"></span>
+                  <span style="background:#F4DCEC"></span>
+                </span>
+              </div>
+              <h3>Violet Transit Line Reel</h3>
+              <p class="ex-desc">Growth-tip Reel built like a metro map. Riders travel a glowing violet line into a phone, each tip is a numbered station on a route bar, and scenes switch between pale lavender and midnight indigo.</p>
+              <ul class="ex-tags">
+                <li>Arrivals board hook</li>
+                <li>Route progress bar</li>
+                <li>Light and dark stages</li>
+                <li>Running user counter</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-violet-transit-line">Copy</button>
+                </div>
+                <p id="ex-p-violet-transit-line">Create a 45-second vertical Reel in the video-style-violet-transit-line-reel style about five places to find first users for my app — open on a midnight indigo stage with a split-flap arrivals board spelling the promise and small faceless riders gliding along glowing violet rails into a phone that fills with notifications, cut to a pale lavender stage for the problem, draw a station map with five stops and a dashed last one, move a route bar and user counter forward at every stop, zoom real pages to one phrase with a violet selection box, use top captions that fade to gray once spoken with key phrases in violet, label example numbers as examples, and use no host, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-violet-transit-line-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/violet-transit-line-poster.jpg" data-lightbox-caption="Violet Transit Line Reel — arrivals board, phone notifications, and riders on two glowing violet rails">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/yellow-bar-ranking-poster.jpg" aria-label="3-second motion preview of Yellow Bar Ranking Reel style">
+                <source src="assets/examples/yellow-bar-ranking-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Bar chart · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-yellow-bar-ranking-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F4F4EC, #FFD60A, #14141C, #F4ECCC">
+                  <span style="background:#F4F4EC"></span>
+                  <span style="background:#FFD60A"></span>
+                  <span style="background:#14141C"></span>
+                  <span style="background:#F4ECCC"></span>
+                </span>
+              </div>
+              <h3>Yellow Bar Ranking Reel</h3>
+              <p class="ex-desc">Clean light-paper ranking Reel. Nine glossy bars rise in the first two seconds with one yellow winner, then every item gets a white card with a count-up number and a tiny working demo of what it does.</p>
+              <ul class="ex-tags">
+                <li>Growing bar chart</li>
+                <li>Count-up numbers</li>
+                <li>Mini UI demos</li>
+                <li>Yellow highlighter captions</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-yellow-bar-ranking">Copy</button>
+                </div>
+                <p id="ex-p-yellow-bar-ranking">Create a 45-second vertical ranking Reel in the video-style-yellow-bar-ranking-reel style — open on warm off-white grid paper with nine glossy black pill bars growing one by one, the winner in yellow, and a tilted badge rolling up to the total, then give each item one white detail card with a numbered progress strip, a thin oversized count-up number, seven mini bars, and a small UI demo that acts out its benefit, blur each card upward into the next, use bold word-by-word captions with a yellow highlighter on key words, show the source and date of every number, and use no host, portrait icon, avatar, or face emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-yellow-bar-ranking-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/yellow-bar-ranking-poster.jpg" data-lightbox-caption="Yellow Bar Ranking Reel — nine ranked bars with one yellow winner and a tilted total badge">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/exploded-desk-rig-poster.jpg" aria-label="3-second motion preview of Exploded Desk Rig Reel style">
