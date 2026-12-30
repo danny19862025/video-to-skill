@@ -300,6 +300,11 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   >
   > *"Walk me through installing `find-skills` in Claude Code for all my projects, and explain how to check a third-party skill before I add it."*
 
+### 39. [`video-style-swarm-intro-step-guide`](video-style-swarm-intro-step-guide/SKILL.md)
+- **Look & Feel:** `16:9` YouTube product video on a near-black stage with soft green and blue light: a 24-second agent-swarm intro, then an animated step-by-step guide with a progress bar for every step, redrawn app windows, a typing terminal, an animated cursor, glow rings and two-line captions over music, no voiceover. Bundles the working HTML canvas and Three.js generator.
+- **Example Prompts:**
+  > *"Create a 5-minute 16:9 YouTube guide for [my product] in the `video-style-swarm-intro-step-guide` style — open with the agent-swarm intro using my own logo, then walk through every real step from my README with redrawn windows, a typing terminal, a warning before each risky click, and an end card. Include the thumbnail, chapters and description. No face, face emoji, or avatar."*
+
 ---
 
 ## Minimal Reference Templates
