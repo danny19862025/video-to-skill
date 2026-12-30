@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 33 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 37 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>33 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>37 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,176 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Thirty-three real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Thirty-seven real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (23)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (27)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/cobalt-key-flythrough-poster.jpg" aria-label="3-second motion preview of Cobalt Key Flythrough Reel style">
+                <source src="assets/examples/cobalt-key-flythrough-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Product film · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-cobalt-key-flythrough-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #060606, #1F3FD0, #C9963A, #1EDEA2">
+                  <span style="background:#060606"></span>
+                  <span style="background:#1F3FD0"></span>
+                  <span style="background:#C9963A"></span>
+                  <span style="background:#1EDEA2"></span>
+                </span>
+              </div>
+              <h3>Cobalt Key Flythrough Reel</h3>
+              <p class="ex-desc">Macro product film that follows one cobalt-blue key. A press blows the keyboard apart, the camera flies through a gold spring, and one setting turns every shot mint green.</p>
+              <ul class="ex-tags">
+                <li>Click-to-explode</li>
+                <li>Labelled cutaway</li>
+                <li>Spring flythrough</li>
+                <li>One-setting recolor</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-cobalt-key-flythrough">Copy</button>
+                </div>
+                <p id="ex-p-cobalt-key-flythrough">Create a 30-second vertical product film in the video-style-cobalt-key-flythrough-reel style — open on an extreme close-up of one cobalt-blue part being pressed, spark at the touch point and blow the whole product apart in black space, chase the blue part until it opens into a vertical line of labelled inner pieces, slow down and then fly through the middle of a gold spring or other opening, come out in blue sparks above the full product as every piece falls back into place, show three storyboard cards that all change from cobalt to mint at once, finish on a before and after split screen, use light rounded captions with a thin blue box on key words, and use no host, avatar, face emoji, or swearing.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-cobalt-key-flythrough-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/cobalt-key-flythrough-poster.jpg" data-lightbox-caption="Cobalt Key Flythrough Reel — a blue Esc key floating above its labelled inner parts">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/zipper-folder-scale-poster.jpg" aria-label="3-second motion preview of Zipper Folder Scale Reel style">
+                <source src="assets/examples/zipper-folder-scale-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Curiosity story · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-zipper-folder-scale-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #111111, #F6C64E, #EAAE2A, #F6362A">
+                  <span style="background:#111111"></span>
+                  <span style="background:#F6C64E"></span>
+                  <span style="background:#EAAE2A"></span>
+                  <span style="background:#F6362A"></span>
+                </span>
+              </div>
+              <h3>Zipper Folder Scale Reel</h3>
+              <p class="ex-desc">Dark-stage story Reel led by one puffy yellow zipper folder. It strains, bursts, and buries itself in its own contents, and every huge number becomes a pile, grid, or zoom you can see.</p>
+              <ul class="ex-tags">
+                <li>Zipper burst</li>
+                <li>Climbing unit counter</li>
+                <li>Nested zooms</li>
+                <li>Numbers at real scale</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-zipper-folder-scale">Copy</button>
+                </div>
+                <p id="ex-p-zipper-folder-scale">Create a 60-second vertical curiosity-story Reel in the video-style-zipper-folder-scale-reel style — open on a puffy yellow 3D folder on a plain near-black stage as its metal zipper slides down and the contents press out, burst it toward the lens, drop the camera back to a mountain of items with the tiny folder in front while a big white counter climbs through its units, then explain the topic with one picture per sentence using nested zooms, sticky notes, paper stacks, and thousands of lines meeting at one point, bring the folder back between chapters, use small gray and white captions with a thin blue box on key words, check every number and date, and use no host, creature with eyes, or face emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-zipper-folder-scale-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/zipper-folder-scale-poster.jpg" data-lightbox-caption="Zipper Folder Scale Reel — a yellow folder with its zipper half open and its contents pressing out">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/retro-tv-freefall-poster.jpg" aria-label="3-second motion preview of Retro TV Freefall Reel style">
+                <source src="assets/examples/retro-tv-freefall-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Hype trailer · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-retro-tv-freefall-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #367EAE, #EAA242, #062A36, #721E1E">
+                  <span style="background:#367EAE"></span>
+                  <span style="background:#EAA242"></span>
+                  <span style="background:#062A36"></span>
+                  <span style="background:#721E1E"></span>
+                </span>
+              </div>
+              <h3>Retro TV Freefall Reel</h3>
+              <p class="ex-desc">Twelve-second retro 3D trailer where every word is a prop. Old televisions tumble from the sky and stack into a sentence, then the camera dives into a new world for each line.</p>
+              <ul class="ex-tags">
+                <li>One word per TV</li>
+                <li>Neon gate road</li>
+                <li>World-to-world dives</li>
+                <li>Letters on a shelf</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-retro-tv-freefall">Copy</button>
+                </div>
+                <p id="ex-p-retro-tv-freefall">Create a 12-second vertical hype trailer in the video-style-retro-tv-freefall-reel style — drop chunky 1970s televisions through a blue sky one at a time with one glowing word on each screen, pull back so they stack into my full claim, dive into the last screen onto a neon highway where the camera flies through gate signs showing up to three wrong guesses until a sign flips to a red NOPE, split a TV open around glowing wires, show three features on props that match their word, land the keyword letters on a marquee shelf, use no separate captions, keep flashing gentle, and use no host, face, or company logo.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-retro-tv-freefall-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/retro-tv-freefall-poster.jpg" data-lightbox-caption="Retro TV Freefall Reel — five retro televisions stacked in the sky, spelling a sentence">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/ember-hardware-steps-poster.jpg" aria-label="3-second motion preview of Ember Hardware Steps Reel style">
+                <source src="assets/examples/ember-hardware-steps-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Setup guide · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-ember-hardware-steps-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #060606, #1E1212, #DE725A, #DE9666">
+                  <span style="background:#060606"></span>
+                  <span style="background:#1E1212"></span>
+                  <span style="background:#DE725A"></span>
+                  <span style="background:#DE9666"></span>
+                </span>
+              </div>
+              <h3>Ember Hardware Steps Reel</h3>
+              <p class="ex-desc">Warm, dark setup-guide Reel. Thousands of glowing embers collapse into one tiny USB stick while a counter drops, then five numbered steps play out on real-looking computer hardware.</p>
+              <ul class="ex-tags">
+                <li>Ember data cloud</li>
+                <li>Falling size counter</li>
+                <li>Numbered steps</li>
+                <li>Opening hardware</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-ember-hardware-steps">Copy</button>
+                </div>
+                <p id="ex-p-ember-hardware-steps">Create a 45-second vertical setup-guide Reel in the video-style-ember-hardware-steps-reel style — open on a realistic silver device floating apart inside a round cloud of glowing coral embers, pull every ember into its chip while a coral pill counter drops from the old size to the new one, snap it shut, then show up to five numbered steps with a fixed step header, a big headline and a plain one-line explanation, and a real part that opens, fills, or plugs in for each step, push the camera into the monitor for commands, explain why it works on a split-flap board, end with a checklist of all steps, use short captions with a coral box on the spoken word, and use no host, avatar, or face emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-ember-hardware-steps-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/ember-hardware-steps-poster.jpg" data-lightbox-caption="Ember Hardware Steps Reel — an opened silver USB stick inside a cloud of glowing embers">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/keycap-breakout-poster.jpg" aria-label="3-second motion preview of Keycap Transform Breakout Reel style">
