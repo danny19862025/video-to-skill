@@ -305,6 +305,11 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
 - **Example Prompts:**
   > *"Create a 5-minute 16:9 YouTube guide for [my product] in the `video-style-swarm-intro-step-guide` style — open with the agent-swarm intro using my own logo, then walk through every real step from my README with redrawn windows, a typing terminal, a warning before each risky click, and an end card. Include the thumbnail, chapters and description. No face, face emoji, or avatar."*
 
+### 40. [`video-style-ember-logo-setup-guide`](video-style-ember-logo-setup-guide/SKILL.md)
+- **Look & Feel:** `16:9` YouTube product video in a dark warm studio: your own logo as a 3D silver device floats apart in a cloud of coral embers, pulls them into its chip while a pill counter drops, and snaps shut, then up to five numbered steps with 3D props and real app recordings in a silver monitor, big captions and music, no voiceover. Bundles the working Three.js, Canvas and FFmpeg generator.
+- **Example Prompts:**
+  > *"Create a 3-minute 16:9 YouTube video for [my product] in the `video-style-ember-logo-setup-guide` style — open on my own 3D logo floating apart in glowing coral embers, pull them into the chip while the counter drops from the old size to the new one, snap it shut, then show five numbered setup steps with real recordings of my app. Include the thumbnail, chapters and description. No face, face emoji, or avatar."*
+
 ---
 
 ## Minimal Reference Templates

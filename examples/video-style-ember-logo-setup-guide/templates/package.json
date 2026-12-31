@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "three": "^0.188.0"
+  }
+}

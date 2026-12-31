@@ -1,0 +1,4 @@
+import {createRequire} from 'module';const {chromium}=createRequire('/')('playwright');const D=process.env.D,X=process.env.EXT;
+const c=await chromium.launchPersistentContext(D+'/chrome',{headless:false,viewport:null,ignoreDefaultArgs:['--disable-extensions','--enable-automation','--disable-component-extensions-with-background-pages'],args:[`--load-extension=${X}`,`--disable-extensions-except=${X}`,'--window-position=0,0','--window-size=1200,780','--force-device-scale-factor=2','--no-first-run','--test-type']});
+const p=c.pages()[0];await p.goto('http://localhost:8088/');console.log('up');
+process.stdin.on('data',async d=>{d=String(d).trim();if(d=='q'){await c.close();process.exit()}console.log(JSON.stringify(await p.evaluate(()=>[...document.links].map(a=>{const r=a.getBoundingClientRect();return[r.x+r.width/2+(outerWidth-innerWidth)/2,r.y+r.height/2+outerHeight-innerHeight]}))),c.serviceWorkers().map(s=>s.url()))});
