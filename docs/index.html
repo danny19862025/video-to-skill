@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 41 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 43 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>41 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>43 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,96 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty-one real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Forty-three real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (30)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (32)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/rainy-neon-street-poster.jpg" aria-label="3-second motion preview of Rainy Neon Street Reel style">
+                <source src="assets/examples/rainy-neon-street-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D night street · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-rainy-neon-street-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #0E050B, #CD854A, #4BB7AE, #EE4A8E">
+                  <span style="background:#0E050B"></span>
+                  <span style="background:#CD854A"></span>
+                  <span style="background:#4BB7AE"></span>
+                  <span style="background:#EE4A8E"></span>
+                </span>
+              </div>
+              <h3>Rainy Neon Street Reel</h3>
+              <p class="ex-desc">Face-free tool review set on one rainy cobblestone street at night. An invisible glass pane shows up only where rain bounces off it, neon shops stand for the options, and a light-bulb billboard fills in the honest results.</p>
+              <ul class="ex-tags">
+                <li>Rain-outlined glass</li>
+                <li>Neon shopfronts</li>
+                <li>Bulb-framed results</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-rainy-neon-street">Copy</button>
+                </div>
+                <p id="ex-p-rainy-neon-street">Create a 45-second vertical tool review Reel in the video-style-rainy-neon-street-reel style — open on a rainy cobblestone street at night where rain splashes off an invisible glass pane in front of a giant glossy ball that stands for the big rival, light the pane up in orange sparks, roll the ball away to reveal teal, gold, and pink neon shops, plug a cable into a standing screen that types the request, fill a light-bulb billboard with the results, slam one shop's shutter down for the failure, settle the speed claim on a tabletop race track, and use two-line captions with a bold current word and a blue selection box, rain and foley SFX, and no host, face, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-rainy-neon-street-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/rainy-neon-street-poster.jpg" data-lightbox-caption="Rainy Neon Street Reel — teal, gold, and pink neon shops in the rain behind a glass pane with a glowing core">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/nebula-token-machines-poster.jpg" aria-label="3-second motion preview of Nebula Token Machines Reel style">
+                <source src="assets/examples/nebula-token-machines-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D machines · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-nebula-token-machines-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #080D14, #9C43DE, #4576C9, #C6A53B">
+                  <span style="background:#080D14"></span>
+                  <span style="background:#9C43DE"></span>
+                  <span style="background:#4576C9"></span>
+                  <span style="background:#C6A53B"></span>
+                </span>
+              </div>
+              <h3>Nebula Token Machines Reel</h3>
+              <p class="ex-desc">Face-free explainer on a near-black space stage. One glowing purple token powers a new toy-like machine for every point, from a number crusher to a wall of flipping tiles, and a hinged shelf shows all the use cases at once.</p>
+              <ul class="ex-tags">
+                <li>One machine per point</li>
+                <li>Flipping tile wall</li>
+                <li>Giant rolling counters</li>
+                <li>No face or mascot</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-nebula-token-machines">Copy</button>
+                </div>
+                <p id="ex-p-nebula-token-machines">Create a 45-second vertical explainer Reel about my product in the video-style-nebula-token-machines-reel style — make the product one glowing purple token with a plain geometric mark, open on a near-black space stage with a glossy floor, crush a big number down in a radial press with a gold gear ring, dive into a wall of gray tiles that flip to blue, white, and purple and pull out to show the whole object recolored, unfold a shelf with one tiny machine per use case, then run each use in its own full-size machine powered by the token, with giant rolling counters, gray-to-white captions with a purple selection box, foley SFX, and no host, face, face emoji, mascot, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-nebula-token-machines-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/nebula-token-machines-poster.jpg" data-lightbox-caption="Nebula Token Machines Reel — four tiny machines on a color-coded shelf with the glowing token on top">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/voice-ribbon-laptop-poster.jpg" aria-label="3-second motion preview of Voice Ribbon Laptop Reel style">
