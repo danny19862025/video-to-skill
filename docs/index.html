@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 43 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 44 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>43 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>44 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty-three real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Forty-four real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (32)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (33)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/desk-radar-cutaway-poster.jpg" aria-label="3-second motion preview of Desk Radar Cutaway Reel style">
+                <source src="assets/examples/desk-radar-cutaway-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · 3D desk cutaway · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-desk-radar-cutaway-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #040306, #513529, #92C2F5, #3A87FE">
+                  <span style="background:#040306"></span>
+                  <span style="background:#513529"></span>
+                  <span style="background:#92C2F5"></span>
+                  <span style="background:#3A87FE"></span>
+                </span>
+              </div>
+              <h3>Desk Radar Cutaway Reel</h3>
+              <p class="ex-desc">Face-free cross-device tech explainer on a warm walnut desk against a dark studio backdrop. Glowing blue radar rings link a matte-black laptop and smartphone, physical props prove benchmarks, and the laptop lifts open into a live motherboard cutaway.</p>
+              <ul class="ex-tags">
+                <li>Blue radar rings</li>
+                <li>Hardware cutaway</li>
+                <li>Desk benchmark props</li>
+                <li>No face or avatar</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-desk-radar-cutaway">Copy</button>
+                </div>
+                <p id="ex-p-desk-radar-cutaway">Create a 60-second vertical cross-device tech explainer Reel in the video-style-desk-radar-cutaway-reel style — set on a warm walnut desk against a near-black studio backdrop with one matte-black laptop and one dark smartphone, sweep glowing ice-blue radar rings across the desk, push smoothly into the phone and laptop screens to show the live flow, drop a physical silver analog stopwatch with a dated paper source tag and a glowing transfer beam to prove the benchmark, lift the laptop chassis into a cobalt motherboard and M.2 chip cutaway with violet electric arcs, show honest compatibility caveats and a one-click undo switch, and use crisp white word-by-word captions with a blue selection box on the focal keyword, fast voiceover with subtle bed and foley SFX, and no host, corner cartoon avatar, face, face emoji, emoji reaction row, or profile picture.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-desk-radar-cutaway-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/desk-radar-cutaway-poster.jpg" data-lightbox-caption="Desk Radar Cutaway Reel — matte-black laptop waking with hinge sparks and blue radar rings on a walnut desk, smartphone in front, and selection-box caption">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/rainy-neon-street-poster.jpg" aria-label="3-second motion preview of Rainy Neon Street Reel style">
