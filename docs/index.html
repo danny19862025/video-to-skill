@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 40 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 41 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>40 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>41 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Forty-one real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (29)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (30)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/voice-ribbon-laptop-poster.jpg" aria-label="3-second motion preview of Voice Ribbon Laptop Reel style">
+                <source src="assets/examples/voice-ribbon-laptop-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Sound you can see · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-voice-ribbon-laptop-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #FFFFFF, #E3614A, #2676F0, #2B1B18">
+                  <span style="background:#FFFFFF"></span>
+                  <span style="background:#E3614A"></span>
+                  <span style="background:#2676F0"></span>
+                  <span style="background:#2B1B18"></span>
+                </span>
+              </div>
+              <h3>Voice Ribbon Laptop Reel</h3>
+              <p class="ex-desc">Face-free explainer where the voice is an object you can follow. A white waveform ribbon runs across a laptop keyboard at dusk, turns vermilion where the tool changes it, fans out into five languages, and flies over the globe to another desk.</p>
+              <ul class="ex-tags">
+                <li>Waveform ribbons</li>
+                <li>Five-language fan-out</li>
+                <li>Glowing held key</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-voice-ribbon-laptop">Copy</button>
+                </div>
+                <p id="ex-p-voice-ribbon-laptop">Create a 45-second vertical app explainer Reel in the video-style-voice-ribbon-laptop-reel style — open on a dusk desk where a white waveform ribbon carrying one spoken sentence runs over a laptop keyboard, split it into five vermilion ribbons that each change language, dive into the screen for live subtitles, show a finger holding one glowing key, send the ribbon over a night globe to a second desk, finish with a notes window that rewinds to the exact line, and use gray-to-white captions with an italic serif key word in a blue selection box, foley SFX, and no host, face, face emoji, mascot, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-voice-ribbon-laptop-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/voice-ribbon-laptop-poster.jpg" data-lightbox-caption="Voice Ribbon Laptop Reel — one spoken sentence fanning out of a laptop keyboard into five languages">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media is-landscape">
               <video muted loop playsinline preload="metadata" poster="assets/examples/spark-blueprint-film-poster.jpg" aria-label="3-second motion preview of Spark Blueprint Film style">
