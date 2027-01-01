@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 45 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 46 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>45 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>46 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty-five real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Forty-six real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (34)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (35)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/talking-radio-desk-poster.jpg" aria-label="3-second motion preview of Talking Radio Desk Reel style">
+                <source src="assets/examples/talking-radio-desk-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Light/dark flip · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-talking-radio-desk-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F1F1EA, #1E1D16, #C65943, #EADAC5">
+                  <span style="background:#F1F1EA"></span>
+                  <span style="background:#1E1D16"></span>
+                  <span style="background:#C65943"></span>
+                  <span style="background:#EADAC5"></span>
+                </span>
+              </div>
+              <h3>Talking Radio Desk Reel</h3>
+              <p class="ex-desc">Face-free setup Reel where your software becomes one chunky retro radio on a small 3D desk. The scene flips between cream daylight and a dark stage with a blocky pixel wipe, while mail, calendar, and news plug into the radio.</p>
+              <ul class="ex-tags">
+                <li>Talking retro radio</li>
+                <li>Light and dark flips</li>
+                <li>Blocky pixel wipe</li>
+                <li>No face or mascot</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-talking-radio-desk">Copy</button>
+                </div>
+                <p id="ex-p-talking-radio-desk">Create a 45-second vertical setup Reel in the video-style-talking-radio-desk-reel style — open in a warm cream room where a flip clock turns to 7:00 and a chunky black retro radio wakes up and speaks, flip to a dark spotlit stage with a fast blocky pixel wipe, drop in each app I connect and join it to the radio on a coral stalk, show my real setup steps on a desk screen with large Copy and Paste keys, alternate light scenes for steps with dark scenes for results, and use big bold word-by-word captions with coral key words and small app icons, and no host, mascot, creature, face, or emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-talking-radio-desk-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/talking-radio-desk-poster.jpg" data-lightbox-caption="Talking Radio Desk Reel — mail, calendar, and news joined to the talking radio on a dark stage">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/fur-morph-steps-poster.jpg" aria-label="3-second motion preview of Fur Morph Steps Reel style">
