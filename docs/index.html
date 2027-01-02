@@ -52,7 +52,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 51 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 52 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -88,7 +88,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>51 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>52 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -279,16 +279,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Fifty-one real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Fifty-two real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (40)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (41)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media is-landscape">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/glowing-dot-poster.jpg" aria-label="3-second motion preview of Glowing Dot Journey style">
+                <source src="assets/examples/glowing-dot-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">16:9 · Motion design · Voiceover</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-glowing-dot-journey</span>
+                <span class="ex-swatches" aria-label="Measured palette: #000001, #F8C134, #FB6014, #2C57F0">
+                  <span style="background:#000001"></span>
+                  <span style="background:#F8C134"></span>
+                  <span style="background:#FB6014"></span>
+                  <span style="background:#2C57F0"></span>
+                </span>
+              </div>
+              <h3>Glowing Dot Journey</h3>
+              <p class="ex-desc">Motion design film where one glowing orange dot causes everything. It lights words, smashes letters, opens a portal to the next scene, rides an easing curve, brings a gray card to life in 3D, turns the world blue and back, and lands as the dot in the logo.</p>
+              <ul class="ex-tags">
+                <li>One dot, no cuts</li>
+                <li>Letter smash</li>
+                <li>Card ignition</li>
+                <li>Amber-to-blue wave</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-glowing-dot">Copy</button>
+                </div>
+                <p id="ex-p-glowing-dot">Create a 30-second 16:9 brand film in the video-style-glowing-dot-journey style — open on a near-black stage where one glowing orange dot hops along a sentence and lights each word, have it smash the letters and rebuild them into a two-word payoff, push through the dot into an amber world, split a capsule into five glass pills that act out their own words, ride an easing curve through a 3D grid, press send on a message bar, ignite a gray wireframe card into a lit 3D brand card, send out a wave that turns everything blue and then back, and land the dot inside my logo, with a short voiceover, a sound on every contact, and no host, face, emoji, or profile icon.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-glowing-dot-journey/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/glowing-dot-poster.jpg" data-lightbox-caption="Glowing Dot Journey — glowing amber glass card with a red-orange sphere, black cube, white cone, gold ring, and the dot touching the cube">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/animated-text-poster.jpg" aria-label="3-second motion preview of Animated Text Reel style">
