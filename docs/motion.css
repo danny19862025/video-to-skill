@@ -116,3 +116,29 @@
     transform: none;
   }
 }
+
+/* Top bar: a small pill drops in, then stretches out to full width */
+@media (prefers-reduced-motion: no-preference) {
+  .nav {
+    --half: 140px;
+    /* cqw leaves out the bar's padding, so 13px adds half of it back. */
+    --travel: max(0px, 50cqw + 13px - var(--half));
+    animation: nav-drop 600ms var(--ease) backwards;
+  }
+  .nav::before { animation: nav-stretch 900ms var(--ease) 700ms backwards; }
+  .brand { animation: nav-from-center 900ms var(--ease) 700ms backwards; }
+  .nav-actions .btn-primary { --side: -1; animation: nav-from-center 900ms var(--ease) 700ms backwards; }
+  .nav-links a, .nav-actions .btn-ghost { animation: nav-fade 600ms ease-out 900ms backwards; }
+  .nav-actions .btn-ghost { animation-delay: 1200ms; }
+  .nav-links :nth-child(2) { animation-delay: 970ms; }
+  .nav-links :nth-child(3) { animation-delay: 1040ms; }
+  .nav-links :nth-child(4) { animation-delay: 1110ms; }
+  .nav-links :nth-child(5) { animation-delay: 1180ms; }
+  .nav-links :nth-child(6) { animation-delay: 1250ms; }
+  .nav-links :nth-child(7) { animation-delay: 1320ms; }
+}
+
+@keyframes nav-drop { from { opacity: 0; transform: translateY(-40px) scale(0.8); } }
+@keyframes nav-stretch { from { inset-inline: max(0px, 50% - var(--half)); } }
+@keyframes nav-from-center { from { transform: translateX(calc(var(--travel) * var(--side, 1))); } }
+@keyframes nav-fade { from { opacity: 0; } }
