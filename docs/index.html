@@ -52,7 +52,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 54 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 55 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -88,7 +88,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>54 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>55 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -279,16 +279,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Fifty-four real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Fifty-five real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (42)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (43)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (12)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/paper-prop-metaphor-poster.jpg" aria-label="3-second motion preview of Paper Prop Metaphor Reel style">
+                <source src="assets/examples/paper-prop-metaphor-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Photoreal props · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-paper-prop-metaphor-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #EFEFEF, #7D0001, #3E3B3F, #2D2B2C">
+                  <span style="background:#EFEFEF"></span>
+                  <span style="background:#7D0001"></span>
+                  <span style="background:#3E3B3F"></span>
+                  <span style="background:#2D2B2C"></span>
+                </span>
+              </div>
+              <h3>Paper Prop Metaphor Reel</h3>
+              <p class="ex-desc">Face-free hard-truth Reel on clean white paper. Every claim gets one real-looking prop that acts it out: glasses shatter, a stone column breaks, a pinned note tears to uncover the punch word, and a magnifier finds the hidden line.</p>
+              <ul class="ex-tags">
+                <li>Torn-note reveal</li>
+                <li>Props act out the words</li>
+                <li>Magnifier text</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-paper-prop-metaphor">Copy</button>
+                </div>
+                <p id="ex-p-paper-prop-metaphor">Create a 20-second vertical hard-truth Reel in the video-style-paper-prop-metaphor-reel style about why most new habits fail — use an off-white paper stage with long soft shadows, give each claim one photoreal prop that acts out its meaning, shatter a pair of glasses in the hook, swap a whole stone column for a broken one, tear a pinned note to uncover one dark red punch word, slide a magnifier over a brick wall to show hidden text, turn an old key for the answer, and use charcoal type with dark red as the only accent, fast blur cuts, foley SFX, and no host, face, face emoji, emoji row, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-paper-prop-metaphor-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/paper-prop-metaphor-poster.jpg" data-lightbox-caption="Paper Prop Metaphor Reel — a pinned note torn in half above a dark red punch word">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/scene-upgrade-poster.jpg" aria-label="3-second motion preview of Scene Upgrade Reel style">
