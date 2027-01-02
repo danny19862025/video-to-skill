@@ -51,7 +51,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 44 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 46 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -87,7 +87,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>44 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>46 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -261,16 +261,96 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty-four real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Forty-six real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (33)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (35)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/stitched-steps-folder-poster.jpg" aria-label="3-second motion preview of Stitched Steps + Folder Reel style">
+                <source src="assets/examples/stitched-steps-folder-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Sewn 1-2-3 · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-stitched-steps-folder-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #2F6BDC, #D19D29, #D4523E, #82C3E6">
+                  <span style="background:#2F6BDC"></span>
+                  <span style="background:#D19D29"></span>
+                  <span style="background:#D4523E"></span>
+                  <span style="background:#82C3E6"></span>
+                </span>
+              </div>
+              <h3>Stitched Steps + Folder Reel</h3>
+              <p class="ex-desc">Face-free three-step how-to on a near-black stage. Blue, yellow, and red fabric patches get their numbers sewn on with needle and thread, then a sky-blue folder scoops up the props, snaps shut in a puff of white beads, and gets tossed into the next scene.</p>
+              <ul class="ex-tags">
+                <li>Sewn 1-2-3 patches</li>
+                <li>Needle and thread</li>
+                <li>Animated folder</li>
+                <li>No face or mascot</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-stitched-steps-folder">Copy</button>
+                </div>
+                <p id="ex-p-stitched-steps-folder">Create a 30-second vertical three-step how-to Reel in the video-style-stitched-steps-folder-reel style — open on a near-black stage as blue, yellow, and red stitched fabric patches fly into a rising diagonal and a needle sews the numbers 1, 2, and 3 onto them, bring each patch back to cover the old scene when its step starts with the number wiping on from top to bottom, have an open sky-blue folder scoop up a pencil, paintbrush, and scissors, snap shut with a puff of white beads, and get tossed into the app, then drop the folder back in at the end with my project name on it, and use small word-by-word captions with a thin blue selection box, cloth and thread sound effects, and no bed scene, host, mascot, face, or emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-stitched-steps-folder-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/stitched-steps-folder-poster.jpg" data-lightbox-caption="Stitched Steps + Folder Reel — blue, yellow, and red stitched patches numbered 1, 2, and 3 with loose thread">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/chip-slot-install-poster.jpg" aria-label="3-second motion preview of Chip Slot Install Reel style">
+                <source src="assets/examples/chip-slot-install-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Pixel chips · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-chip-slot-install-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #060300, #DF772C, #FCB244, #3B2513">
+                  <span style="background:#060300"></span>
+                  <span style="background:#DF772C"></span>
+                  <span style="background:#FCB244"></span>
+                  <span style="background:#3B2513"></span>
+                </span>
+              </div>
+              <h3>Chip Slot Install Reel</h3>
+              <p class="ex-desc">Face-free list Reel on a near-black stage with amber glow. Each item is a pixel-icon chip that spins in, drops into a slot on one bronze card, and lights the next install segment before a short card demo shows what it changes.</p>
+              <ul class="ex-tags">
+                <li>Chip-into-slot drops</li>
+                <li>Growing install bar</li>
+                <li>Sans + italic serif titles</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-chip-slot-install">Copy</button>
+                </div>
+                <p id="ex-p-chip-slot-install">Create a 45-second vertical "install these five" Reel in the video-style-chip-slot-install-reel style — open on a near-black stage with one giant amber hook word in a dashed selection box while five pixel-icon chips pop in around my product card, then for each item spin its chip in, drop it into the slot, light the next install segment with a check mark, and prove it with a short without-versus-with card, a labeled cursor clicking a real control, or a waveform panel, use bold white sans plus glowing peach italic serif titles that blur in word by word with the voiceover, end with all five segments lit and a typed comment keyword, and use no host, face, person in footage, face emoji, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-chip-slot-install-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/chip-slot-install-poster.jpg" data-lightbox-caption="Chip Slot Install Reel — pixel-icon chip seated in the install card with four of five segments lit">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/desk-radar-cutaway-poster.jpg" aria-label="3-second motion preview of Desk Radar Cutaway Reel style">
