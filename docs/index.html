@@ -52,7 +52,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 49 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 50 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -88,7 +88,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>49 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>50 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -279,16 +279,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Forty-nine real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Fifty real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (35)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (39)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/struck-doubts-poster.jpg" aria-label="3-second motion preview of Struck Doubts Reel style">
+                <source src="assets/examples/struck-doubts-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Doubt to proof · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-struck-doubts-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #F3EDE7, #D55D48, #2DB17B, #1B1B1B">
+                  <span style="background:#F3EDE7"></span>
+                  <span style="background:#D55D48"></span>
+                  <span style="background:#2DB17B"></span>
+                  <span style="background:#1B1B1B"></span>
+                </span>
+              </div>
+              <h3>Struck Doubts Reel</h3>
+              <p class="ex-desc">Face-free pitch that answers the viewer&#x27;s doubts on a warm cream page. Each doubt types itself into a speech bubble, gets crossed out with a big coral X, and is replaced by proof: rolling counters, a one-line prompt, or a stage tracker that ticks itself green.</p>
+              <ul class="ex-tags">
+                <li>Struck-out doubts</li>
+                <li>Stage tracker pills</li>
+                <li>Self-repairing graph</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-struck-doubts">Copy</button>
+                </div>
+                <p id="ex-p-struck-doubts">Create a 40-second vertical Reel in the video-style-struck-doubts-reel style — on a warm cream grid page with soft coral glows, type each of my viewers' three biggest doubts into a white speech bubble with a coral question badge, cross it out with a big coral X or a NOPE stamp, and grow the proof in the same spot: real counters that roll up, a dark prompt window that types one line, a four-step tracker that ticks itself green, and a graph that repairs its weak spots, with one coral italic serif word per headline, word-by-word captions with a coral box on the spoken word, and no host, mascot, face, or emoji.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-struck-doubts-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/struck-doubts-poster.jpg" data-lightbox-caption="Struck Doubts Reel — a typed doubt crossed out with a coral X under a numbered chip">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/stitched-steps-folder-poster.jpg" aria-label="3-second motion preview of Stitched Steps + Folder Reel style">
