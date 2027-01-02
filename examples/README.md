@@ -399,7 +399,7 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   > *"Walk me through installing `find-skills` in Claude Code for all my projects, and explain how to check a third-party skill before I add it."*
 
 ### 53. [`threejs-realistic-scenes`](threejs-realistic-scenes/SKILL.md)
-- **What It Teaches:** Turning a plain three.js scene into a realistic one with 16 techniques, one at a time, checking a picture after each. Bundles tested code and three scenes you can open straight away: a mountain lake, a rainy midnight cafe street with a walking person, simulated cloth, wet cobblestones, and film effects, and a dusk rocket launch with raymarched smoke, blackbody flame, and a Rapier tower collapse. The source Reels named the techniques and showed results; the code was written from the three.js and Rapier libraries.
+- **What It Teaches:** Turning a plain three.js scene into a realistic one, one technique at a time, with a picture, an on/off switch and a speed check for each. Covers 41 techniques for WebGPU and TSL, each marked with how far it was checked. Bundles a WebGPU mountain lake to start from, and three WebGL scenes you can open straight away: a mountain lake, a rainy midnight cafe street with a walking person, simulated cloth, wet cobblestones, and film effects, and a dusk rocket launch with raymarched smoke, blackbody flame, and a Rapier tower collapse. The source Reels named the techniques and showed results; the code was written from the three.js and Rapier libraries.
 - **Example Prompts:**
   > *"Build a realistic mountain lake in three.js at golden hour, with snowy peaks, a pine forest, a cabin with glowing windows, mist over the water, a mirror reflection, and wildflowers in front."*
   >

@@ -1,120 +1,134 @@
 ---
 name: threejs-realistic-scenes
 description: >-
-  Build realistic 3D scenes in three.js from code alone, with no downloaded
-  models: mountains, rock, snow, pine forests, grass, flowers, mirror lakes,
-  mist, golden sunlight, shadows, smoke, collapsing bridges, rainy night streets,
-  wet cobblestones, cafe windows, walking people with moving clothes, and rocket
-  launches with volumetric smoke. Includes three ready-to-run scenes: a mountain lake,
-  a midnight cafe street, and a rocket launch. Use whenever the user asks for a realistic three.js or WebGL
-  landscape, lake, forest, sunset, chase, city street, rain, launch, or night scene, or says
-  their three.js scene looks flat, blocky, plastic, or like a toy. Not for product
-  shots, charts, UI animation, flat or cartoon styles, or Blender and game engines.
+  Build realistic, cinematic or procedural three.js scenes from code: mountains, lakes,
+  forests, streets, rain, smoke, fire, cloth, walking people, and film-style post-processing.
+  Uses WebGPURenderer, TSL and RenderPipeline by default, adds one technique at a time with a
+  screenshot, an on/off switch and an FPS check, and covers about 40 techniques with their GPU
+  cost, common mistakes and cheaper options. Use whenever the user asks for a realistic,
+  cinematic or procedural three.js, WebGPU or WebGL scene, or says their three.js scene looks
+  flat, plastic or like a toy. Not for 2D graphics, video editing, or simple 3D demos such as a
+  spinning cube, a product viewer or a chart.
 ---
 
 # Three.js Realistic Scenes
 
-Turn a plain scene of boxes and flat colors into a believable place by adding
-techniques one at a time and checking a picture after each.
+Start plain, lock the shot, then add one technique at a time and look at a picture after each.
 
-**Where this comes from:** two Reels named the techniques and showed the results.
-They did not show any code. The code here was written from the three.js and Rapier
-libraries and tested with `three` 0.188.0 and `@dimforge/rapier3d-compat` 0.21.0.
+## Workflow
 
-## When to Use
+1. **Check the version, then the docs.** Run `npm ls three`. Read the class in
+   `node_modules/three/src` or `examples/jsm`, or its page at
+   `https://threejs.org/docs/pages/<ClassName>.html`. Never guess an API. These notes were
+   checked against three.js r188, and names change between releases.
+2. **Build a plain version.** Simple shapes, one light, flat colors. Set the camera, motion,
+   sizes and timing, show the user, and lock them.
+3. **Add one technique,** then: screenshot, check, fix, show the user, **wait for their OK**,
+   `git commit`. Commits stay local. Never push unless the user says so.
+4. **Use only what the scene needs.** Pick from the table below, and read that technique's entry
+   before you write it.
+5. **Keep control in the page.** Every effect has an on/off switch. Show FPS. Offer low, medium
+   and high quality, starting on low.
+6. **Say what is faked.** Tell the user whenever an effect is simplified or not physically right.
 
-- "Build a realistic mountain lake in three.js"
-- "My three.js landscape looks like a toy. Make it realistic."
-- "Make a bridge collapse behind a running character"
-- "Build a rainy night street with a person walking, as a seamless loop"
-- "Build a rocket launch with real smoke and a collapsing tower"
+If the user asks for the whole scene in one go, keep one commit and one screenshot per
+technique, and show them all together at the end.
 
-## The 16 Techniques
+## Renderer
 
-Times point to the source Reels: **A** is the train chase, **B** is the valley.
+| Project | Use |
+|---|---|
+| New scene | `WebGPURenderer` + TSL + `RenderPipeline`, from `three/webgpu` and `three/tsl` |
+| Existing GLSL project | `WebGLRenderer` + `EffectComposer` |
 
-| # | Technique | What it adds | Code | Seen at |
-|---|---|---|---|---|
-| 1 | Procedural terrain | Boxes become rock | `world.js`: `rock`, `ground` | A `[00:06]` |
-| 2 | GPU instancing | Thousands of beams, trees, grass blades | `world.js`: `instances` | A `[00:08]`, B `[00:16]` |
-| 3 | HDR lighting | Low golden sun, detail in bright and dark | `world.js`: `goldenSun` | A `[00:09]` |
-| 4 | Shadow mapping | Depth; cliffs block the sun | `world.js`: `goldenSun` | A `[00:10]`, B `[00:20]` |
-| 5 | Particle systems | Smoke, steam, dust | `world.js`: `smoke` | A `[00:11]` |
-| 6 | Motion blur | Speed | ffmpeg command in the notes | A `[00:12]` |
-| 7 | Destruction physics | Things break and fall in order | `collapse.js`: `bakeCollapse`, `playCollapse` | A `[00:13]` |
-| 8 | Character animation | Runs, reacts, shows fear | `world.js`: `character`, `poseRunner` | A `[00:14]` |
-| 9 | Displacement | Smooth hills become mountains | `nature.js`: `mountains`, `mountainHeight` | B `[00:06]` |
-| 10 | Procedural textures | Rock, moss, and snow | `nature.js`: `rockMossSnow` | B `[00:09]` |
-| 11 | Alpha-cut foliage | Branches with separate needles | `nature.js`: `pine`, `needleMaterial` | B `[00:13]` |
-| 12 | Subsurface scattering | Light shines through petals | `nature.js`: `petalMaterial` | B `[00:23]` |
-| 13 | Planar reflection | The lake becomes a mirror | `nature.js`: `lake` | B `[00:26]` |
-| 14 | Animated normals | The water moves | `nature.js`: `lake`, then `water.update(t)` | B `[00:29]` |
-| 15 | Volumetric fog | Mist over the lake | `nature.js`: `finishing` | B `[00:31]` |
-| 16 | Emissive + bloom | Windows and lamps glow | `nature.js`: `windowMaterial`, `finishing` | B `[00:34]` |
+**Never mix them.** `ShaderMaterial`, `onBeforeCompile` and `EffectComposer` belong to the second
+row only. For a WebGPU scene, take the idea from a GLSL example and rewrite it in TSL.
 
-For rain, streets, people, cloth, and film effects, use the second example scene in
-`templates/midnight-cafe/`. Read `references/midnight-cafe-notes.md` first: it says which
-file holds each technique. That scene was made from the user's own brief, not the Reels.
+**Test the WebGL 2 fallback too:** `new WebGPURenderer({ forceWebGL: true })`. Show
+`renderer.backend.isWebGPUBackend` on the page, because the fallback is otherwise easy to miss.
 
-For rockets, flame, volumetric smoke, lattice steel, dusk skies, and bolted structures
-that break, use the third scene in `templates/rocket-launch/`. Read
-`references/rocket-launch-notes.md` first. It also came from the user's own brief.
+## Which Technique When
 
-## Step-by-Step Workflow
+| The scene needs | Technique | Details |
+|---|---|---|
+| Hills, mountains | fBm noise + domain warping | `references/geometry.md` |
+| Relief that changes the outline | Displacement | `references/geometry.md` |
+| Objects with no model file | Procedural modeling | `references/geometry.md` |
+| Streets of varied buildings | Shape grammar | `references/geometry.md` |
+| Hanging cables, string lights | Catenary curves | `references/geometry.md` |
+| Many copies of one shape | `InstancedMesh` | `references/geometry.md` |
+| Many different shapes, one material | `BatchedMesh` | `references/geometry.md` |
+| Believable metal, paint, stone | PBR + environment map | `references/materials.md` |
+| Natural ground | Procedural rock, moss, snow | `references/materials.md` |
+| Needles, leaves, grass | Alpha-tested foliage | `references/materials.md` |
+| Deep cobbles on a flat road | Parallax occlusion mapping | `references/materials.md` |
+| Rooms behind many windows | Interior mapping | `references/materials.md` |
+| Backlit leaves, petals | Subsurface scattering | `references/materials.md` |
+| One hero glass object | Transmission | `references/materials.md` |
+| Any outdoor light | HDR lighting + sky scattering | `references/light-air.md` |
+| Grounded objects | Shadow maps; cascades if large | `references/light-air.md` |
+| Night, interiors, drama | Low-key light + practical lamps | `references/light-air.md` |
+| Mist, depth, distance | Height fog | `references/light-air.md` |
+| Light beams | Volumetric fog | `references/light-air.md` |
+| Glow around lamps in haze | Forward scattering | `references/light-air.md` |
+| Fire, embers, hot metal | Blackbody color | `references/light-air.md` |
+| Thick smoke | Bounded raymarch | `references/light-air.md` |
+| Calm lake, wet mirror floor | Planar reflection | `references/water-rain.md` |
+| Moving water surface | Animated normals | `references/water-rain.md` |
+| Wet ground | Wetness map | `references/water-rain.md` |
+| Rain landing in puddles | Rain ripples | `references/water-rain.md` |
+| Drops on glass | Droplet refraction | `references/water-rain.md` |
+| People, animals | Skeletal rig | `references/motion-physics.md` |
+| Walking without clips | Procedural walk + two-bone IK | `references/motion-physics.md` |
+| Coats, flags, scarves | Verlet cloth | `references/motion-physics.md` |
+| Rain, dust, sparks, snow | Particles | `references/motion-physics.md` |
+| Things that fall and break | Rapier rigid bodies | `references/motion-physics.md` |
+| Any bright-to-dark range | Linear HDR + AgX, once, last | `references/post.md` |
+| Camera focus | Depth of field | `references/post.md` |
+| Speed | Motion blur from velocity | `references/post.md` |
+| Glowing lights | Bloom, subtle halation | `references/post.md` |
 
-Tags: `[DO]` the agent runs it, `[ASK]` the user decides first, `[USER]` only the
-user can do it.
+Good order: land, surface, sky and light, shadows, plants, water, people, air, rain, post.
+Set exposure and bloom last, because fog and water change the brightness.
 
-1. `[ASK]` **Settle the scene.** Place, time of day, main subject, and whether it
-   is a web page or a rendered video. If the request already says, don't ask.
-2. `[DO]` **Start from the example when it fits.** For any lake, valley, or
-   forest, copy `templates/*.js` and `lake.html`, then edit `lake.js`. For a street, rain,
-   or a walking person, copy `templates/midnight-cafe/`. For a launch, smoke, flame, or a
-   collapse, copy `templates/rocket-launch/`. Otherwise copy only the
-   files you need. `collapse.js` and `nature.js` both need `world.js`.
-3. `[DO]` **Run it.** Modules don't load from a double-clicked file:
-   ```sh
-   python -m http.server 8000   # then open http://localhost:8000/lake.html
-   ```
-   `lake.html` loads three.js from a public CDN, so it needs internet access. In a
-   project with npm, install `three@0.188.0` and remove the import map.
-4. `[DO]` **Block out the shot with plain boxes.** Set the camera first. A good
-   landscape has something near, a middle, and a far skyline.
-5. `[DO]` **Add techniques in this order:** sun and shadows, land shape, surface,
-   trees and grass, water, character, collapse, particles, mist and glow, motion
-   blur. Use only what the scene needs.
-6. `[DO]` **Look at a picture after every step.** Add `?t=4` to the address to
-   freeze a moment, take a screenshot, and inspect it before continuing.
-7. `[DO]` **Tune with** `references/technique-notes.md`, which covers each
-   function's settings and the usual faults.
-8. `[USER]` **Provide a character model** if the person must look realistic: a
-   rigged glTF file with run and reaction clips, and a license that allows the
-   use. Without one, build a simple figure and pose it with `poseRunner`.
+## Checks Before Showing a Picture
 
-## Decision Rules & Pitfalls to Avoid
+- No errors or warnings in the browser console, on WebGPU and on WebGL 2.
+- The real graphics card is in use: `adapter.info`, and `isFallbackAdapter` is false.
+- A frozen time (`?t=4`) gives the same picture twice. Drive motion from one clock uniform, not
+  from TSL `time`, and use seeded random numbers.
+- Turning each effect off and on again works, and nothing floats or disappears with it.
+- FPS is given with the resolution, quality, backend and graphics card. A screen caps FPS, so
+  measure GPU time too (see `references/post.md`, "Measuring speed").
 
-- **Everything depends only on time `t`.** Use `seeded()` instead of
-  `Math.random()`, or trees jump between frames and videos flicker.
-- **Render through `finish(t)`** once `finishing` is used, never `renderer.render`.
-- **If the picture washes out**, turn the camera away from the sun or lower
-  `renderer.toneMappingExposure` toward 0.3.
-- **If shadows are black**, raise `scene.environmentIntensity` toward 1.
-- **If it runs slowly**, lower these in order: lake mirror size, shadow map size,
-  grass count, mountain detail. Keep one mirror lake per scene.
-- **Put things on the ground** with `mountainHeight(x, z)`. Never guess a height.
-- **Realism is mostly light and variety.** Before adding more objects, vary the
-  size, angle, and `tint` of the ones already there.
+## Starter Scene (WebGPU and TSL)
 
-## Verification Checklist
+`templates/webgpu-lake/` is a mountain lake with nine switchable effects, FPS, quality levels and a
+capture script. Copy it for a new outdoor scene, or to start from its page, switches and tests.
 
-- [ ] The page opens with no errors or warnings in the browser console
-- [ ] Screenshots at two different `?t=` values differ only where things move
-- [ ] The same `?t=` value twice gives the same picture
-- [ ] Nothing floats above or sinks into the ground
-- [ ] Shadows point away from the visible sun
-- [ ] Bright sky and dark rock both keep detail
-- [ ] Only windows, lamps, and sun glints have halos
-- [ ] The finished picture was inspected, not assumed
+```sh
+cd templates/webgpu-lake && npm install && npm test
+python -m http.server 8000              # then open http://localhost:8000
+node capture.mjs shot "t=4" speed       # picture, FPS and GPU time; add &webgl=1 for the fallback
+```
+
+Address options: `?quality=high`, `?off=mist,bloom`, `?t=4`, `?webgl=1`. Simplified: ripples only bend
+the light, mist casts no shadows, and the shadow map is drawn once. Bloom shows nothing in this
+shot, because nothing in it is bright enough.
+
+## Example Scenes (WebGL and GLSL)
+
+These three run as they are and are good for ideas. They use `WebGLRenderer`, so copy their code
+only into an existing GLSL project.
+
+| Scene | Folder | Read first |
+|---|---|---|
+| Golden-hour mountain lake | `templates/lake.html`, `lake.js` | `references/technique-notes.md` |
+| Rainy midnight cafe street with a walker | `templates/midnight-cafe/` | `references/midnight-cafe-notes.md` |
+| Dusk rocket launch with smoke and a collapse | `templates/rocket-launch/` | `references/rocket-launch-notes.md` |
 
 ---
-*Learned from video: `https://www.instagram.com/reel/Dhiu1jTA4r5/` (A, `velauni.`) and `https://www.instagram.com/reel/DhYAcN0BPSK/` (B, `aipractically`)*
+*First learned from two Reels that named techniques but showed no code:
+`https://www.instagram.com/reel/Dhiu1jTA4r5/` (`velauni.`) and
+`https://www.instagram.com/reel/DhYAcN0BPSK/` (`aipractically`). The technique list in the
+references was later set by the user's own brief.*

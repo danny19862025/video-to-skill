@@ -1,0 +1,11 @@
+{
+  "name": "webgpu-lake",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node slope.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}

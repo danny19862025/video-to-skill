@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<title>Mountain lake</title>
+<style>
+  body { margin: 0; background: #10141a; overflow: hidden; font: 13px/1.5 system-ui, sans-serif; color: #e8ecef }
+  canvas { display: block }
+  #panel { position: fixed; top: 12px; left: 12px; padding: 10px 12px; background: #10141acc; border-radius: 6px }
+  select { margin-top: 6px; font: inherit; color: #10141a; background: #e8ecef }
+  #panel label { display: block }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.webgpu.js",
+  "three/webgpu": "./node_modules/three/build/three.webgpu.js",
+  "three/tsl": "./node_modules/three/build/three.tsl.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+<div id="panel"><div id="stats">starting</div></div>
+<script type="module" src="main.js"></script>
+</html>
