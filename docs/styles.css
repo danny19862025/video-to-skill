@@ -1282,13 +1282,16 @@ td:first-child {
   }
 }
 
+@media (max-width: 1040px) {
+  .nav-links {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .nav {
     inset: 10px 10px auto;
     padding: 6px 8px 6px 14px;
-  }
-  .nav-links {
-    display: none;
   }
   .nav-actions .btn-ghost span {
     display: none;
