@@ -125,7 +125,8 @@ sheets** with your own vision and pull **denser frames only where needed**.
    Add `--ocr` when the window shows code or menus, then re-run
    `build_timeline.py` to fold the new frames into `timeline.md`.
    For a 3D scene (landscape, smoke, collapse, moving character), read section 1
-   of `references/realtime-3d-techniques.md` and log which techniques you see.
+   of `references/realtime-3d-techniques.md` and log which techniques you see. For
+   mountains, forests, water, or mist, also read `references/realtime-3d-nature.md`.
    Inspect only those dense frames (avoid dumping hundreds of redundant frames
    into context). For YouTube URLs analyzed directly via `gemini-api analyze`,
    request timestamped visual + audio + OCR breakdowns using the prompts in
@@ -181,8 +182,8 @@ something**.
      (AI video generation, programmatic Remotion/FFmpeg motion graphics, and
      hybrid).
    - For a 3D style, copy only the recipes the sample needs from
-     `references/realtime-3d-techniques.md` into the new Skill, so it works
-     without this one, and set their values to match the sample.
+     `references/realtime-3d-techniques.md` and `references/realtime-3d-nature.md`
+     into the new Skill, so it works without this one, and set their values to match the sample.
 3. **Curate visuals selectively:**
    - Attach or reference **only** frames/clips that actually teach something
      (e.g., a keyframe showing the target layout/color grade, a crucial UI

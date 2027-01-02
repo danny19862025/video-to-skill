@@ -146,7 +146,7 @@ export function goldenSun(renderer, scene, { elevation = 9, azimuth = 35, reach 
     1, THREE.MathUtils.degToRad(90 - elevation), THREE.MathUtils.degToRad(azimuth));
   const sky = new Sky();
   sky.scale.setScalar(4000);
-  sky.material.uniforms.turbidity.value = 8;
+  sky.material.uniforms.mieCoefficient.value = 0.02;
   sky.material.uniforms.rayleigh.value = 2;
   sky.material.uniforms.sunPosition.value.copy(direction);
 
