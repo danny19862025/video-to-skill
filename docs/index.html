@@ -52,7 +52,7 @@
         <p class="lede">Paste a YouTube link, Instagram Reel, Google Drive video, or local MP4. Your AI watches both the <strong>visuals and audio</strong>, then writes a portable <strong>SKILL.md</strong> file — either to repeat a <strong>daily-task workflow</strong> or to recreate a sample video’s <strong>effects, animations, and transitions</strong>.</p>
         <div class="cta-row">
           <a href="#guide" class="btn btn-primary">Follow the setup guide</a>
-          <a href="#examples" class="btn btn-ghost">Browse 50 example skills</a>
+          <a href="#examples" class="btn btn-ghost">Browse 51 example skills</a>
         </div>
         <p class="hero-note">Works with <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Cursor</strong>, and any agent that reads Markdown skills.</p>
       </div>
@@ -88,7 +88,7 @@
       <div><dt>Two patterns</dt><dd>Daily-Task &amp; Video-Style</dd></div>
       <div><dt>Agents supported</dt><dd>Antigravity, Claude, Codex, Cursor</dd></div>
       <div><dt>Video inputs</dt><dd>YouTube, Reels, Drive, or MP4</dd></div>
-      <div><dt>Included examples</dt><dd>50 critic-reviewed skills + clips</dd></div>
+      <div><dt>Included examples</dt><dd>51 critic-reviewed skills + clips</dd></div>
     </dl>
 
     <section class="sf" id="pipeline" aria-label="Five stages: Acquire, Analyze, Decompose, Author, and Review and install">
@@ -279,16 +279,56 @@
     <section class="section wrap" id="examples">
       <div class="section-head">
         <h2>Ready-to-use skills &amp; prompts.</h2>
-        <p class="lede">Fifty real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
+        <p class="lede">Fifty-one real skills built end-to-end by the 5-stage pipeline — critic-reviewed, validated with <code>validate_skill.py</code>, and bundled with 3-second motion clips and copy-paste prompts. Plus one community skill for 3D videos.</p>
       </div>
 
       <div class="segmented examples-tabs" role="tablist" aria-label="Example skill categories">
-        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (39)</button>
+        <button type="button" class="seg-btn" role="tab" id="etab-style" aria-selected="true" aria-controls="epanel-style">Video-Style Skills (40)</button>
         <button type="button" class="seg-btn" role="tab" id="etab-task" aria-selected="false" aria-controls="epanel-task">Daily-Task Skills (11)</button>
       </div>
 
       <div class="pattern-panel" id="epanel-style" role="tabpanel" aria-labelledby="etab-style">
         <div class="examples-grid">
+          <article class="ex-card">
+            <div class="ex-media">
+              <video muted loop playsinline preload="metadata" poster="assets/examples/animated-text-poster.jpg" aria-label="3-second motion preview of Animated Text Reel style">
+                <source src="assets/examples/animated-text-clip.mp4" type="video/mp4">
+              </video>
+              <span class="ex-ratio-pill">9:16 · Kinetic text · No face</span>
+              <button type="button" class="ex-clip-toggle" aria-pressed="false">Play 3s clip</button>
+            </div>
+            <div class="ex-body">
+              <div class="ex-meta-row">
+                <span class="ex-slug">video-style-animated-text-reel</span>
+                <span class="ex-swatches" aria-label="Measured palette: #020000, #2E1B0D, #DF7C38, #F6D9B4">
+                  <span style="background:#020000"></span>
+                  <span style="background:#2E1B0D"></span>
+                  <span style="background:#DF7C38"></span>
+                  <span style="background:#F6D9B4"></span>
+                </span>
+              </div>
+              <h3>Animated Text Reel</h3>
+              <p class="ex-desc">Face-free amber-on-black Reel where the text does the acting. Words bend along arcs, get boxed by a cursor, and sharpen from blur as they are spoken, while pixel chips plug into a card for each numbered item.</p>
+              <ul class="ex-tags">
+                <li>Curved arc words</li>
+                <li>Two-voice headlines</li>
+                <li>Pixel chip installs</li>
+                <li>No face or emoji</li>
+              </ul>
+              <div class="ex-prompt">
+                <div class="prompt-head">
+                  <span class="prompt-label">Example prompt</span>
+                  <button type="button" class="copy-btn" data-copy-target="ex-p-animated-text">Copy</button>
+                </div>
+                <p id="ex-p-animated-text">Create a 45-second vertical Reel in the video-style-animated-text-reel style about [your topic] — open with one giant condensed orange title standing behind a product or object, bend the next words along a curved arc, drag a dashed selection box around the key word, then give each numbered tip a pixel-art chip that spins and plugs into an install card, a headline in white sans-serif and cream italic serif that sharpens word by word from blur, and one before/after panel on a near-black stage with amber glow, with no host, face, face emoji, emoji row, or avatar.</p>
+              </div>
+              <div class="ex-foot">
+                <a href="https://github.com/danny19862025/video-to-skill/blob/main/examples/video-style-animated-text-reel/SKILL.md">View SKILL.md -&gt;</a>
+                <button type="button" data-lightbox-src="assets/examples/animated-text-poster.jpg" data-lightbox-caption="Animated Text Reel — two-voice headline over a pixel chip plugging into an install card">Inspect frame</button>
+              </div>
+            </div>
+          </article>
+
           <article class="ex-card">
             <div class="ex-media">
               <video muted loop playsinline preload="metadata" poster="assets/examples/struck-doubts-poster.jpg" aria-label="3-second motion preview of Struck Doubts Reel style">
