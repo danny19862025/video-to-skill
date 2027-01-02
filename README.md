@@ -223,7 +223,7 @@ An AI agent needs to actually **see the frames and hear the audio** (especially 
 | **YouTube URL** (recommended) | **Gemini API CLI** (`gemini-api analyze -i "<URL>"`) — watches YouTube video + audio directly with no download and no YouTube bot-check wall | Install [`gemini-api`](https://github.com/google-gemini/gemini-api-cli) and set `GEMINI_API_KEY` |
 | **Local `.mp4` / `.mov` file** | **Direct multimodal viewing + helper script** (`extract_video_samples.py`) — works offline with zero API keys | Optional: `ffmpeg` (`brew install ffmpeg` on Mac / `sudo apt install ffmpeg` on Linux) |
 | **Google Drive link** | Download via `gdrive` CLI (or download the `.mp4` manually) and inspect locally | Connected Google Drive or downloaded `.mp4` |
-| **Public direct video URL** | Download via `curl` or `yt-dlp`, then inspect with `extract_video_samples.py` | `yt-dlp` + `ffmpeg` |
+| **YouTube without an API key, playlists, or a direct video URL** | `acquire_video.py` downloads the video and captions, then the analyzer runs locally | `yt-dlp` + `ffmpeg`; YouTube also needs [Deno 2.3+ or Node.js 22+](https://github.com/yt-dlp/yt-dlp/wiki/EJS) |
 
 ### Optional: Install Helper Tools (One-Time Setup)
 
@@ -231,11 +231,18 @@ If you want your AI agent to inspect local videos frame-by-frame and cut 3-secon
 
 ```bash
 # macOS (Homebrew)
-brew install ffmpeg yt-dlp
+brew install ffmpeg yt-dlp deno
 
 # Ubuntu / Debian Linux
 sudo apt-get update && sudo apt-get install -y ffmpeg
-pip install yt-dlp
+pip install "yt-dlp[default]"
+
+# Windows (PowerShell)
+winget install Gyan.FFmpeg DenoLand.Deno
+pip install "yt-dlp[default]"
+
+# Optional: transcribe videos that have no captions, on your own machine
+pip install faster-whisper
 
 # Optional: Gemini API CLI (for direct YouTube watching + AI video generation)
 curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
@@ -244,11 +251,16 @@ export GEMINI_API_KEY="your-gemini-api-key"
 
 ### Using the Included Analyzer & Validator Scripts
 
-The skill includes two zero-dependency Python helpers:
-- [`skills/video-to-skill/scripts/extract_video_samples.py`](skills/video-to-skill/scripts/extract_video_samples.py) — extracts metadata, chapters, scene-cut timestamps, a tiled `contact_sheet.jpg`, targeted `--dense-window` frames, optional OCR, and a clean 3-second reference clip.
-- [`skills/video-to-skill/scripts/validate_skill.py`](skills/video-to-skill/scripts/validate_skill.py) — validates structure, safety, and collision protection (never silently overwrites an existing different Skill) before install.
+The skill includes four Python helpers that need no extra Python packages (on Windows, type `python` instead of `python3`):
+- [`skills/video-to-skill/scripts/acquire_video.py`](skills/video-to-skill/scripts/acquire_video.py) — downloads videos, playlists, and captions with `yt-dlp`, logs every item in `sources.md`, and picks up where it left off when re-run.
+- [`skills/video-to-skill/scripts/extract_video_samples.py`](skills/video-to-skill/scripts/extract_video_samples.py) — extracts metadata, chapters, scene-cut timestamps, a time-labeled `contact_sheet.jpg`, targeted `--dense-window` frames, optional OCR, and a clean 3-second reference clip.
+- [`skills/video-to-skill/scripts/build_timeline.py`](skills/video-to-skill/scripts/build_timeline.py) — merges captions, chapters, scene cuts, frames, and OCR into one `timeline.md`, so every step in a skill can cite its moment in the video.
+- [`skills/video-to-skill/scripts/validate_skill.py`](skills/video-to-skill/scripts/validate_skill.py) — validates structure, [Agent Skills](https://agentskills.io/specification) limits, missing files, safety, and collision protection (never silently overwrites an existing different Skill) before install.
 
 ```bash
+# Stage 01: download a video or playlist with captions (add --list to preview a playlist)
+python3 skills/video-to-skill/scripts/acquire_video.py "<VIDEO_LINK>" --out-dir ./video_work
+
 # Stage 02: contact sheet + chapters + scene cuts + 3s reference clip
 python3 skills/video-to-skill/scripts/extract_video_samples.py my-sample.mp4 \
   --out-dir ./video_analysis --keyframes 12 --contact-sheet --ocr --clip-start 0 --clip-duration 3
@@ -256,6 +268,9 @@ python3 skills/video-to-skill/scripts/extract_video_samples.py my-sample.mp4 \
 # Stage 02 (follow-up): pull denser frames only in busy windows
 python3 skills/video-to-skill/scripts/extract_video_samples.py my-sample.mp4 \
   --out-dir ./video_analysis --dense-window 14:22 --dense-fps 2
+
+# Stage 02 (align): one timeline of speech, chapters, cuts, and frames
+python3 skills/video-to-skill/scripts/build_timeline.py ./video_analysis --captions my-sample.en.vtt
 
 # Stage 05: validate structure, safety, and non-overwrite collisions before install
 python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
@@ -372,8 +387,11 @@ video-to-skill/
 │       │   ├── video-style-skill-template.md          # Pattern 2 8-dimension Style DNA template
 │       │   └── pipeline-artifacts.md                  # sources.md, pack-manifest.json & critic rubric
 │       └── scripts/
+│           ├── acquire_video.py                       # Video, playlist & caption download with sources.md log
+│           ├── build_timeline.py                      # Speech + visuals merged into timeline.md
 │           ├── extract_video_samples.py               # Contact sheets, chapters, dense frames, OCR & 3s clip
 │           └── validate_skill.py                      # Structure, safety & non-overwrite validator
+├── tests/test_scripts.py                              # python -m unittest discover tests
 └── examples/
     ├── README.md                                      # Catalog & copy-paste example prompts for all 44 example skills + 1 community skill
     ├── daily-task-example/SKILL.md                    # Minimal sample output of Pattern 1
@@ -435,7 +453,7 @@ Cloud VMs and servers often get a *"Sign in to confirm you're not a bot"* or `HT
 2. Download the `.mp4` locally on your device and upload it to your chat or Google Drive.
 
 ### Does this work without a Gemini API key?
-**Yes!** If you provide a local `.mp4` file (or upload a video / share a Google Drive file), your AI agent can watch it directly and extract keyframes with `ffmpeg` (`extract_video_samples.py`) with zero API keys. You only need `GEMINI_API_KEY` if you want direct YouTube URL watching without downloading or AI video generation via Gemini Omni Flash.
+**Yes!** If you provide a local `.mp4` file (or upload a video / share a Google Drive file), your AI agent can watch it directly and extract keyframes with `ffmpeg` (`extract_video_samples.py`) with zero API keys. With `yt-dlp` installed, `acquire_video.py` can also fetch YouTube links and captions without a key. You only need `GEMINI_API_KEY` if you want direct YouTube URL watching without downloading or AI video generation via Gemini Omni Flash.
 
 ### Can I share learned skills with my team?
 **Yes!** Save your learned skills inside `.agents/skills/<skill-name>/SKILL.md` (or `.claude/skills/<skill-name>/SKILL.md`) in your Git repo. Anyone who clones the repo automatically gets every skill you've taught the AI.

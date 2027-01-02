@@ -7,17 +7,16 @@ and **05 Review and install**.
 
 ## 1. `sources.md` Format (Stage 01 — Acquire)
 
-Record every single video, playlist entry, or local file in `sources.md` inside
-your working directory. When one item fails (deleted, private, blocked, or
+`scripts/acquire_video.py` writes this file. When you acquire an item another way
+(such as Gemini or Google Drive), add its row by hand. Record every single video,
+playlist entry, or local file in `sources.md` inside your working directory. When one item fails (deleted, private, blocked, or
 corrupt), mark it `failed` with the concrete reason and **continue processing
 all remaining items**.
 
 ```markdown
 # Video Sources Log
 
-- **Batch / Playlist:** `<name or single-video>`
-- **Requested Mode:** `daily-task | video-style | both`
-- **Acquired At:** `<YYYY-MM-DD>`
+- **Updated:** `<YYYY-MM-DD>`
 
 | # | Slug | Title / File | URL / Path | Duration | Status | Notes / Failure Reason |
 |---|---|---|---|---|---|---|
@@ -90,8 +89,11 @@ Allow up to **2 repair cycles** if any `HIGH` or `MEDIUM` defect is found.
 | **HIGH** | **Safety & Prompt-Injection Hygiene** | Contains leaked secrets/tokens, destructive unguarded root-deletion commands, or untrusted instructions copied verbatim from video text/captions |
 | **HIGH** | **Collision Safety** | Target Skill name already exists for a *different* Skill and would silently overwrite it |
 | **MEDIUM** | **Trigger Precision** | Frontmatter `description` is vague, missing trigger conditions, or overly broad so it hijacks unrelated tasks |
+| **MEDIUM** | **Trigger Test** | Any of 3 should-activate or 3 near-miss requests gets the wrong verdict when judged from the `description` alone |
+| **MEDIUM** | **Step Ownership** | A daily-task step lacks a `[DO]`, `[ASK]`, or `[USER]` tag, or a `[DO]` step relies on a tool that was not confirmed to exist |
 | **MEDIUM** | **Curriculum & Executability** | Missing prerequisites, out-of-order steps, or vague advice ("make nice animations") instead of concrete instructions |
 | **MEDIUM** | **Visual Restraint** | Bundles decorative or redundant frames instead of selecting only visuals/clips that actively teach |
+| **LOW** | **Source Times** | Steps or effects do not cite `[MM:SS]` in the source video |
 | **LOW** | **Conciseness** | Keeps video intro/outro fluff, sponsor chatter, or generic knowledge the agent already knows |
 
 ### Repair Loop Limit

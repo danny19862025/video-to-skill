@@ -2063,9 +2063,15 @@ export GEMINI_API_KEY="your-api-key"</code></pre>
                 </div>
                 <p>No API key is required for local MP4 files or Google Drive videos. With <code>ffmpeg</code>, the bundled scripts generate timestamped contact sheets, pull denser frames only where needed, and validate safety &amp; collisions before install:</p>
                 <div class="code-block">
-                  <pre><code id="cmd-ffmpeg"># Stage 02: contact sheet, chapters, scene cuts, OCR &amp; 3s clip
+                  <pre><code id="cmd-ffmpeg"># Stage 01: download a video or playlist with captions (needs yt-dlp)
+python3 skills/video-to-skill/scripts/acquire_video.py "VIDEO_LINK" --out-dir ./video_work
+
+# Stage 02: contact sheet, chapters, scene cuts, OCR &amp; 3s clip
 python3 skills/video-to-skill/scripts/extract_video_samples.py sample.mp4 \
   --out-dir ./video_analysis --contact-sheet --ocr --clip-start 0 --clip-duration 3
+
+# Stage 02: merge speech, chapters, cuts and frames into timeline.md
+python3 skills/video-to-skill/scripts/build_timeline.py ./video_analysis --captions sample.en.vtt
 
 # Stage 05: validate structure, safety &amp; non-overwrite before install
 python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \

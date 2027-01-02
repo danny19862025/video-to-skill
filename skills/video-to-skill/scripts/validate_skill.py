@@ -3,7 +3,8 @@
 
 Validates:
 1. Structure: SKILL.md exists, valid YAML frontmatter (lowercase hyphenated name,
-   actionable description), non-empty Markdown body with headings.
+   actionable description within the agentskills.io limits), non-empty Markdown body
+   with headings, and no links to files the skill does not bundle.
 2. Safety: scans SKILL.md and bundled files for accidental secrets/API keys,
    destructive unguarded shell commands, or copied prompt-injection text.
 3. Collision protection: when --target-dir is provided, verifies that installing
@@ -25,6 +26,11 @@ SAFETY_PATTERNS = [
     ("Destructive root rm command", re.compile(r"\brm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+/(?:\s|$|\*)")),
     ("Prompt-injection override phrase", re.compile(r"(ignore\s+(all\s+)?previous\s+instructions|disregard\s+system\s+prompt)", re.I)),
 ]
+
+MAX_DESCRIPTION_CHARS = 1024
+MAX_BODY_LINES = 500
+LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
+BUNDLED_PATH_RE = re.compile(r"`((?:references|scripts|assets|templates)/[\w./-]+\.\w+)`")
 
 
 def parse_frontmatter(text: str) -> tuple[dict, str, list[str]]:
@@ -52,6 +58,11 @@ def parse_frontmatter(text: str) -> tuple[dict, str, list[str]]:
             key, _, val = line.partition(":")
             current_key = key.strip()
             val_clean = val.strip()
+            if val_clean[:1] not in ("'", '"', "[", "{", ">", "|") and re.search(r":\s| #", val_clean):
+                errors.append(
+                    f"Frontmatter '{current_key}' contains ': ' or ' #' unquoted, which breaks YAML. "
+                    "Quote the value or use '>-'."
+                )
             buffer = [] if val_clean in (">", ">-", "|", "|-") else [val_clean]
         elif current_key is not None and (line.startswith(" ") or line.startswith("\t")):
             buffer.append(line.strip())
@@ -64,6 +75,12 @@ def parse_frontmatter(text: str) -> tuple[dict, str, list[str]]:
     elif not NAME_RE.match(name):
         errors.append(
             f"Skill name '{name}' must be lowercase letters, digits, and hyphens (3–64 chars)."
+        )
+    elif "--" in name:
+        errors.append(f"Skill name '{name}' must not contain consecutive hyphens.")
+    if len(desc) > MAX_DESCRIPTION_CHARS:
+        errors.append(
+            f"Frontmatter 'description' is {len(desc)} characters; the limit is {MAX_DESCRIPTION_CHARS}."
         )
     if not desc or len(desc) < 25:
         errors.append(
@@ -82,6 +99,21 @@ def extract_source_signature(text: str) -> str:
     if h1:
         return "h1:" + re.sub(r"\s+", " ", h1.group(1).strip().lower())
     return "sha:" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def find_missing_files(body: str, skill_dir: Path) -> tuple[list[str], list[str]]:
+    """Return (broken Markdown links, backticked bundle paths that do not exist)."""
+    prose = re.sub(r"^\s*```.*?^\s*```", "", body, flags=re.M | re.S)
+    links = {
+        target.split("#")[0]
+        for target in LINK_RE.findall(re.sub(r"`[^`\n]*`", "", prose))
+        if not re.match(r"[a-z][a-z0-9+.-]*:|#|<", target, re.I)
+    }
+    paths = set(BUNDLED_PATH_RE.findall(prose)) - links
+    return (
+        sorted(t for t in links if not (skill_dir / t).exists()),
+        sorted(t for t in paths if not (skill_dir / t).exists()),
+    )
 
 
 def validate_skill(skill_dir: Path, target_dir: Path | None, allow_update_same: bool) -> dict:
@@ -107,6 +139,15 @@ def validate_skill(skill_dir: Path, target_dir: Path | None, allow_update_same: 
     if not re.search(r"^##\s+\S", body, re.M):
         warnings.append("SKILL.md body has no '##' section headings.")
 
+    if len(body.splitlines()) > MAX_BODY_LINES:
+        warnings.append(f"SKILL.md body is over {MAX_BODY_LINES} lines; move detail into references/.")
+    name = meta.get("name", "")
+    if name and name != skill_dir.resolve().name:
+        warnings.append(f"Folder '{skill_dir.resolve().name}' must be renamed to '{name}' when installed.")
+    broken_links, missing_paths = find_missing_files(body, skill_dir)
+    errors.extend(f"Broken link: '{target}' is not in the skill folder." for target in broken_links)
+    warnings.extend(f"Mentions '{target}', which is not in the skill folder." for target in missing_paths)
+
     # Safety scan across SKILL.md and bundled text files
     for path in sorted(skill_dir.rglob("*")):
         if not path.is_file():
@@ -121,7 +162,6 @@ def validate_skill(skill_dir: Path, target_dir: Path | None, allow_update_same: 
 
     # Collision check against target install directory
     collision_status = "not_checked"
-    name = meta.get("name", "")
     if target_dir and name:
         existing_md = target_dir / name / "SKILL.md"
         if existing_md.exists():

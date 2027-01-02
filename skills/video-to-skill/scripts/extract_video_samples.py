@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Analyze a local video for video-to-skill Stage 02 (Analyze):
 - Inspects metadata, streams, and chapter markers via ffprobe
-- Extracts evenly spaced timeline keyframes and scene-change cut frames (with timestamps)
+- Extracts evenly spaced timeline keyframes and scene-change cut frames (with timestamps),
+  sampling cuts across the whole video rather than only its opening
 - Builds a timestamped contact sheet (contact_sheet.jpg) for fast agent vision inspection
 - Pulls denser frames ONLY inside targeted --dense-window START:END ranges where needed
 - Optionally runs lightweight OCR (tesseract, if installed) on extracted frames
 - Optionally trims a clean ~3s normalized reference clip for R2V video generation
+
+Results accumulate in metadata.json, so a --dense-window follow-up keeps the first pass.
 
 Uses only Python stdlib + ffmpeg/ffprobe (plus optional tesseract for --ocr).
 """
@@ -13,11 +16,17 @@ Uses only Python stdlib + ffmpeg/ffprobe (plus optional tesseract for --ocr).
 import argparse
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+
+# Raise when metadata.json changes shape, so results from older versions are not merged in.
+METADATA_FORMAT = 2
 
 
 def require_binary(name: str) -> str:
@@ -33,7 +42,11 @@ def require_binary(name: str) -> str:
 
 
 def run_cmd(cmd: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=True, check=True)
+    # ffmpeg, ffprobe and tesseract emit UTF-8; the Windows default codepage would garble titles.
+    proc = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise RuntimeError(f"{Path(cmd[0]).name} failed: {proc.stderr.strip()[-800:]}")
+    return proc
 
 
 def parse_timecode(value: str) -> float:
@@ -129,110 +142,123 @@ def inspect_video(video_path: Path) -> dict:
     }
 
 
-def extract_keyframes(
-    video_path: Path,
-    out_dir: Path,
-    count: int,
-    duration: float,
-    scene_threshold: float,
-) -> dict:
-    ffmpeg = require_binary("ffmpeg")
-    frames_dir = out_dir / "keyframes"
-    frames_dir.mkdir(parents=True, exist_ok=True)
+def format_timestamp(seconds: float) -> str:
+    total = int(seconds)
+    hours, minutes, secs = total // 3600, total % 3600 // 60, total % 60
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}" if hours else f"{minutes:02d}:{secs:02d}"
 
-    # 1. Evenly spaced timeline keyframes for pacing & layout analysis
-    interval = max(duration / max(count, 1), 0.25) if duration > 0 else 1.0
-    fps_filter = f"fps=1/{interval:.4f},scale='min(960,iw)':-2"
+
+def format_precise(seconds: float) -> str:
+    """Timestamp with tenths, since Reels often cut several times a second."""
+    tenths = int(seconds * 10 + 1e-6)
+    return f"{format_timestamp(tenths // 10)}.{tenths % 10}"
+
+
+def grab_frame(video_path: Path, seconds: float, out_path: Path, vf: str) -> bool:
+    """Save the frame shown at an exact time. Returns False when no frame exists there."""
+    out_path.unlink(missing_ok=True)
     run_cmd(
         [
-            ffmpeg,
-            "-y",
-            "-v",
-            "error",
-            "-i",
-            str(video_path),
-            "-vf",
-            fps_filter,
-            "-frames:v",
-            str(count),
-            str(frames_dir / "timeline_%02d.jpg"),
+            require_binary("ffmpeg"), "-y", "-v", "error",
+            "-ss", f"{seconds:.3f}", "-i", str(video_path),
+            "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path),
         ]
     )
-    timeline_frames = sorted(str(p) for p in frames_dir.glob("timeline_*.jpg"))
+    return out_path.exists()
 
-    # 2. Scene-change keyframes + exact timestamps via showinfo
-    scene_dir = out_dir / "scene_cuts"
-    scene_dir.mkdir(parents=True, exist_ok=True)
-    # ffmpeg 8 fails on videos with no scene cuts unless the JPEG pixel format is explicit.
-    scene_proc = subprocess.run(
+
+def grab_frames(video_path: Path, out_dir: Path, prefix: str, times: list[float]) -> list[dict]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob(f"{prefix}_*.jpg"):
+        stale.unlink()
+    frames = []
+    for idx, seconds in enumerate(times, start=1):
+        path = out_dir / f"{prefix}_{idx:02d}.jpg"
+        if grab_frame(video_path, seconds, path, "scale='min(960,iw)':-2,format=yuvj420p"):
+            frames.append({"time": round(seconds, 2), "file": str(path)})
+    return frames
+
+
+def evenly_spaced_times(duration: float, count: int) -> list[float]:
+    """Midpoints of equal slices, which avoids black first and last frames."""
+    return [duration * (i + 0.5) / count for i in range(count)]
+
+
+def detect_scene_cuts(video_path: Path, threshold: float) -> list[float]:
+    proc = run_cmd(
         [
-            ffmpeg,
-            "-y",
-            "-v",
-            "info",
-            "-i",
-            str(video_path),
-            "-vf",
-            f"select='gt(scene,{scene_threshold})',showinfo,scale='min(960,iw)':-2,format=yuvj420p",
-            "-vsync",
-            "vfr",
-            "-frames:v",
-            str(max(count, 12)),
-            str(scene_dir / "cut_%02d.jpg"),
-        ],
-        capture_output=True,
-        text=True,
-        check=True,
+            require_binary("ffmpeg"), "-v", "info", "-i", str(video_path), "-an",
+            "-vf", f"select='gt(scene,{threshold})',showinfo", "-f", "null", "-",
+        ]
     )
-    scene_timestamps = [
-        round(float(m), 2)
-        for m in re.findall(r"pts_time:([0-9]+(?:\.[0-9]+)?)", scene_proc.stderr)
-    ]
-    scene_frames = sorted(str(p) for p in scene_dir.glob("cut_*.jpg"))
+    return [float(m) for m in re.findall(r"pts_time:\s*([0-9]+(?:\.[0-9]+)?)", proc.stderr)]
 
+
+def spread(items: list[float], limit: int) -> list[float]:
+    """Pick at most `limit` items spanning the whole list, including both ends."""
+    if len(items) <= limit:
+        return items
+    step = (len(items) - 1) / max(limit - 1, 1)
+    return [items[round(i * step)] for i in range(limit)]
+
+
+def extract_keyframes(
+    video_path: Path, out_dir: Path, count: int, duration: float, scene_threshold: float
+) -> dict:
+    cuts = detect_scene_cuts(video_path, scene_threshold)
     return {
-        "timeline_frames": timeline_frames,
-        "scene_cut_frames": scene_frames,
-        "scene_cut_timestamps": scene_timestamps[: len(scene_frames)],
+        "timeline_frames": grab_frames(
+            video_path, out_dir / "keyframes", "timeline", evenly_spaced_times(duration, count)
+        ),
+        "scene_cut_frames": grab_frames(
+            video_path, out_dir / "scene_cuts", "cut", spread(cuts, max(count, 12))
+        ),
+        "scene_cut_timestamps": [round(c, 2) for c in cuts],
     }
 
 
 def build_contact_sheet(
-    video_path: Path,
-    out_dir: Path,
-    duration: float,
-    cols: int,
-    rows: int,
-) -> str:
-    """Build a single tiled contact sheet image for rapid multimodal vision inspection."""
-    ffmpeg = require_binary("ffmpeg")
-    total_tiles = max(1, cols * rows)
-    interval = max(duration / total_tiles, 0.25) if duration > 0 else 1.0
+    video_path: Path, out_dir: Path, duration: float, cols: int, rows: int
+) -> dict:
+    """Tile evenly spaced frames, each labeled with its source time, into one image."""
+    times = evenly_spaced_times(duration, cols * rows)
     sheet_path = out_dir / "contact_sheet.jpg"
-
-    vf = (
-        f"fps=1/{interval:.4f},"
-        f"scale=360:-2,"
-        f"tile={cols}x{rows}:padding=4:margin=4:color=0x12141A"
-    )
-    run_cmd(
-        [
-            ffmpeg,
-            "-y",
-            "-v",
-            "error",
-            "-i",
-            str(video_path),
-            "-vf",
-            vf,
-            "-frames:v",
-            "1",
-            "-q:v",
-            "3",
-            str(sheet_path),
-        ]
-    )
-    return str(sheet_path)
+    labeled = True
+    # Windows ffmpeg builds have no default font, so name one that Windows always ships.
+    arial = Path(os.environ.get("WINDIR", "")) / "Fonts" / "arial.ttf"
+    font = f"fontfile='{arial.as_posix().replace(':', chr(92) + ':')}':" if arial.exists() else ""
+    with tempfile.TemporaryDirectory() as tmp:
+        tiles = 0
+        for seconds in times:
+            tile = Path(tmp) / f"tile_{tiles:03d}.jpg"
+            label = format_precise(seconds).replace(":", "\\:")
+            scale = "scale=360:-2,format=yuvj420p"
+            drawtext = (
+                f"{scale},drawtext={font}text='{label}':x=8:y=8:fontsize=24:"
+                "fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=6"
+            )
+            if labeled:
+                try:
+                    tiles += grab_frame(video_path, seconds, tile, drawtext)
+                    continue
+                except RuntimeError as exc:
+                    # Some ffmpeg builds ship without drawtext or any usable font.
+                    print(f"Warning: contact sheet has no time labels ({exc})", file=sys.stderr)
+                    labeled = False
+            tiles += grab_frame(video_path, seconds, tile, scale)
+        run_cmd(
+            [
+                require_binary("ffmpeg"), "-y", "-v", "error",
+                "-i", str(Path(tmp) / "tile_%03d.jpg"),
+                "-vf", f"tile={cols}x{rows}:padding=4:margin=4:color=0x12141A",
+                "-frames:v", "1", "-q:v", "3", str(sheet_path),
+            ]
+        )
+    return {
+        "file": str(sheet_path),
+        "labeled": labeled,
+        "tile_times": [round(t, 2) for t in times],
+    }
 
 
 def extract_dense_windows(
@@ -247,9 +273,11 @@ def extract_dense_windows(
     dense_root.mkdir(parents=True, exist_ok=True)
     outputs = []
 
-    for idx, (start, end) in enumerate(windows, start=1):
-        win_dir = dense_root / f"window_{idx:02d}_{int(start)}s_{int(end)}s"
+    for start, end in windows:
+        win_dir = dense_root / f"window_{start:g}s_{end:g}s"
         win_dir.mkdir(parents=True, exist_ok=True)
+        for stale in win_dir.glob("frame_*.jpg"):
+            stale.unlink()
         run_cmd(
             [
                 ffmpeg,
@@ -263,11 +291,14 @@ def extract_dense_windows(
                 "-i",
                 str(video_path),
                 "-vf",
-                f"fps={dense_fps},scale='min(1280,iw)':-2",
+                f"fps={dense_fps}:round=up,scale='min(1280,iw)':-2",
                 str(win_dir / "frame_%03d.jpg"),
             ]
         )
-        frames = sorted(str(p) for p in win_dir.glob("frame_*.jpg"))
+        frames = [
+            {"time": round(start + i / dense_fps, 2), "file": str(path)}
+            for i, path in enumerate(sorted(win_dir.glob("frame_*.jpg")))
+        ]
         outputs.append(
             {
                 "window": f"{start:.2f}s-{end:.2f}s",
@@ -279,26 +310,35 @@ def extract_dense_windows(
     return outputs
 
 
-def run_optional_ocr(frame_paths: list[str]) -> dict:
-    """Run lightweight OCR via tesseract if installed; report cleanly if absent."""
+def add_ocr_text(frames: list[dict]) -> bool:
+    """Add an 'ocr' field to each frame that has readable text. False if tesseract is absent."""
     tesseract = shutil.which("tesseract")
     if not tesseract:
-        return {
-            "available": False,
-            "note": "tesseract not installed; inspect contact_sheet.jpg or keyframes visually instead.",
-            "frames": {},
-        }
-    extracted = {}
-    for fp in frame_paths:
-        proc = subprocess.run(
-            [tesseract, fp, "stdout", "--psm", "6"],
-            capture_output=True,
-            text=True,
-        )
-        text = " ".join(proc.stdout.split())
+        return False
+    for frame in frames:
+        try:
+            output = run_cmd([tesseract, frame["file"], "stdout", "--psm", "6"]).stdout
+        except RuntimeError as exc:
+            print(f"Warning: no OCR for {frame['file']}: {exc}", file=sys.stderr)
+            continue
+        text = " ".join(output.split())
         if text:
-            extracted[Path(fp).name] = text[:500]
-    return {"available": True, "frames": extracted}
+            frame["ocr"] = text[:2000]
+    return True
+
+
+def load_previous(meta_path: Path, video_path: Path) -> dict:
+    """Earlier results for this same video, so follow-up passes add to them."""
+    if not meta_path.exists():
+        return {}
+    previous = json.loads(meta_path.read_text(encoding="utf-8"))
+    same_video = previous.get("metadata", {}).get("file") == str(video_path)
+    return previous if same_video and previous.get("format") == METADATA_FORMAT else {}
+
+
+def merge_dense_windows(previous: list[dict], new: list[dict]) -> list[dict]:
+    replaced = {w["window"] for w in new}
+    return [w for w in previous if w["window"] not in replaced] + new
 
 
 def trim_reference_clip(
@@ -401,7 +441,7 @@ def main() -> None:
     parser.add_argument(
         "--ocr",
         action="store_true",
-        help="Run optional OCR via tesseract (if installed) on timeline keyframes.",
+        help="Run optional OCR via tesseract (if installed) on every frame this run extracts.",
     )
     parser.add_argument(
         "--clip-start",
@@ -421,57 +461,54 @@ def main() -> None:
         print(f"Error: video file not found: {args.video}", file=sys.stderr)
         sys.exit(1)
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    metadata = inspect_video(args.video)
-    result: dict = {"metadata": metadata}
-
-    # If user only asked for targeted --dense-window follow-up frames, skip redundant full pass
-    if args.dense_window and not args.contact_sheet and args.clip_start is None:
+    # Follow-up runs match on this path, and build_timeline.py may run from another folder.
+    args.video = args.video.resolve()
+    if args.keyframes < 1 or args.dense_fps <= 0:
+        raise SystemExit("--keyframes must be at least 1 and --dense-fps must be above 0.")
+    grid = re.fullmatch(r"([1-9]\d?)x([1-9]\d?)", args.sheet_grid.lower())
+    if not grid:
+        raise SystemExit(f"Invalid --sheet-grid '{args.sheet_grid}'; expected COLSxROWS (e.g. 4x3).")
+    try:
         windows = [parse_dense_window(w) for w in args.dense_window]
-        result["dense_windows"] = extract_dense_windows(
-            args.video, args.out_dir, windows, args.dense_fps
-        )
-    else:
-        frames = extract_keyframes(
-            args.video,
-            args.out_dir,
-            args.keyframes,
-            metadata["duration_seconds"],
-            args.scene_threshold,
-        )
-        result.update(frames)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
 
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    meta_path = args.out_dir / "metadata.json"
+    metadata = inspect_video(args.video)
+    result = load_previous(meta_path, args.video)
+    result.update(format=METADATA_FORMAT, metadata=metadata)
+    new_frames: list[dict] = []
+
+    # A lone --dense-window is a follow-up, so skip the redundant full pass.
+    if not windows or args.contact_sheet or args.clip_start is not None:
+        duration = metadata["duration_seconds"]
+        keyframes = extract_keyframes(
+            args.video, args.out_dir, args.keyframes, duration, args.scene_threshold
+        )
+        result.update(keyframes)
+        new_frames += keyframes["timeline_frames"] + keyframes["scene_cut_frames"]
         if args.contact_sheet:
-            try:
-                cols_s, rows_s = args.sheet_grid.lower().split("x", 1)
-                cols, rows = int(cols_s), int(rows_s)
-            except ValueError as exc:
-                raise SystemExit(f"Invalid --sheet-grid '{args.sheet_grid}'; expected COLSxROWS (e.g. 4x3).") from exc
             result["contact_sheet"] = build_contact_sheet(
-                args.video, args.out_dir, metadata["duration_seconds"], cols, rows
+                args.video, args.out_dir, duration, int(grid[1]), int(grid[2])
             )
-
-        if args.dense_window:
-            windows = [parse_dense_window(w) for w in args.dense_window]
-            result["dense_windows"] = extract_dense_windows(
-                args.video, args.out_dir, windows, args.dense_fps
-            )
-
-        if args.ocr:
-            result["ocr"] = run_optional_ocr(frames["timeline_frames"])
-
         if args.clip_start is not None:
-            clip_name = f"ref_clip_{int(round(args.clip_duration))}s.mp4"
-            clip_path = args.out_dir / clip_name
             result["reference_clip"] = trim_reference_clip(
                 args.video,
-                clip_path,
+                args.out_dir / f"ref_clip_{int(round(args.clip_duration))}s.mp4",
                 args.clip_start,
                 args.clip_duration,
                 metadata["orientation"],
             )
 
-    meta_path = args.out_dir / "metadata.json"
+    if windows:
+        dense = extract_dense_windows(args.video, args.out_dir, windows, args.dense_fps)
+        result["dense_windows"] = merge_dense_windows(result.get("dense_windows", []), dense)
+        new_frames += [frame for window in dense for frame in window["frames"]]
+
+    if args.ocr and not add_ocr_text(new_frames):
+        print("Warning: tesseract not installed, so no OCR; read the frames visually.", file=sys.stderr)
+
     meta_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 

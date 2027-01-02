@@ -63,9 +63,12 @@ description: >-
 
 ## Step-by-Step Workflow
 
-1. **<Step 1 Title>**: <Exact action, command, formula, or decision rule.>
-2. **<Step 2 Title>**: <Exact action, including concrete parameters/examples.>
-3. **<Step 3 Title>**: <Exact action.>
+Tags: `[DO]` the agent runs it, `[ASK]` the user decides first, `[USER]` only the
+user can do it. Times point to the source video.
+
+1. `[DO]` **<Step 1 Title>** [MM:SS]: <Exact action, command, formula, or decision rule.>
+2. `[ASK]` **<Step 2 Title>** [MM:SS]: <The choice to offer, then the exact action.>
+3. `[USER]` **<Step 3 Title>** [MM:SS]: <What the user must do, and how to confirm it is done.>
 
 ## Templates / Reusable Patterns
 
@@ -84,6 +87,7 @@ structure demonstrated in the video.>
 
 ---
 *Learned from video: `<SOURCE_URL_OR_FILE>`*
+*Published <YYYY-MM-DD>; tool versions shown: <versions, or "not shown">*
 ```
 
 ---
