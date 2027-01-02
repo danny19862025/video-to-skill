@@ -29,6 +29,7 @@
     </a>
     <div class="nav-links">
       <a href="#pipeline">How it works</a>
+      <a href="#features">Features</a>
       <a href="#patterns">Two patterns</a>
       <a href="#examples">Examples</a>
       <a href="#guide">Setup guide</a>
@@ -119,6 +120,23 @@
           <canvas id="sf-canvas" role="img" aria-label="Interactive isometric five-layer diagram: Acquire, Analyze, Decompose, Author, and Review and install"></canvas>
         </div>
       </div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <h2>From a link to a skill you can check.</h2>
+        <p class="lede">The skill comes with scripts that download the video, line up what is said with what is shown, and check the result before it is installed.</p>
+      </div>
+      <dl class="dna-grid" aria-label="Features">
+        <div class="dna-item"><dt>Links and playlists</dt><dd>Downloads YouTube videos, Reels, playlists, and direct links, or reads your local files and folders.</dd></div>
+        <div class="dna-item"><dt>Picks up where it stopped</dt><dd>A private or deleted video is logged and skipped. Run it again and finished items are not downloaded twice.</dd></div>
+        <div class="dna-item"><dt>Speech to text</dt><dd>Uses captions in the spoken language. With none, it can transcribe the audio on your own computer.</dd></div>
+        <div class="dna-item"><dt>One evidence timeline</dt><dd>Speech, chapters, scene cuts, and frames sit in one <code>timeline.md</code>, in the order they happen.</dd></div>
+        <div class="dna-item"><dt>Time-labeled frames</dt><dd>Contact sheet tiles show their time to a tenth of a second, and scene cuts cover the whole video.</dd></div>
+        <div class="dna-item"><dt>Steps you can check</dt><dd>Each learned step cites its moment in the video, so you can jump there and confirm it.</dd></div>
+        <div class="dna-item"><dt>Clear hand-offs</dt><dd>Workflow steps are marked <code>[DO]</code>, <code>[ASK]</code>, or <code>[USER]</code>, so your agent knows when to stop for you.</dd></div>
+        <div class="dna-item"><dt>Checked before install</dt><dd>Each skill is tested against requests that should and should not trigger it, then validated.</dd></div>
+      </dl>
     </section>
 
     <section class="section wrap" id="patterns">
@@ -2428,11 +2446,19 @@ python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
       <div class="faq">
         <details>
           <summary>Why did YouTube block my AI agent with a bot check or HTTP 403?</summary>
-          <p>Cloud servers and unauthenticated downloaders are often gated by YouTube’s sign-in / bot verification prompt. Two clean fixes: (1) set <code>GEMINI_API_KEY</code> so your agent watches YouTube links directly via <code>gemini-api analyze -i "&lt;URL&gt;"</code>, or (2) download the <code>.mp4</code> on your own device and upload it to chat or Google Drive.</p>
+          <p>Cloud servers and unauthenticated downloaders are often gated by YouTube’s sign-in / bot verification prompt. Three fixes: (1) set <code>GEMINI_API_KEY</code> so your agent watches YouTube links directly via <code>gemini-api analyze -i "&lt;URL&gt;"</code>, (2) run <code>acquire_video.py</code> on your own computer instead of a cloud server, or (3) download the <code>.mp4</code> yourself and upload it to chat or Google Drive.</p>
         </details>
         <details>
           <summary>Can I use video-to-skill without a Gemini API key?</summary>
-          <p>Yes. Any local <code>.mp4</code>, uploaded video, or Google Drive file works with zero API keys. Your AI agent inspects the video directly and can use the included <code>extract_video_samples.py</code> script with <code>ffmpeg</code> to pull keyframes and a 3-second reference clip.</p>
+          <p>Yes. Any local <code>.mp4</code>, uploaded video, or Google Drive file works with zero API keys. Your AI agent inspects the video directly and can use the included <code>extract_video_samples.py</code> script with <code>ffmpeg</code> to pull keyframes and a 3-second reference clip. For links, <code>acquire_video.py</code> downloads the video and captions without a key.</p>
+        </details>
+        <details>
+          <summary>What if the video has no captions?</summary>
+          <p>Install <code>faster-whisper</code> and leave out <code>--captions</code>. <code>build_timeline.py</code> then transcribes the audio on your own computer. The first run downloads a speech model. It can mishear product names, so your agent checks them against the frames.</p>
+        </details>
+        <details>
+          <summary>Can I use a whole playlist?</summary>
+          <p>Yes. Add <code>--list</code> to preview the videos without downloading, then choose a range with <code>--items 1-10</code>. If a video fails, the rest continue, and running the same command again retries only what is missing.</p>
         </details>
         <details>
           <summary>Can I extract BOTH a Daily-Task Skill and a Video-Style Skill from one video?</summary>
@@ -2472,17 +2498,17 @@ python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
         "num": "01",
         "title": "Acquire",
         "kicker": "Stage 01 — Acquire",
-        "head": "Resolve *playlists* and local files.",
-        "body": "Collects metadata, captions, audio, and analysis video. A failed item is recorded in sources.md; the rest carry on.",
-        "metric": "Fault-tolerant sources.md log"
+        "head": "Download *links* and playlists.",
+        "body": "Gets the video, its chapters, and captions in the spoken language. A failed item is recorded in sources.md, the rest carry on, and a second run resumes.",
+        "metric": "acquire_video.py + sources.md log"
       },
       {
         "num": "02",
         "title": "Analyze",
         "kicker": "Stage 02 — Analyze",
-        "head": "Inspect *contact sheets* with vision.",
-        "body": "Aligns transcripts, chapters, scene changes, and OCR. Your agent inspects contact sheets and pulls denser frames only where needed.",
-        "metric": "Contact sheets + targeted --dense-window"
+        "head": "Line up *speech* with frames.",
+        "body": "Merges speech, chapters, scene cuts, and on-screen text into one timeline. Your agent inspects time-labeled contact sheets and pulls denser frames only where needed.",
+        "metric": "timeline.md + contact sheets"
       },
       {
         "num": "03",
@@ -2497,7 +2523,7 @@ python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
         "title": "Author",
         "kicker": "Stage 04 — Author",
         "head": "Plan a *curriculum*, stay grounded.",
-        "body": "Plans a curriculum for each Skill, writes Markdown grounded in the evidence, and selects only the visuals that teach something.",
+        "body": "Plans a curriculum for each Skill, cites the video time of every step, and marks which steps the agent runs and which need you.",
         "metric": "Daily-Task or 8-Dimension Style DNA"
       },
       {
@@ -2505,7 +2531,7 @@ python3 skills/video-to-skill/scripts/validate_skill.py ./draft-skill \
         "title": "Review and install",
         "kicker": "Stage 05 — Review and install",
         "head": "Independent *critic* before install.",
-        "body": "An independent critic reviews each Skill with up to two repair cycles. Structure and safety are validated, and an existing different Skill is never silently overwritten.",
+        "body": "An independent critic reviews each Skill and tests what should trigger it, with up to two repair cycles. Limits, links, and safety are validated, and a different Skill is never silently overwritten.",
         "metric": "Up to 2 repair cycles + validate_skill.py"
       }
     ]

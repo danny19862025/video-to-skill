@@ -15,6 +15,7 @@ Works with **Google Antigravity**, **Claude Code**, **OpenAI Codex**, **Cursor**
 ## Table of Contents
 
 1. [What This Does (In Plain English)](#what-this-does-in-plain-english)
+   - [Features](#features)
 2. [How It Works: The Two Skill Patterns](#how-it-works-the-two-skill-patterns)
    - [Pattern 1: Daily-Task Skill (Watch → Learn → Reuse)](#pattern-1-daily-task-skill-watch--learn--reuse)
    - [Pattern 2: Video-Style Skill (Sample Video → Style DNA → New Videos)](#pattern-2-video-style-skill-sample-video--style-dna--new-videos)
@@ -41,15 +42,26 @@ With **`video-to-skill`**, you teach your AI by sharing a video link, playlist, 
 
 | Stage | What Your AI Agent Does |
 |---|---|
-| **01 Acquire** | Resolves playlists and local files, then collects metadata, captions, audio, and analysis video. A failed item is recorded in `sources.md`; the rest carry on. |
-| **02 Analyze** | Aligns transcripts, chapters, scene changes, and OCR. Your agent inspects contact sheets with its own vision and pulls denser frames only where needed. |
+| **01 Acquire** | Downloads links and playlists or reads local files (`acquire_video.py`), with chapters and captions. A failed item is recorded in `sources.md`, the rest carry on, and a second run resumes. |
+| **02 Analyze** | Merges speech, chapters, scene cuts, and on-screen text into one `timeline.md` (`build_timeline.py`). Your agent inspects time-labeled contact sheets with its own vision and pulls denser frames only where needed. |
 | **03 Decompose** | Keeps a cohesive video as one Skill. Splits long or multi-topic material into focused Skills with a shared `pack-manifest.json`. |
-| **04 Author** | Plans a curriculum for each Skill, writes Markdown grounded in the evidence, and selects only the visuals that teach something. |
-| **05 Review and install** | An independent critic reviews each Skill, with up to two repair cycles. Structure and safety are validated (`validate_skill.py`) before install, and an existing different Skill is never silently overwritten. |
+| **04 Author** | Plans a curriculum for each Skill, cites the video time of every step, marks which steps the agent runs and which need you, and keeps only the visuals that teach something. |
+| **05 Review and install** | An independent critic reviews each Skill and tests what should trigger it, with up to two repair cycles. Limits, links, and safety are validated (`validate_skill.py`) before install, and an existing different Skill is never silently overwritten. |
 
 And the output follows one of **two clear Skill Patterns** (or both):
 - **Pattern 1 — Daily-Task Skill**: Learns *what the video teaches* so the AI can do that workflow for you every day.
 - **Pattern 2 — Video-Style Skill**: Learns *how the video looks, animates, and sounds* so the AI can create brand-new videos using that video as a sample.
+
+### Features
+
+- **Links and playlists:** Downloads YouTube videos, Reels, playlists, and direct links, or reads your local files and folders.
+- **Picks up where it stopped:** A private or deleted video is logged and skipped. Run it again and finished items are not downloaded twice.
+- **Speech to text:** Uses captions in the spoken language. With none, it can transcribe the audio on your own computer.
+- **One evidence timeline:** Speech, chapters, scene cuts, and frames sit in one `timeline.md`, in the order they happen.
+- **Time-labeled frames:** Contact sheet tiles show their time to a tenth of a second, and scene cuts cover the whole video.
+- **Steps you can check:** Each learned step cites its moment in the video, so you can jump there and confirm it.
+- **Clear hand-offs:** Workflow steps are marked `[DO]`, `[ASK]`, or `[USER]`, so your agent knows when to stop for you.
+- **Checked before install:** Each skill is tested against requests that should and should not trigger it, then validated.
 
 ---
 
@@ -216,7 +228,7 @@ Prefer to set it up manually? Follow the exact plain-English steps for your agen
 
 ## How the AI Watches Your Video (YouTube, Drive, or MP4)
 
-An AI agent needs to actually **see the frames and hear the audio** (especially for Pattern 2 effects and animations). Depending on where your video lives, there are 3 simple paths:
+An AI agent needs to actually **see the frames and hear the audio** (especially for Pattern 2 effects and animations). Depending on where your video lives, pick the row that matches:
 
 | Video Source | Best Method | Setup Needed |
 |---|---|---|
@@ -249,7 +261,7 @@ curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/s
 export GEMINI_API_KEY="your-gemini-api-key"
 ```
 
-### Using the Included Analyzer & Validator Scripts
+### Using the Included Scripts
 
 The skill includes four Python helpers that need no extra Python packages (on Windows, type `python` instead of `python3`):
 - [`skills/video-to-skill/scripts/acquire_video.py`](skills/video-to-skill/scripts/acquire_video.py) — downloads videos, playlists, and captions with `yt-dlp`, logs every item in `sources.md`, and picks up where it left off when re-run.
@@ -291,6 +303,9 @@ Save these plain-English prompts and paste them into any AI agent after installi
 
 ### Learn Both From One Video
 > *"Watch `<VIDEO_LINK>` and create BOTH: (1) a daily-task skill for the workflow it teaches, and (2) a video-style skill for its visual effects and animations."*
+
+### Learn From a Playlist
+> *"List the videos in this playlist `<PLAYLIST_LINK>`, then turn the first 5 into focused daily-task skills."*
 
 ### Use a Saved Daily-Task Skill Later
 > *"Do `<your task>` using the skill you learned for `<topic>`."*
@@ -458,12 +473,16 @@ video-to-skill/
 ## Troubleshooting & FAQ
 
 ### Why did YouTube block my AI agent when downloading a link?
-Cloud VMs and servers often get a *"Sign in to confirm you're not a bot"* or `HTTP 403` block from YouTube. Two easy, 100% reliable fixes:
+Cloud VMs and servers often get a *"Sign in to confirm you're not a bot"* or `HTTP 403` block from YouTube. Three ways around it:
 1. Set `GEMINI_API_KEY` and let your agent use `gemini-api analyze -i "<YOUTUBE_URL>"` (watches YouTube directly via Google's official Gemini API with no bot block).
-2. Download the `.mp4` locally on your device and upload it to your chat or Google Drive.
+2. Run `acquire_video.py` on your own computer instead of a cloud server.
+3. Download the `.mp4` locally on your device and upload it to your chat or Google Drive.
 
 ### Does this work without a Gemini API key?
 **Yes!** If you provide a local `.mp4` file (or upload a video / share a Google Drive file), your AI agent can watch it directly and extract keyframes with `ffmpeg` (`extract_video_samples.py`) with zero API keys. With `yt-dlp` installed, `acquire_video.py` can also fetch YouTube links and captions without a key. You only need `GEMINI_API_KEY` if you want direct YouTube URL watching without downloading or AI video generation via Gemini Omni Flash.
+
+### What if the video has no captions?
+Install `faster-whisper` and leave out `--captions`. `build_timeline.py` then transcribes the audio on your own computer. The first run downloads a speech model. It can mishear product names, so your agent checks them against the frames.
 
 ### Can I share learned skills with my team?
 **Yes!** Save your learned skills inside `.agents/skills/<skill-name>/SKILL.md` (or `.claude/skills/<skill-name>/SKILL.md`) in your Git repo. Anyone who clones the repo automatically gets every skill you've taught the AI.
