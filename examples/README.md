@@ -399,13 +399,15 @@ assets (`assets/ref_clip_3s.mp4` + keyframe PNGs).
   > *"Walk me through installing `find-skills` in Claude Code for all my projects, and explain how to check a third-party skill before I add it."*
 
 ### 53. [`threejs-realistic-scenes`](threejs-realistic-scenes/SKILL.md)
-- **What It Teaches:** Turning a plain three.js scene into a realistic one with 16 techniques, one at a time, checking a picture after each. Bundles tested code and two scenes you can open straight away: a mountain lake and a rainy midnight cafe street with a walking person, simulated cloth, wet cobblestones, and film effects. The source Reels named the techniques and showed results; the code was written from the three.js and Rapier libraries.
+- **What It Teaches:** Turning a plain three.js scene into a realistic one with 16 techniques, one at a time, checking a picture after each. Bundles tested code and three scenes you can open straight away: a mountain lake, a rainy midnight cafe street with a walking person, simulated cloth, wet cobblestones, and film effects, and a dusk rocket launch with raymarched smoke, blackbody flame, and a Rapier tower collapse. The source Reels named the techniques and showed results; the code was written from the three.js and Rapier libraries.
 - **Example Prompts:**
   > *"Build a realistic mountain lake in three.js at golden hour, with snowy peaks, a pine forest, a cabin with glowing windows, mist over the water, a mirror reflection, and wildflowers in front."*
   >
   > *"My three.js landscape looks like a toy. Use `threejs-realistic-scenes` to make it realistic, one step at a time."*
   >
   > *"Use the midnight cafe scene in `threejs-realistic-scenes` as the base, and turn it into a snowy Christmas market."*
+  >
+  > *"Use the rocket launch scene in `threejs-realistic-scenes` as the base, and move it to a desert pad at night."*
 
 ### 54. [`video-style-swarm-intro-step-guide`](video-style-swarm-intro-step-guide/SKILL.md)
 - **Look & Feel:** `16:9` YouTube product video on a near-black stage with soft green and blue light: a 24-second agent-swarm intro, then an animated step-by-step guide with a progress bar for every step, redrawn app windows, a typing terminal, an animated cursor, glow rings and two-line captions over music, no voiceover. Bundles the working HTML canvas and Three.js generator.
