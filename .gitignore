@@ -8,3 +8,4 @@ video_analysis/
 *.mov
 *.webm
 .env
+node_modules/
