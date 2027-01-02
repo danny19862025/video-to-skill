@@ -61,6 +61,7 @@ And the output follows one of **two clear Skill Patterns** (or both):
 - **Time-labeled frames:** Contact sheet tiles show their time to a tenth of a second, and scene cuts cover the whole video.
 - **Steps you can check:** Each learned step cites its moment in the video, so you can jump there and confirm it.
 - **Clear hand-offs:** Workflow steps are marked `[DO]`, `[ASK]`, or `[USER]`, so your agent knows when to stop for you.
+- **3D scene recipes:** Spots and rebuilds rocky terrain, bridges made of thousands of parts, golden sunlight, shadows, smoke, motion blur, collapses, and running characters, with tested three.js code.
 - **Checked before install:** Each skill is tested against requests that should and should not trigger it, then validated.
 
 ---
@@ -407,6 +408,7 @@ video-to-skill/
 │       ├── SKILL.md                                   # Main 5-stage universal AI agent skill
 │       ├── references/
 │       │   ├── daily-task-skill-template.md           # Pattern 1 extraction prompt & template
+│       │   ├── realtime-3d-techniques.md              # 3D scenes: terrain, instancing, light, smoke, collapse & more
 │       │   ├── video-style-skill-template.md          # Pattern 2 8-dimension Style DNA template
 │       │   └── pipeline-artifacts.md                  # sources.md, pack-manifest.json & critic rubric
 │       └── scripts/

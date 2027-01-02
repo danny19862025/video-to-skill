@@ -47,6 +47,8 @@ an AI agent can recreate new videos on different topics using this exact style:
 6. Visual Effects (VFX) & Compositing:
    - Glow/bloom, chromatic aberration, RGB split, glitch, motion blur, particles/dust,
      light leaks, lens flare, vignette, masking/rotoscoping, cutout stickers, drop shadows.
+   - For 3D scenes: terrain, repeated parts, sun and shadow direction, smoke or dust,
+     motion blur, how things break, and how characters move and react.
 
 7. Typography & Captions:
    - Font vibe/weight/casing (e.g., bold geometric sans uppercase, editorial serif, mono).
@@ -118,6 +120,8 @@ Re-map the user's new topic onto this pacing arc:
 - <Specific VFX 1 with intensity/placement>
 - <Specific VFX 2>
 - <Lighting & color grading recipe>
+- <3D scenes only: one line per technique from `realtime-3d-techniques.md` that the
+  sample shows, with its measured values, e.g. "low sun 9° from the right, long soft shadows">
 
 ### Animations & Transitions
 - **Easing & Timing**: `<e.g., Entrances 250–350ms ease-out / spring; exits 180ms; stagger 80ms>`
@@ -179,7 +183,8 @@ kinetic typography, charts, exact easing curves, or clean transitions.
   ```
 - **Render Workflow**:
   1. Build scenes matching the Signature Beat Structure and Motion Tokens above
-     (using Remotion, HTML/CSS/Canvas rendered frame-by-frame, or Manim).
+     (using Remotion, HTML/CSS/Canvas rendered frame-by-frame, or Manim). For a 3D
+     world, use three.js with the recipes copied from `realtime-3d-techniques.md`.
   2. Sync transitions, overlays, and captions to the beat map.
   3. Composite/encode with `ffmpeg` (`-c:v libx264 -pix_fmt yuv420p -crf 18`)
      and mix music + transition SFX hits (`amix` / `adelay`).
