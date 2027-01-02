@@ -2261,7 +2261,13 @@ export GEMINI_API_KEY="your-api-key"</code></pre>
                   </div>
                   <button type="button" class="done-btn" aria-pressed="false">Mark done</button>
                 </div>
-                <p>No API key is required for local MP4 files or Google Drive videos. With <code>ffmpeg</code>, the bundled scripts generate timestamped contact sheets, pull denser frames only where needed, and validate safety &amp; collisions before install:</p>
+                <p>No API key is required for local MP4 files or Google Drive videos. With <code>ffmpeg</code>, the bundled scripts generate timestamped contact sheets, pull denser frames only where needed, and validate safety &amp; collisions before install.</p>
+                <p>To download links and transcribe videos that have no captions, install these two Python packages once. YouTube links also need <a href="https://github.com/yt-dlp/yt-dlp/wiki/EJS">Deno 2.3+ or Node.js 22+</a>:</p>
+                <div class="code-block">
+                  <pre><code id="cmd-pip">pip install "yt-dlp[default]" faster-whisper</code></pre>
+                  <button type="button" class="copy-btn" data-copy-target="cmd-pip">Copy</button>
+                </div>
+                <p>Then run the scripts (on Windows, type <code>python</code> instead of <code>python3</code>):</p>
                 <div class="code-block">
                   <pre><code id="cmd-ffmpeg"># Stage 01: download a video or playlist with captions (needs yt-dlp)
 python3 skills/video-to-skill/scripts/acquire_video.py "VIDEO_LINK" --out-dir ./video_work

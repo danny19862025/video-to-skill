@@ -831,7 +831,8 @@ h3 {
   font-size: 15px;
 }
 
-.step-card p + p {
+.step-card p + p,
+.step-card .code-block + p {
   margin-top: 10px;
 }
 
